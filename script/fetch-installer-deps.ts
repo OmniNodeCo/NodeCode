@@ -20,7 +20,7 @@
 //
 // Defaults come from the shared pinned manifest
 // (packages/util/src/larpcode-egress-manifest.ts), so bundled and runtime
-// installs verify the same URLs and SHA-256 values. The release workflow can
+// installs verify the same URLs and SHA-256 values. The build workflow can
 // override Tor/curl-impersonate from repository variables when a newer binary
 // is reviewed.
 import { $ } from "bun"

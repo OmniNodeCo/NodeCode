@@ -5,12 +5,12 @@
 # LarpCode
 
 **Unlimited free AI coding, on your own machine.**
-Desktop app for Windows. CLI for Windows and Linux, including native Arch Linux.
+Desktop app for Windows. CLI for Windows, Linux (including native Arch Linux), and macOS.
 
 [![Latest release](https://img.shields.io/github/v/release/OmniNodeCo/NodeCode?style=flat-square&color=0078D4&label=release)](https://github.com/OmniNodeCo/NodeCode/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1F2328?style=flat-square)](#-download)
-[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-native%20package-1793D1?style=flat-square&logo=archlinux&logoColor=white)](#-cli-only-linux-including-arch)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-1F2328?style=flat-square)](#-download)
+[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-native%20package-1793D1?style=flat-square&logo=archlinux&logoColor=white)](#-cli-only-linux-and-macos-including-arch)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CXXxz68BR5)
 [![GitHub stars](https://img.shields.io/github/stars/OmniNodeCo/NodeCode?style=flat-square&color=F5A623)](https://github.com/OmniNodeCo/NodeCode/stargazers)
 
@@ -38,11 +38,12 @@ LarpCode comes in two shapes. Choose one:
 | 🪟 Windows           |     ✅      | ✅  | `LarpCode-Setup.exe`, or the PowerShell CLI installer   |
 | 🐧 Linux x64 / ARM64 |      —      | ✅  | One-line `install-cli.sh` (picks your architecture)     |
 | 🏹 Arch Linux / ARM  |      —      | ✅  | `install-cli.sh`, or a native pacman package (PKGBUILD) |
+| 🍎 macOS Intel / ARM |      —      | ✅  | One-line `install-cli.sh` (Intel and Apple Silicon)     |
 
 - **Desktop app (Windows, recommended)**: the full graphical app plus the
   `larpcode` terminal command.
-- **CLI only (Windows and Linux)**: the terminal UI and `larpcode` command,
-  without the desktop app.
+- **CLI only (Windows, Linux, and macOS)**: the terminal UI and `larpcode`
+  command, without the desktop app.
 
 Both use the same LarpCode sessions, settings, and providers.
 
@@ -63,7 +64,7 @@ The current build is for **Windows 10 and 11 (64-bit)**.
 > above (`More info` → `Run anyway`). Release files also include a
 > `SHA256SUMS` file if you want to verify your download.
 
-### 🐧 CLI only (Linux, including Arch)
+### 🐧 CLI only (Linux and macOS, including Arch)
 
 Run:
 
@@ -71,14 +72,18 @@ Run:
 curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh
 ```
 
-The script detects your architecture (`x86_64` or `aarch64`), downloads the
-matching `larpcode-linux-x64` or `larpcode-linux-arm64` from the official
-Releases page, verifies its SHA-256 checksum against `cli.json`, and installs
-it to `~/.local/bin/larpcode`. Make sure `~/.local/bin` is on your `PATH`, then
-run `larpcode --help` or just `larpcode` to start the TUI in the current
-folder. The published binaries are glibc builds for x86_64 and aarch64, which
-cover Arch Linux, Arch Linux ARM, and most other distributions; musl-based
-systems and 32-bit ARM are not supported yet.
+The script detects Linux or macOS and your architecture, then downloads the
+matching `larpcode-linux-x64`, `larpcode-linux-arm64`, `larpcode-darwin-x64`
+(Intel), or `larpcode-darwin-arm64` (Apple Silicon) from the official Releases
+page, verifies its SHA-256 checksum against `cli.json`, and installs it to
+`~/.local/bin/larpcode`. Make sure `~/.local/bin` is on your `PATH`, then run
+`larpcode --help` or just `larpcode` to start the TUI in the current folder.
+The Linux binaries are glibc builds for x86_64 and aarch64, which cover Arch
+Linux, Arch Linux ARM, and most other distributions; musl-based systems and
+32-bit ARM are not supported yet. The macOS binaries are not notarized; if you
+downloaded one manually in a browser, clear the quarantine flag with
+`xattr -d com.apple.quarantine larpcode` (the `install-cli.sh` installer uses
+`curl` and does not set it).
 
 On Arch you can instead build a native pacman package from a checkout:
 
@@ -99,7 +104,7 @@ makepkg -si
 > `install-cli.sh` binary does not bundle them and uses managed or system
 > copies instead.
 
-Install a specific CLI version on Linux:
+Install a specific CLI version on Linux or macOS:
 
 ```bash
 curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
@@ -150,7 +155,8 @@ $install = irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/i
   inside the app. Your sessions and settings are kept.
 - **CLI only** — `larpcode upgrade` checks the same release feed, downloads the
   matching binary for your platform (`larpcode.exe` on Windows,
-  `larpcode-linux-x64` / `larpcode-linux-arm64` on Linux), verifies its
+  `larpcode-linux-x64` / `larpcode-linux-arm64` on Linux,
+  `larpcode-darwin-x64` / `larpcode-darwin-arm64` on macOS), verifies its
   checksum, and replaces the CLI.
   Open a new terminal afterward. A CLI installed from the Arch package is
   updated with pacman instead.
@@ -361,8 +367,8 @@ included.
   CLI** Start Menu shortcut runs the same thing.
 - CLI-only install: the executable is
   `%LOCALAPPDATA%\Programs\LarpCode CLI\bin\larpcode.exe` on Windows,
-  `~/.local/bin/larpcode` on Linux, and `/usr/bin/larpcode` for the Arch
-  package.
+  `~/.local/bin/larpcode` on Linux and macOS, and `/usr/bin/larpcode` for the
+  Arch package.
 
 The desktop app, the Start Menu shortcut, and the CLI-only install share
 LarpCode's own config, sessions, and cache. They do not read or overwrite the
@@ -377,7 +383,7 @@ data of an OpenCode installation on the same machine.
 | 💾  | **Encrypted backup**         | Export and restore LarpCode settings, Auto JB sets, and local drop-ins as an encrypted `.lcbak` file, with pre-restore copies. |
 | 🧩  | **Full OpenCode experience** | Sessions, tools, plugins, projects, and the local agent runtime, with a LarpCode interface.                                                        |
 | 🪟  | **Windows desktop app**      | A normal installer, Start Menu shortcuts, and an in-app updater.                                                                                   |
-| 🐧  | **Native Linux / Arch CLI**  | Standalone glibc binary, checksum-verified installer, and a pacman package for Arch.                                                               |
+| 🐧  | **Native Linux / Arch CLI**  | Standalone glibc binary, checksum-verified installer, and a pacman package for Arch. macOS Intel and Apple Silicon CLI builds are published too.    |
 | 🔄  | **Fresh reset**              | Backs up local sessions, clears local usage data, rotates the local client identity, and can rotate your network egress when WARP or Tor is selected. |
 | 🧅  | **Network options**          | App-scoped WARP (all LarpCode traffic, the default), Direct, or Tor (only opencode.ai). Other apps are unaffected.                                     |
 | 📊  | **Usage dashboard**          | Local token and cost estimates, plus counter resets when you want a clean slate.                                                                   |
@@ -424,18 +430,35 @@ invalid. A release tag must be `v` plus that version (for example `VERSION` =
 `1.1.0` and tag `v1.1.0`). Do not bump the internal `package.json` versions
 (`2.3.0`) for a display release.
 
-On Linux, build only the CLI for your own machine with:
+On Linux or macOS, build only the CLI for your own machine with:
 
 ```bash
 bun install --frozen-lockfile
-bun run script/fetch-installer-deps.ts --target=linux-x64 # linux-arm64 on aarch64
+bun run script/fetch-installer-deps.ts --target=linux-x64 # linux-arm64 on aarch64; darwin-x64 / darwin-arm64 on macOS
 OPENCODE_VERSION="$(cat VERSION)" LARPCODE_CLI_DISTRIBUTION=1 \
   bun run packages/cli/script/build.ts --single --skip-install --outdir=dist-cli-linux
 ./packages/cli/dist-cli-linux/cli-linux-*/bin/opencode --version
 ```
 
+On macOS use `--outdir=dist-cli-darwin` and check
+`./packages/cli/dist-cli-darwin/cli-darwin-*/bin/opencode --version` instead.
+
 Arch users can package that build natively with `packaging/arch/PKGBUILD`
 (see the CLI section above).
+
+### Build and release workflows
+
+The GitHub Actions workflows are manual-only:
+
+- **`build`** (`.github/workflows/build.yml`) builds raw artifacts and runs
+  the smoke tests: Linux CLI (`linux-x64`, `linux-arm64`), macOS CLI
+  (`darwin-x64`, `darwin-arm64`), and the Windows CLI plus Windows GUI
+  installer. It does not publish a release.
+- **`release`** (`.github/workflows/release.yml`) takes a successful `build`
+  run ID (or the latest successful build run by default), downloads those raw
+  artifacts, writes `cli.json`, `update.json`, and `SHA256SUMS`, and publishes
+  the GitHub Release for the `VERSION` in the build commit. It never rebuilds
+  binaries.
 
 Upstream tracking lives in `.upstream-sync.json` and `VENDOR.md`; see
 [`VENDOR.md`](./VENDOR.md). Use `bun script/upstream-sync.ts status` or
@@ -510,7 +533,7 @@ Third-party components and service notices are listed in
 
 <div align="center">
 
-**LarpCode** · Windows desktop 🪟 · Linux & Arch CLI 🐧🏹 · MIT licensed
+**LarpCode** · Windows desktop 🪟 · Linux, Arch & macOS CLI 🐧🏹 · MIT licensed
 
 [📥 Download](#-download) · [💬 Discord](https://discord.gg/CXXxz68BR5) · [🐛 Issues](https://github.com/OmniNodeCo/NodeCode/issues)
 

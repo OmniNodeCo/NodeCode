@@ -1,10 +1,9 @@
 name: release
 
-# Publishes the artifacts produced by a completed build workflow run. Both this
-# workflow and build.yml are manual-only. This workflow never checks out the
-# repository, installs dependencies, or builds anything: it downloads the exact
-# `release-assets` artifact from the chosen build run and creates the GitHub
-# release from it.
+# Packages and publishes the raw artifacts produced by a completed build
+# workflow run. Both this workflow and build.yml are manual-only. Nothing is
+# rebuilt here: the CLI and GUI binaries are downloaded from the build run, then
+# the release manifests and checksums are generated around those exact files.
 
 on:
   workflow_dispatch:
@@ -29,9 +28,9 @@ jobs:
     timeout-minutes: 10
     outputs:
       run_id: ${{ steps.resolve.outputs.run_id }}
-      tag: ${{ steps.meta.outputs.tag }}
+      sha: ${{ steps.resolve.outputs.sha }}
       version: ${{ steps.meta.outputs.version }}
-      sha: ${{ steps.meta.outputs.sha }}
+      tag: ${{ steps.meta.outputs.tag }}
     steps:
       - name: Resolve build run
         id: resolve
@@ -56,40 +55,38 @@ jobs:
           path="$(printf '%s' "$run_json" | jq -r '.path')"
           status="$(printf '%s' "$run_json" | jq -r '.status')"
           conclusion="$(printf '%s' "$run_json" | jq -r '.conclusion')"
+          sha="$(printf '%s' "$run_json" | jq -r '.head_sha')"
           if [ "$path" != ".github/workflows/build.yml" ] || [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
             echo "run $run_id is not a successful build run (path=$path, status=$status, conclusion=$conclusion)" >&2
             exit 1
           fi
+          if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "run $run_id has an invalid head_sha: '$sha'" >&2
+            exit 1
+          fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Download build metadata from build run
-        uses: actions/download-artifact@v4
+      - name: Check out build commit
+        uses: actions/checkout@v4
         with:
-          name: build-metadata
-          path: dist/build-metadata
-          run-id: ${{ steps.resolve.outputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ steps.resolve.outputs.sha }}
+          persist-credentials: false
 
-      - name: Read build metadata
+      - name: Read version
         id: meta
         shell: bash
         run: |
-          node - <<'NODE' >> "$GITHUB_OUTPUT"
-          const fs = require("node:fs")
-          const m = JSON.parse(fs.readFileSync("dist/build-metadata/metadata.json", "utf8"))
-          for (const [key, value] of [
-            ["version", m.version],
-            ["tag", m.tag],
-            ["sha", m.sha],
-          ]) {
-            if (typeof value !== "string" || value.length === 0) throw new Error(`missing build metadata: ${key}`)
-            if (/[\r\n]/.test(value)) throw new Error(`invalid build metadata: ${key}`)
-            console.log(`${key}=${value}`)
-          }
-          NODE
+          version="$(tr -d '[:space:]' < VERSION)"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "VERSION must be semver-like, got '$version'" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
 
   publish:
-    name: publish release from build artifacts
+    name: package and publish build artifacts
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -97,13 +94,71 @@ jobs:
       actions: read
       contents: write
     steps:
-      - name: Download release assets from build run
+      - name: Check out build commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Download Linux CLI (x64)
         uses: actions/download-artifact@v4
         with:
-          name: release-assets
-          path: dist/release
+          name: cli-linux-x64
+          path: packages/cli/dist-cli-linux/cli-linux-x64-baseline/bin
           run-id: ${{ needs.prepare.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download Linux CLI (arm64)
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-linux-arm64
+          path: packages/cli/dist-cli-linux/cli-linux-arm64/bin
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download macOS CLI (x64)
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-darwin-x64
+          path: packages/cli/dist-cli-darwin/cli-darwin-x64-baseline/bin
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download macOS CLI (arm64)
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-darwin-arm64
+          path: packages/cli/dist-cli-darwin/cli-darwin-arm64/bin
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download Windows CLI
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-win32-x64
+          path: packages/cli/dist-cli/cli-windows-x64-baseline/bin
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download Windows GUI installer
+        uses: actions/download-artifact@v4
+        with:
+          name: gui-windows-x64
+          path: installer/dist
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assemble release assets from build artifacts
+        env:
+          LARPCODE_REQUIRE_LINUX_CLI: "1"
+          LARPCODE_REQUIRE_DARWIN_CLI: "1"
+          LARPCODE_TAG: ${{ needs.prepare.outputs.tag }}
+        run: bun run script/release-assets.ts
 
       - name: Verify checksums
         working-directory: dist/release
@@ -124,6 +179,8 @@ jobs:
             dist/release/larpcode.exe
             dist/release/larpcode-linux-x64
             dist/release/larpcode-linux-arm64
+            dist/release/larpcode-darwin-x64
+            dist/release/larpcode-darwin-arm64
             dist/release/install-cli.ps1
             dist/release/install-cli.sh
             dist/release/cli.json

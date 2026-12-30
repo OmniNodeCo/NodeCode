@@ -13,7 +13,7 @@
 //   installer/deps/electron/electron.exe (or a node_modules fallback)
 //
 // Tor, curl-impersonate, wireproxy, wgcf, usque, and Electron are third-party
-// binaries and are never committed. The release workflow downloads them into
+// binaries and are never committed. The build workflow downloads them into
 // installer/deps before this runs (script/fetch-installer-deps.ts and
 // script/fetch-electron.ts).
 import { $ } from "bun"
@@ -119,7 +119,7 @@ await writeFile(
 await $`bun install --cwd ${pkgDir} --production --ignore-scripts --no-save`
 
 // Electron itself is copied verbatim so the launcher can run
-// `electron.exe <install>/desktop-pkg`. The release workflow stages a verified
+// `electron.exe <install>/desktop-pkg`. The build workflow stages a verified
 // download under installer/deps/electron; the node_modules locations remain as
 // fallbacks for local builds. Bun's isolated install may leave only the virtual
 // store copy, so scan that too.
@@ -149,7 +149,7 @@ if (!electronDir) {
   throw new Error(
     [
       "Electron runtime not found.",
-      "Run `bun run script/fetch-electron.ts` (release builds) or `bun install` in packages/desktop.",
+      "Run `bun run script/fetch-electron.ts` (distribution builds) or `bun install` in packages/desktop.",
       "Searched:",
       "  - $LARPCODE_ELECTRON_DIR",
       "  - installer/deps/electron",

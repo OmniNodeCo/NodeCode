@@ -1,5 +1,5 @@
 #!/bin/sh
-# LarpCode CLI installer for Linux (including Arch Linux).
+# LarpCode CLI installer for Linux (including Arch Linux) and macOS.
 #
 # Install or update only the command-line interface (no desktop app):
 #   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh
@@ -8,7 +8,7 @@
 #   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
 #
 # Install a local build:
-#   ./install-cli.sh --binary ./packages/cli/dist/cli-linux-x64/bin/opencode
+#   ./install-cli.sh --binary ./packages/cli/dist-cli-linux/cli-linux-x64-baseline/bin/opencode
 #
 # Remove the CLI:
 #   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --uninstall
@@ -17,6 +17,8 @@
 # LARPCODE_INSTALL_DIR to install somewhere else. Arch users who prefer a
 # pacman-managed install can build packaging/arch/PKGBUILD from a checkout
 # instead; that copy is updated with pacman, not `larpcode upgrade`.
+# macOS installs use the same per-user location; make sure ~/.local/bin is on
+# your PATH.
 set -eu
 
 repository="OmniNodeCo/NodeCode"
@@ -80,28 +82,38 @@ if [ "$uninstall" -eq 1 ]; then
 fi
 
 case "$(uname -s)" in
-  Linux) ;;
+  Linux)
+    case "$(uname -m)" in
+      x86_64|amd64) platform="linux-x64" ;;
+      aarch64|arm64) platform="linux-arm64" ;;
+      *)
+        echo "Unsupported Linux architecture: $(uname -m). LarpCode CLI supports x86_64 and aarch64." >&2
+        exit 1
+        ;;
+    esac
+
+    # The published Linux binary is a glibc build. On musl systems (Alpine) it
+    # will not start, so say so up front instead of installing a broken command.
+    if [ -e /etc/alpine-release ] || ldd --version 2>&1 | grep -qi musl; then
+      echo "This build needs glibc; musl-based systems are not supported yet." >&2
+      exit 1
+    fi
+    ;;
+  Darwin)
+    case "$(uname -m)" in
+      x86_64|amd64) platform="darwin-x64" ;;
+      arm64) platform="darwin-arm64" ;;
+      *)
+        echo "Unsupported macOS architecture: $(uname -m). LarpCode CLI supports Intel and Apple Silicon Macs." >&2
+        exit 1
+        ;;
+    esac
+    ;;
   *)
-    echo "This installer is for Linux. On Windows use install-cli.ps1 instead." >&2
+    echo "This installer supports Linux and macOS. On Windows use install-cli.ps1 instead." >&2
     exit 1
     ;;
 esac
-
-case "$(uname -m)" in
-  x86_64|amd64) platform="linux-x64" ;;
-  aarch64|arm64) platform="linux-arm64" ;;
-  *)
-    echo "Unsupported Linux architecture: $(uname -m). LarpCode CLI supports x86_64 and aarch64." >&2
-    exit 1
-    ;;
-esac
-
-# The published binary is a glibc build. On musl systems (Alpine) it will not
-# start, so say so up front instead of installing a broken command.
-if [ -e /etc/alpine-release ] || ldd --version 2>&1 | grep -qi musl; then
-  echo "This build needs glibc; musl-based systems are not supported yet." >&2
-  exit 1
-fi
 
 sha256_of() {
   if command -v sha256sum >/dev/null 2>&1; then
