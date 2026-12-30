@@ -1,19 +1,21 @@
 name: release
 
-# Publishes the artifacts produced by the build workflow. This workflow never
-# checks out the repository, installs dependencies, or builds anything: it
-# downloads the exact `release-assets` artifact from the completed build run
-# and creates the GitHub release from it.
+# Publishes the artifacts produced by a completed build workflow run. Both this
+# workflow and build.yml are manual-only. This workflow never checks out the
+# repository, installs dependencies, or builds anything: it downloads the exact
+# `release-assets` artifact from the chosen build run and creates the GitHub
+# release from it.
 
 on:
-  workflow_run:
-    workflows:
-      - build
-    types:
-      - completed
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build workflow run ID to publish (leave empty to use the latest successful build run)"
+        required: false
+        type: string
 
 concurrency:
-  group: release-${{ github.event.workflow_run.id }}
+  group: release-${{ inputs.run_id || 'latest' }}
   cancel-in-progress: false
 
 permissions:
@@ -23,21 +25,49 @@ permissions:
 jobs:
   prepare:
     name: read build metadata
-    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      publish: ${{ steps.meta.outputs.publish }}
+      run_id: ${{ steps.resolve.outputs.run_id }}
       tag: ${{ steps.meta.outputs.tag }}
       version: ${{ steps.meta.outputs.version }}
       sha: ${{ steps.meta.outputs.sha }}
     steps:
+      - name: Resolve build run
+        id: resolve
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          run_id="${INPUT_RUN_ID//[[:space:]]/}"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          if [ -z "$run_id" ] || [ "$run_id" = "null" ]; then
+            echo "No successful build run was found; run the build workflow first." >&2
+            exit 1
+          fi
+          if ! printf '%s' "$run_id" | grep -Eq '^[0-9]+$'; then
+            echo "run_id must be numeric, got '$run_id'" >&2
+            exit 1
+          fi
+          run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
+          name="$(printf '%s' "$run_json" | jq -r '.name')"
+          status="$(printf '%s' "$run_json" | jq -r '.status')"
+          conclusion="$(printf '%s' "$run_json" | jq -r '.conclusion')"
+          if [ "$name" != "build" ] || [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
+            echo "run $run_id is not a successful build run (name=$name, status=$status, conclusion=$conclusion)" >&2
+            exit 1
+          fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
       - name: Download build metadata from build run
         uses: actions/download-artifact@v4
         with:
           name: build-metadata
           path: dist/build-metadata
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ steps.resolve.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Read build metadata
@@ -47,11 +77,9 @@ jobs:
           node - <<'NODE' >> "$GITHUB_OUTPUT"
           const fs = require("node:fs")
           const m = JSON.parse(fs.readFileSync("dist/build-metadata/metadata.json", "utf8"))
-          const publish = m.publish === true || m.publish === "true"
           for (const [key, value] of [
             ["version", m.version],
             ["tag", m.tag],
-            ["publish", String(publish)],
             ["sha", m.sha],
           ]) {
             if (typeof value !== "string" || value.length === 0) throw new Error(`missing build metadata: ${key}`)
@@ -63,7 +91,6 @@ jobs:
   publish:
     name: publish release from build artifacts
     needs: prepare
-    if: needs.prepare.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -75,7 +102,7 @@ jobs:
         with:
           name: release-assets
           path: dist/release
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ needs.prepare.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify checksums

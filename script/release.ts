@@ -111,10 +111,10 @@ if (answer?.trim().toLowerCase() !== "y" && answer?.trim().toLowerCase() !== "ye
   process.exit(0)
 }
 
-// build.yml builds every artifact and uploads it; release.yml only publishes
-// that build's artifacts, so trigger the build with release=true.
-await $`gh workflow run build.yml --ref main -f release=true`
-console.log(`Triggered the ${version} build and release`)
+// build.yml builds every artifact and uploads it; release.yml is a separate
+// manual workflow that only publishes that build's artifacts.
+await $`gh workflow run build.yml --ref main`
+console.log(`Triggered the ${version} build; run release.yml manually after it completes`)
 
 async function generateReview(base: string, head: string, commits: string) {
   const endpoint = await Service.ensure()

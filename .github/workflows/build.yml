@@ -1,19 +1,9 @@
 name: build
 
-run-name: ${{ github.ref_type == 'tag' && format('build {0}', github.ref_name) || (inputs.release && 'build release' || format('build {0}', github.ref_name)) }}
+run-name: ${{ format('build {0}', github.ref_name) }}
 
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
   workflow_dispatch:
-    inputs:
-      release:
-        description: "Publish a GitHub release from this build's artifacts"
-        type: boolean
-        default: false
 
 concurrency:
   group: build-${{ github.ref }}
@@ -115,7 +105,6 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
-      publish: ${{ steps.version.outputs.publish }}
     steps:
       - name: Check out
         uses: actions/checkout@v4
@@ -128,23 +117,15 @@ jobs:
       - name: Resolve version
         id: version
         shell: pwsh
-        env:
-          RELEASE_INPUT: ${{ inputs.release }}
         run: |
           $version = (Get-Content VERSION -Raw).Trim()
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "VERSION must be semver-like, got '$version'" }
           $tag = "v$version"
-          $publish = "false"
-          if ($env:GITHUB_REF_TYPE -eq "tag") {
-            if ($env:GITHUB_REF_NAME -ne $tag) { throw "tag $env:GITHUB_REF_NAME does not match VERSION v$version" }
-            $tag = $env:GITHUB_REF_NAME
-            $publish = "true"
-          } elseif ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch" -and $env:RELEASE_INPUT -eq "true") {
-            $publish = "true"
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne $tag) {
+            throw "tag $env:GITHUB_REF_NAME does not match VERSION v$version"
           }
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          "publish=$publish" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "LARPCODE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "LARPCODE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
@@ -233,7 +214,6 @@ jobs:
           $metadata = [ordered]@{
             version = "${{ steps.version.outputs.version }}"
             tag = "${{ steps.version.outputs.tag }}"
-            publish = "${{ steps.version.outputs.publish }}"
             repository = "$env:GITHUB_REPOSITORY"
             sha = "$env:GITHUB_SHA"
             ref = "$env:GITHUB_REF"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Stages the Windows installer tree under installer/ and optionally runs Inno
-// Setup. Called by .github/workflows/release.yml after the CLI and desktop
+// Setup. Called by .github/workflows/build.yml after the CLI and desktop
 // builds finish; also usable locally.
 //
 // Layout produced (matches installer/LarpCode-Setup.iss):
