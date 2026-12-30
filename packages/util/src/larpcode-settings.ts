@@ -18,7 +18,7 @@ export type Key = "autoRotate" | "autoReset" | "forceTor" | "egress" | "warpProt
 export type Source = "env" | "file" | "default"
 
 export const DEFAULT_AUTO_JB_CATALOG_URL =
-  "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json"
+  "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json"
 
 export const TOR_BRIDGE_TRANSPORT_IDS = ["obfs4", "snowflake", "meek_lite", "meek", "webtunnel"] as const
 export const MAX_TOR_BRIDGES = 64
@@ -70,7 +70,7 @@ export const Defaults: Resolved = {
   autoReset: true,
   autoRotateMaxPerHour: 30,
   forceTor: false,
-  egress: "direct",
+  egress: "warp",
   warpProtocol: "masque",
   resumeAfterRotation: true,
   egressIdentity: false,

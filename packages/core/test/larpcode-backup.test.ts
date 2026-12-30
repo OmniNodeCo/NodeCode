@@ -28,7 +28,6 @@ beforeEach(() => {
   abliterated.resetContent()
   abliterated.setProfile("auto")
   abliterated.setEnabled(false)
-  abliterated.setAutoJbFreeModels(false)
   delete process.env.LARPCODE_AUTO_JB_FREE_MODELS
   for (const id of created.splice(0)) abliterated.deletePreset(id)
   fs.rmSync(abliterated.localProfilesDir(), { recursive: true, force: true })

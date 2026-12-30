@@ -14,6 +14,7 @@ on:
       - "script/request-parity.ts"
       - "script/fixtures/request-parity-stock.json"
       - ".github/workflows/arch-cli.yml"
+      - ".github/workflows/build.yml"
       - ".github/workflows/release.yml"
       - "package.json"
       - "bun.lock"
@@ -25,9 +26,12 @@ on:
       - "packages/**"
       - "packaging/arch/**"
       - "script/install-cli.sh"
+      - "script/release-assets.ts"
       - "script/request-parity.ts"
       - "script/fixtures/request-parity-stock.json"
       - ".github/workflows/arch-cli.yml"
+      - ".github/workflows/build.yml"
+      - ".github/workflows/release.yml"
   workflow_dispatch:
 
 permissions:

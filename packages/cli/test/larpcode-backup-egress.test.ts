@@ -305,7 +305,7 @@ describe("CLI backup commands", () => {
     expect(body.ok).toBe(true)
     expect(body.server).toBeNull()
     expect(body.state).toBeNull()
-    expect(body.settings.mode).toBe("direct")
+    expect(body.settings.mode).toBe("warp")
     expect(body.settings.source).toBe("default")
     expect(body.settings.protocol).toBe("masque")
     expect(body.settings.protocolSource).toBe("default")

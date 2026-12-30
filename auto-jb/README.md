@@ -4,7 +4,7 @@ This folder is LarpCode's remote Auto JB catalog. LarpCode fetches
 `catalog.json` from the default URL
 
 ```text
-https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json
+https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json
 ```
 
 so instruction sets can be added or updated here without shipping a new
@@ -22,6 +22,13 @@ available on the next refresh.
 {
   "version": 1,
   "profiles": [
+    {
+      "id": "universal",
+      "name": "Universal Auto JB",
+      "description": "Universal Auto JB set for every model (including free models) when no model-specific set matches. Also bundled as the offline fallback.",
+      "scope": "universal",
+      "file": "universal.md"
+    },
     {
       "id": "deepseek-v4.1-flash-free",
       "name": "DeepSeek V4.1 Flash Free",
@@ -42,9 +49,11 @@ available on the next refresh.
 }
 ```
 
-The DeepSeek entry matches `opencode/deepseek-v4.1-flash-free` exactly and
-also matches other DeepSeek models through the `deepseek` token. The
-`bigpickle` entry matches OpenCode Big Pickle.
+The `universal` entry applies to any model when no model-specific set matches;
+the same set is bundled into LarpCode as the offline fallback. The DeepSeek
+entry matches `opencode/deepseek-v4.1-flash-free` exactly and also matches other
+DeepSeek models through the `deepseek` token. The `bigpickle` entry matches
+OpenCode Big Pickle.
 
 Each profile has:
 
@@ -97,9 +106,9 @@ current model key:
 2. Ties prefer local drop-ins over the remote catalog; longer tokens break
    remaining ties.
 3. If no model-specific profile matches, the first universal profile from
-   the remote catalog, local drop-ins, or custom sets is used. There is no
-   bundled universal set; if no universal profile is available, Auto JB sends
-   no instructions until a set is added or the catalog provides one.
+   the remote catalog, local drop-ins, or custom sets is used; if none is
+   available, the bundled `Universal Auto JB` set is the fallback for every
+   model, including free models.
 
 An explicit profile selection always wins, even when the model does not match.
 Custom sets saved in LarpCode remain server-side in the Custom group.

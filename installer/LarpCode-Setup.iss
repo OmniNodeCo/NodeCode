@@ -19,7 +19,7 @@
   #define AppVersion "1.1.0"
 #endif
 #define AppPublisher  "Tazmyan"
-#define AppURL        "https://github.com/Tazmyan/LarpCode"
+#define AppURL        "https://github.com/OmniNodeCo/NodeCode"
 ; The primary launcher is the direct-launch .vbs (fast path: ~5s to window).
 ; The in-app Reset/Rotate action runs the reset in-process; no separate reset
 ; shortcut is installed.

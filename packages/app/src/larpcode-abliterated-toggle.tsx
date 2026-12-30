@@ -27,7 +27,7 @@ type AutoJbProfile = {
   match?: string[]
   length: number
   custom?: boolean
-  source?: "catalog" | "local"
+  source?: "catalog" | "local" | "builtin"
 }
 
 type ContentPayload = {

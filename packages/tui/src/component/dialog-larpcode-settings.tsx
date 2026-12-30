@@ -198,10 +198,10 @@ export function DialogLarpcodeSettings() {
         value: "autoJbFreeModels",
         description: `Free models share opencode.ai's free quota. Auto JB adds about ${data.autoJb.estimatedTokens.toLocaleString(
           "en-US",
-        )} tokens per request, so it is skipped for them unless this is on.${
+        )} tokens per request; turn this off to skip Auto JB for free models.${
           data.autoJb.skipped === "free-model" ? " Currently skipped for this free model." : ""
         }`,
-        keywords: "auto jb free models shared pool quota tokens opt-in",
+        keywords: "auto jb free models shared pool quota tokens",
         footer: onOff(data.autoJb.autoJbFreeModels),
         choice: true,
       },

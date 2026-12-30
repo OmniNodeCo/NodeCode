@@ -32,7 +32,7 @@ function payload(autoJb: boolean, selection: string, overrides: SettingsOverride
       warpProtocol: "masque",
       resumeAfterRotation: true,
       egressIdentity: false,
-      autoJbCatalogUrl: "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+      autoJbCatalogUrl: "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
       autoJbCatalogTtlHours: 6,
       ...overrides,
     },
@@ -47,7 +47,7 @@ function payload(autoJb: boolean, selection: string, overrides: SettingsOverride
       length: active.length,
       max: 750000,
       catalog: {
-        url: "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+        url: "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
         ttlHours: 6,
         localDir: "C:\\data\\auto-jb\\local",
         remoteCount: 3,

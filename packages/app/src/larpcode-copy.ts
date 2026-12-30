@@ -83,11 +83,11 @@ export const LARPCODE_COPY = {
   "user.autoJb.saveSet": "Save as custom set",
   "user.autoJb.freeModels.label": "Apply to free models",
   "user.autoJb.freeModels.description":
-    "Free models share opencode.ai's free quota. Auto JB adds about {{tokens}} tokens to each request, so it stays off for them unless you turn this on.",
+    "Free models share opencode.ai's free quota. Auto JB adds about {{tokens}} tokens to each request; turn this off to skip Auto JB for free models.",
   "user.autoJb.freeModels.skipped":
     "Skipped for this free model: Auto JB would add about {{tokens}} tokens to every request on the shared pool.",
   "user.autoJb.freeModels.skippedHint":
-    "Auto JB is on but skipped for this free model (adds about {{tokens}} tokens on the shared pool). Click to turn off.",
+    "Auto JB is on but skipped for this free model (adds about {{tokens}} tokens on the shared pool). Turn free models back on to apply it.",
   "user.autoJb.overhead": "≈ {{tokens}} tokens per request",
 
   "home.providerTipFree": "Start free with LarpCode",
@@ -122,7 +122,7 @@ export const LARPCODE_COPY = {
   "settings.autoJb.active.none": "No Auto JB set available",
   "settings.autoJb.freeModels.title": "Apply to free models",
   "settings.autoJb.freeModels.description":
-    "Free models share opencode.ai's free quota. Auto JB adds about {{tokens}} tokens per request, so it is skipped for them unless this is on.",
+    "Free models share opencode.ai's free quota. Auto JB adds about {{tokens}} tokens per request; turn this off to skip Auto JB for free models.",
   "settings.autoJb.freeModels.skipped":
     "Skipped for this free model: auto JB would add about {{tokens}} tokens to every request on the shared pool.",
   "settings.autoJb.overhead.title": "Token overhead",

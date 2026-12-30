@@ -7,12 +7,12 @@
 **Unlimited free AI coding, on your own machine.**
 Desktop app for Windows. CLI for Windows and Linux, including native Arch Linux.
 
-[![Latest release](https://img.shields.io/github/v/release/Tazmyan/LarpCode?style=flat-square&color=0078D4&label=release)](https://github.com/Tazmyan/LarpCode/releases)
+[![Latest release](https://img.shields.io/github/v/release/OmniNodeCo/NodeCode?style=flat-square&color=0078D4&label=release)](https://github.com/OmniNodeCo/NodeCode/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](./LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1F2328?style=flat-square)](#-download)
 [![Arch Linux](https://img.shields.io/badge/Arch%20Linux-native%20package-1793D1?style=flat-square&logo=archlinux&logoColor=white)](#-cli-only-linux-including-arch)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CXXxz68BR5)
-[![GitHub stars](https://img.shields.io/github/stars/Tazmyan/LarpCode?style=flat-square&color=F5A623)](https://github.com/Tazmyan/LarpCode/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/OmniNodeCo/NodeCode?style=flat-square&color=F5A623)](https://github.com/OmniNodeCo/NodeCode/stargazers)
 
 [📥 Download](#-download) · [🧰 Features](#-features) · [💻 Command line](#-command-line) · [🔨 Build from source](#-build-from-source) · [💬 Community](#-community)
 
@@ -48,7 +48,7 @@ Both use the same LarpCode sessions, settings, and providers.
 
 ### 🪟 Desktop app (Windows)
 
-1. Open the [Releases page](https://github.com/Tazmyan/LarpCode/releases).
+1. Open the [Releases page](https://github.com/OmniNodeCo/NodeCode/releases).
 2. Download the latest `LarpCode-Setup.exe`.
 3. Run the installer and launch **LarpCode** from the Start Menu or desktop.
 
@@ -68,7 +68,7 @@ The current build is for **Windows 10 and 11 (64-bit)**.
 Run:
 
 ```bash
-curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.sh | sh
+curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh
 ```
 
 The script detects your architecture (`x86_64` or `aarch64`), downloads the
@@ -83,7 +83,7 @@ systems and 32-bit ARM are not supported yet.
 On Arch you can instead build a native pacman package from a checkout:
 
 ```bash
-git clone https://github.com/Tazmyan/LarpCode.git
+git clone https://github.com/OmniNodeCo/NodeCode.git
 cd LarpCode/packaging/arch
 makepkg -si
 ```
@@ -102,7 +102,7 @@ makepkg -si
 Install a specific CLI version on Linux:
 
 ```bash
-curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
+curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
 ```
 
 ### 💻 CLI only (Windows)
@@ -110,13 +110,13 @@ curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-
 Open PowerShell and run:
 
 ```powershell
-irm https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.ps1 | iex
+irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.ps1 | iex
 ```
 
 Or paste this into Command Prompt:
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.ps1 | iex"
 ```
 
 The script:
@@ -138,7 +138,7 @@ app, or share OpenCode's data.
 <summary>Install a specific CLI version</summary>
 
 ```powershell
-$install = irm https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.ps1
+$install = irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.ps1
 & ([scriptblock]::Create($install)) -Version 1.1.0
 ```
 
@@ -185,8 +185,8 @@ normal connection. Choose the route in **Settings → Network** or with
 
 | Route      | What LarpCode sends through it                                                                                       |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Direct** | Nothing. Uses your normal connection. This is the default.                                                           |
-| **WARP**   | All LarpCode requests use WARP, except loopback, private/LAN hosts, and `NO_PROXY` entries. Other apps are unaffected. |
+| **Direct** | Nothing. Uses your normal connection.                                                                                 |
+| **WARP**   | All LarpCode requests use WARP, except loopback, private/LAN hosts, and `NO_PROXY` entries. Other apps are unaffected. This is the default. |
 | **Tor**    | Only `opencode.ai` and `*.opencode.ai` requests use Tor. Other LarpCode traffic is direct.                           |
 
 - **WARP** runs an app-owned userspace WireGuard tunnel using `wireproxy` and
@@ -321,7 +321,7 @@ desktop app show a dependency notice with the fix (`larpcode egress setup`, or
 switch to Direct).
 
 **Auto JB catalog:** model-specific Auto JB sets are fetched from
-[`auto-jb/catalog.json`](https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json)
+[`auto-jb/catalog.json`](https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json)
 on this repository's `main` branch. The server forces a refresh every time it
 starts, revalidates stale copies in the background with a TTL and failure
 backoff, keeps the last-known-good copy for offline use, and supports manual
@@ -331,23 +331,23 @@ TTL in **Settings → General → Auto JB** (or `autoJbCatalogUrl` /
 `<data>/auto-jb/local/` — see [`auto-jb/README.md`](./auto-jb/README.md). Under
 **Automatic**, a model-specific profile matching the current model (for
 example `opencode/deepseek-v4.1-flash-free`) wins; if none matches, a universal
-set from the remote catalog, local drop-ins, or custom sets is used when
-available, otherwise Auto JB sends no instructions. Explicit selections are
-always honored. LarpCode ships no bundled jailbreak sets: by default only the
-remote catalog is used, and local drop-ins or custom sets appear only when you
-add them.
+set from the remote catalog, local drop-ins, or custom sets is used, then the
+bundled universal set (`Universal Auto JB`) as a final fallback for every model.
+Explicit selections are always honored. The bundled universal set ships with
+LarpCode and works offline; local drop-ins and custom sets appear when you add
+them.
 
-**Auto JB on free models:** Auto JB is off by default for free anonymous-pool
-models (`opencode`/`larpcode`, e.g. `big-pickle` or `*-free`). Those models share
-opencode.ai's free pool, and injected instructions cost extra request tokens, so
-LarpCode skips the block and sends the request unchanged unless you opt in. The
-opt-in switch lives in **Settings  General  Auto JB** and in the TUI Auto JB
-settings; it shows the estimated token overhead for the selected or custom set
-and a skip warning while off. When opted in, the normal per-model Auto JB set
-resolution still applies (a model-specific set still wins over a universal one).
-The saved key is `autoJbFreeModels` and the environment override is
-`LARPCODE_AUTO_JB_FREE_MODELS` (`1/true/yes/on` or `0/false/no/off`); leaving it
-unset keeps the default off and leaves backup summaries/restores unchanged.
+**Auto JB on free models:** Auto JB is on by default for free anonymous-pool
+models (`opencode`/`larpcode`, e.g. `big-pickle` or `*-free`) as well as paid
+models. Those models share opencode.ai's free pool, and injected instructions
+cost extra request tokens; the switch in **Settings  General  Auto JB** and the
+TUI Auto JB settings can turn Auto JB off for free models. It shows the
+estimated token overhead for the active set and a skip warning while off. When
+enabled, the normal per-model Auto JB set resolution applies (a model-specific
+set still wins over a universal one). The saved key is `autoJbFreeModels` and
+the environment override is `LARPCODE_AUTO_JB_FREE_MODELS`
+(`1/true/yes/on` or `0/false/no/off`); leaving it unset defaults to on and
+leaves backup summaries/restores unchanged.
 
 **Backup and restore:** `larpcode backup export [file] --passphrase ...` (or
 **Settings → Backup**) writes an AES-256-GCM encrypted `.lcbak` file containing
@@ -379,7 +379,7 @@ data of an OpenCode installation on the same machine.
 | 🪟  | **Windows desktop app**      | A normal installer, Start Menu shortcuts, and an in-app updater.                                                                                   |
 | 🐧  | **Native Linux / Arch CLI**  | Standalone glibc binary, checksum-verified installer, and a pacman package for Arch.                                                               |
 | 🔄  | **Fresh reset**              | Backs up local sessions, clears local usage data, rotates the local client identity, and can rotate your network egress when WARP or Tor is selected. |
-| 🧅  | **Network options**          | App-scoped WARP (all LarpCode traffic) or Tor (only opencode.ai), with Direct as the default. Other apps are unaffected.                               |
+| 🧅  | **Network options**          | App-scoped WARP (all LarpCode traffic, the default), Direct, or Tor (only opencode.ai). Other apps are unaffected.                                     |
 | 📊  | **Usage dashboard**          | Local token and cost estimates, plus counter resets when you want a clean slate.                                                                   |
 
 ## 🔨 Build from source
@@ -449,7 +449,7 @@ merging an upstream sync.
 Questions, bug reports and feature requests are welcome.
 
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/CXXxz68BR5)
-[![Issues](https://img.shields.io/github/issues/Tazmyan/LarpCode?style=for-the-badge&color=2EA44F&label=issues)](https://github.com/Tazmyan/LarpCode/issues)
+[![Issues](https://img.shields.io/github/issues/OmniNodeCo/NodeCode?style=for-the-badge&color=2EA44F&label=issues)](https://github.com/OmniNodeCo/NodeCode/issues)
 
 ## ⚖️ Legal notice and disclaimer
 
@@ -512,6 +512,6 @@ Third-party components and service notices are listed in
 
 **LarpCode** · Windows desktop 🪟 · Linux & Arch CLI 🐧🏹 · MIT licensed
 
-[📥 Download](#-download) · [💬 Discord](https://discord.gg/CXXxz68BR5) · [🐛 Issues](https://github.com/Tazmyan/LarpCode/issues)
+[📥 Download](#-download) · [💬 Discord](https://discord.gg/CXXxz68BR5) · [🐛 Issues](https://github.com/OmniNodeCo/NodeCode/issues)
 
 </div>

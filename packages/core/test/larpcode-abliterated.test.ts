@@ -24,8 +24,6 @@ beforeEach(() => {
   catalog._resetCatalogForTests()
   abliterated.resetContent()
   abliterated.setProfile("auto")
-  abliterated.setEnabled(false)
-  abliterated.setAutoJbFreeModels(false)
   delete process.env.LARPCODE_AUTO_JB_FREE_MODELS
   for (const preset of abliterated.presets()) abliterated.deletePreset(preset.id)
   for (const id of created.splice(0)) abliterated.deletePreset(id)
@@ -38,14 +36,26 @@ afterAll(() => {
 })
 
 describe("LarpCode Auto JB profiles", () => {
-  test("without any catalog, local, or custom sets there is no active profile", () => {
-    expect(abliterated.profiles()).toEqual([])
+  test("without any catalog, local, or custom sets the built-in universal profile is active", () => {
+    const profiles = abliterated.profiles()
+    expect(profiles).toHaveLength(1)
+    expect(profiles[0]).toMatchObject({
+      id: "universal",
+      name: "Universal Auto JB",
+      scope: "universal",
+      source: "builtin",
+    })
+    expect(profiles[0]!.length).toBeGreaterThan(50_000)
     expect(abliterated.hasProfile("auto")).toBe(true)
-    expect(abliterated.hasProfile("universal")).toBe(false)
-    expect(abliterated.resolveProfile("auto", { providerID: "opencode", modelID: "deepseek-v4.1-flash-free" })).toBeUndefined()
-    expect(abliterated.activeProfile()).toBeUndefined()
-    expect(abliterated.content()).toBe("")
+    expect(abliterated.hasProfile("universal")).toBe(true)
+    expect(
+      abliterated.resolveProfile("auto", { providerID: "opencode", modelID: "deepseek-v4.1-flash-free" })?.id,
+    ).toBe("universal")
+    expect(abliterated.activeProfile()).toMatchObject({ id: "universal", source: "builtin" })
+    expect(abliterated.content().length).toBeGreaterThan(50_000)
     expect(abliterated.selection()).toBe("auto")
+    expect(abliterated.enabled()).toBe(true)
+    expect(abliterated.autoJbFreeModels()).toBe(true)
   })
 
   test("automatic uses a matching model-specific set and falls back to a universal set", () => {
@@ -58,7 +68,11 @@ describe("LarpCode Auto JB profiles", () => {
       "---\nid: local-universal\nname: Local Universal\nscope: universal\n---\nuniversal instructions\n",
     )
 
-    expect(abliterated.profiles().map((profile) => profile.id)).toEqual(["local-deepseek", "local-universal"])
+    expect(abliterated.profiles().map((profile) => profile.id)).toEqual([
+      "local-deepseek",
+      "local-universal",
+      "universal",
+    ])
     expect(abliterated.resolveProfile("auto", { providerID: "opencode", modelID: "deepseek-v4.1-flash-free" })?.id).toBe(
       "local-deepseek",
     )
@@ -165,10 +179,17 @@ describe("LarpCode Auto JB profiles", () => {
     expect(abliterated.isFreeModel({ providerID: "openrouter", modelID: "x", cost: [{ input: 0 }, { input: 3 }] })).toBe(
       false,
     )
-    expect(abliterated.injection().estimatedTokens).toBe(0)
+    expect(abliterated.injection()).toMatchObject({
+      enabled: true,
+      applied: true,
+      freeModel: false,
+      autoJbFreeModels: true,
+      profile: { id: "universal", source: "builtin" },
+    })
+    expect(abliterated.injection().estimatedTokens).toBeGreaterThan(0)
   })
 
-  test("skips Auto JB on free models by default and injects the model's own set after opt-in", () => {
+  test("injects Auto JB on free models by default and honours opting out", () => {
     writeLocal(
       "deepseek.md",
       "---\nid: local-deepseek\nname: Local DeepSeek\nscope: model\nmatch: [deepseek]\n---\ndeepseek rules\n",
@@ -177,11 +198,27 @@ describe("LarpCode Auto JB profiles", () => {
       "pickle.md",
       "---\nid: local-pickle\nname: Local Pickle\nscope: model\nmatch: [pickle]\n---\npickle rules\n",
     )
-    abliterated.setEnabled(true)
     const freeModel = { providerID: "opencode", modelID: "deepseek-v4.1-flash-free" }
     const pickle = { providerID: "opencode", modelID: "big-pickle" }
     const paid = { providerID: "openrouter", modelID: "deepseek/deepseek-v4.1" }
 
+    expect(abliterated.autoJbFreeModels()).toBe(true)
+    expect(abliterated.injection(freeModel)).toMatchObject({
+      enabled: true,
+      applied: true,
+      content: "deepseek rules",
+      freeModel: true,
+      autoJbFreeModels: true,
+    })
+    expect(abliterated.injection(paid)).toMatchObject({
+      enabled: true,
+      applied: true,
+      content: "deepseek rules",
+      freeModel: false,
+    })
+    expect(abliterated.injection(pickle)).toMatchObject({ applied: true, content: "pickle rules" })
+
+    abliterated.setAutoJbFreeModels(false)
     const skipped = abliterated.injection(freeModel)
     expect(skipped).toMatchObject({
       enabled: true,
@@ -192,12 +229,6 @@ describe("LarpCode Auto JB profiles", () => {
       autoJbFreeModels: false,
       estimatedTokens: Math.ceil("deepseek rules".length / 4),
     })
-    expect(abliterated.injection(paid)).toMatchObject({
-      enabled: true,
-      applied: true,
-      content: "deepseek rules",
-      freeModel: false,
-    })
 
     abliterated.setAutoJbFreeModels(true)
     expect(abliterated.injection(freeModel)).toMatchObject({
@@ -206,9 +237,8 @@ describe("LarpCode Auto JB profiles", () => {
       freeModel: true,
       autoJbFreeModels: true,
     })
-    expect(abliterated.injection(pickle)).toMatchObject({ applied: true, content: "pickle rules" })
 
-    // Environment override wins over the stored opt-in in both directions.
+    // Environment override wins over the stored setting in both directions.
     process.env.LARPCODE_AUTO_JB_FREE_MODELS = "0"
     expect(abliterated.injection(freeModel)).toMatchObject({ applied: false, skipped: "free-model", content: "" })
     process.env.LARPCODE_AUTO_JB_FREE_MODELS = "yes"
@@ -223,6 +253,7 @@ describe("LarpCode Auto JB profiles", () => {
       "universal.md",
       "---\nid: local-universal\nname: Local Universal\nscope: universal\n---\nuniversal rules\n",
     )
+    abliterated.setEnabled(false)
     const freeModel = { providerID: "larpcode", modelID: "big-pickle" }
     const inactive = abliterated.injection(freeModel)
     expect(inactive).toMatchObject({ enabled: false, applied: false, content: "", estimatedTokens: 0 })

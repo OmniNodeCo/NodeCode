@@ -54,18 +54,18 @@ function readSettings(): Record<string, unknown> {
 }
 
 describe("LarpCode settings", () => {
-  test("defaults to Direct, auto-rotate on, and a 30/hour cap", () => {
+  test("defaults to WARP, auto-rotate on, and a 30/hour cap", () => {
     expect(settings.filePath()).toBe(settingsPath)
     expect(settings.resolved()).toEqual({
       autoRotate: true,
       autoReset: true,
       autoRotateMaxPerHour: 30,
       forceTor: false,
-      egress: "direct",
+      egress: "warp",
       warpProtocol: "masque",
       resumeAfterRotation: true,
       egressIdentity: false,
-      autoJbCatalogUrl: "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+      autoJbCatalogUrl: "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
       autoJbCatalogTtlHours: 6,
       torBridges: [],
       warpUpstreamProxy: "",
@@ -101,7 +101,7 @@ describe("LarpCode settings", () => {
     writeSettings({ [legacyKey]: true, autoRotate: false, staleKey: "value" })
     const resolved = settings.resolved()
     expect(resolved.autoRotate).toBe(false)
-    expect(resolved.egress).toBe("direct")
+    expect(resolved.egress).toBe("warp")
     expect(resolved.forceTor).toBe(false)
     expect(legacyKey in resolved).toBe(false)
 
@@ -112,9 +112,9 @@ describe("LarpCode settings", () => {
     expect("staleKey" in stored).toBe(false)
   })
 
-  test("a legacy fallback-only file still resolves to Direct", () => {
+  test("a legacy fallback-only file still resolves to WARP", () => {
     writeSettings({ [legacyKey]: true })
-    expect(settings.resolved().egress).toBe("direct")
+    expect(settings.resolved().egress).toBe("warp")
     expect(settings.sources().egress).toBe("default")
   })
 
@@ -166,11 +166,11 @@ describe("LarpCode settings", () => {
       autoReset: true,
       autoRotateMaxPerHour: 30,
       forceTor: false,
-      egress: "direct",
+      egress: "warp",
       warpProtocol: "masque",
       resumeAfterRotation: true,
       egressIdentity: false,
-      autoJbCatalogUrl: "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+      autoJbCatalogUrl: "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
       autoJbCatalogTtlHours: 6,
       torBridges: [],
       warpUpstreamProxy: "",
@@ -201,11 +201,11 @@ describe("LarpCode settings", () => {
       autoReset: true,
       autoRotateMaxPerHour: 30,
       forceTor: false,
-      egress: "direct",
+      egress: "warp",
       warpProtocol: "masque",
       resumeAfterRotation: true,
       egressIdentity: false,
-      autoJbCatalogUrl: "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+      autoJbCatalogUrl: "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
       autoJbCatalogTtlHours: 6,
       torBridges: [],
       warpUpstreamProxy: "",
@@ -246,7 +246,7 @@ describe("LarpCode settings", () => {
   test("malformed JSON falls back to defaults and is replaced on write", () => {
     fs.mkdirSync(path.dirname(settingsPath), { recursive: true })
     fs.writeFileSync(settingsPath, "{not json", "utf8")
-    expect(settings.resolved().egress).toBe("direct")
+    expect(settings.resolved().egress).toBe("warp")
     settings.set({ egress: "warp" })
     expect(readSettings()).toEqual({ forceTor: false, egress: "warp" })
   })

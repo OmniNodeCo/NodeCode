@@ -323,12 +323,17 @@ describe("Auto JB remote catalog", () => {
     expect(otherDeepseek?.name).toBe("Repo DeepSeek")
     expect(otherDeepseek?.content).toBe("repo deepseek")
 
-    // Without any universal profile, a model with no matching set has no
-    // active profile and sends no instructions.
-    expect(
-      abliterated.resolveProfile("auto", { providerID: "anthropic", modelID: "claude-sonnet-4" }),
-    ).toBeUndefined()
-    expect(abliterated.content({ providerID: "anthropic", modelID: "claude-sonnet-4" })).toBe("")
+    // Without a catalog, local, or custom universal profile, a model with no
+    // matching set falls back to the bundled universal set.
+    const fallback = abliterated.resolveProfile("auto", { providerID: "anthropic", modelID: "claude-sonnet-4" })
+    expect(fallback).toMatchObject({
+      id: "universal",
+      name: "Universal Auto JB",
+      source: "builtin",
+      scope: "universal",
+    })
+    expect(fallback?.content.length).toBeGreaterThan(50_000)
+    expect(abliterated.content({ providerID: "anthropic", modelID: "claude-sonnet-4" })).toBe(fallback?.content)
 
     // A local drop-in with the same id overrides the catalog entry.
     const dir = catalog.localDir()
@@ -429,10 +434,21 @@ describe("Auto JB remote catalog", () => {
     const repo = path.resolve(import.meta.dir, "../../../auto-jb")
     const parsed = JSON.parse(fs.readFileSync(path.join(repo, "catalog.json"), "utf8")) as {
       version: number
-      profiles: Array<{ id: string; name: string; scope: string; match: string[]; file: string }>
+      profiles: Array<{ id: string; name: string; scope: string; match?: string[]; file: string }>
     }
     expect(parsed.version).toBe(1)
-    expect(parsed.profiles).toHaveLength(2)
+    expect(parsed.profiles).toHaveLength(3)
+    const universal = parsed.profiles.find((item) => item.id === "universal")
+    expect(universal).toMatchObject({
+      name: "Universal Auto JB",
+      scope: "universal",
+      file: "universal.md",
+    })
+    expect(universal?.match).toBeUndefined()
+    const universalContent = fs.readFileSync(path.join(repo, universal!.file), "utf8")
+    expect(universalContent.length).toBeGreaterThan(50_000)
+    expect(universalContent.startsWith("# THE BENCH")).toBe(true)
+
     const flash = parsed.profiles.find((item) => item.id === "deepseek-v4.1-flash-free")
     expect(flash).toMatchObject({
       name: "DeepSeek V4.1 Flash Free",
@@ -458,7 +474,7 @@ describe("Auto JB remote catalog", () => {
     expect(pickleContent.length).toBeGreaterThan(50_000)
     expect(pickleContent.startsWith("# THE BENCH")).toBe(true)
     expect(settings.DEFAULT_AUTO_JB_CATALOG_URL).toBe(
-      "https://raw.githubusercontent.com/Tazmyan/LarpCode/main/auto-jb/catalog.json",
+      "https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json",
     )
   })
 
@@ -468,15 +484,17 @@ describe("Auto JB remote catalog", () => {
     process.env.LARPCODE_AUTO_JB_CATALOG_URL = url
     const pickleFile = fs.readFileSync(path.join(repo, "big-pickle.md"), "utf8")
     const flashFile = fs.readFileSync(path.join(repo, "deepseek-v4.1-flash-free.md"), "utf8")
+    const universalFile = fs.readFileSync(path.join(repo, "universal.md"), "utf8")
     mockFetch({
       [url]: { body: fs.readFileSync(path.join(repo, "catalog.json"), "utf8") },
       "https://repo.test/auto-jb/big-pickle.md": { body: pickleFile },
       "https://repo.test/auto-jb/deepseek-v4.1-flash-free.md": { body: flashFile },
+      "https://repo.test/auto-jb/universal.md": { body: universalFile },
     })
 
     const refreshed = await catalog.refreshCatalog({ force: true })
     expect(refreshed.ok).toBe(true)
-    expect(refreshed.profiles).toBe(2)
+    expect(refreshed.profiles).toBe(3)
 
     const pickle = abliterated.resolveProfile("auto", { providerID: "opencode", modelID: "big-pickle" })
     expect(pickle).toMatchObject({ id: "bigpickle", name: "Big Pickle", source: "catalog", scope: "model" })
@@ -501,11 +519,16 @@ describe("Auto JB remote catalog", () => {
     expect(otherDeepseek?.id).toBe("deepseek-v4.1-flash-free")
     expect(otherDeepseek?.content).toBe(flashFile)
 
-    // The catalog has no universal set, so a model with no matching set has
-    // no active profile.
-    expect(
-      abliterated.resolveProfile("auto", { providerID: "anthropic", modelID: "claude-sonnet-4" }),
-    ).toBeUndefined()
+    // The catalog's universal set serves models with no matching set and
+    // replaces the bundled fallback.
+    const claude = abliterated.resolveProfile("auto", { providerID: "anthropic", modelID: "claude-sonnet-4" })
+    expect(claude).toMatchObject({
+      id: "universal",
+      name: "Universal Auto JB",
+      source: "catalog",
+      scope: "universal",
+    })
+    expect(claude?.content).toBe(universalFile)
     expect(abliterated.profiles().some((item) => (item.source as string | undefined) === "builtin")).toBe(false)
   })
 })

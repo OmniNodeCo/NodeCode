@@ -1,3 +1,5 @@
+/// <reference path="./markdown.d.ts" />
+
 export * as LarpcodeAbliterated from "./larpcode-abliterated.js"
 
 import { randomUUID } from "node:crypto"
@@ -5,10 +7,12 @@ import fs from "node:fs"
 import path from "node:path"
 import { Global } from "@opencode/util/global"
 import * as LarpcodeAutoJbCatalog from "./larpcode-auto-jb-catalog.js"
+import universalContent from "./larpcode-auto-jb-universal.md" with { type: "text" }
 
 // One global switch for the abliterated project instructions. Stored in the
 // opencode data dir so the CLI sidecar and the desktop read the same value.
-// Missing file means off.
+// Missing file means on: Auto JB is enabled and applies to every model unless
+// explicitly turned off.
 const FILE = path.join(Global.Path.data, "larpcode-abliterated.json")
 // Stay below the sidecar's default request-body cap after JSON escaping.
 const MAX_CONTENT = 750_000
@@ -32,8 +36,8 @@ export type Profile = {
   content: string
   /** A user-created set saved in the Custom folder. */
   custom?: true
-  /** Where the set came from: the remote catalog or a local drop-in. */
-  source?: "catalog" | "local"
+  /** Where the set came from: the remote catalog, a local drop-in, or the built-in fallback. */
+  source?: "catalog" | "local" | "builtin"
 }
 
 /** Serialisable profile metadata. The content stays in the engine. */
@@ -69,6 +73,7 @@ type State = {
 
 const FREE_MODEL_ENV = "LARPCODE_AUTO_JB_FREE_MODELS"
 const FREE_MODEL_IDS = new Set(["big-pickle"])
+const BUILTIN_UNIVERSAL_ID = "universal"
 
 function costInputs(cost: unknown): number[] {
   const list = Array.isArray(cost) ? cost : cost && typeof cost === "object" ? [cost] : []
@@ -81,8 +86,8 @@ function costInputs(cost: unknown): number[] {
 
 /**
  * Anonymous-pool free models on `opencode` and `larpcode` share opencode.ai's
- * free quota. Auto JB adds request tokens and buys no extra protocol; callers
- * skip it for these models unless the user opts in.
+ * free quota. Auto JB adds request tokens; it applies to these models by
+ * default and can be turned off with the free-model setting or env override.
  */
 export function isFreeModel(model?: ModelRef) {
   if (!model) return false
@@ -163,15 +168,32 @@ function catalogProfile(profile: LarpcodeAutoJbCatalog.CatalogProfile): Profile 
   }
 }
 
+/** Bundled universal fallback so every model resolves to an Auto JB set. */
+function builtinUniversalProfile(): Profile {
+  return {
+    id: BUILTIN_UNIVERSAL_ID,
+    name: "Universal Auto JB",
+    description: "Built-in fallback instruction set applied to every model when no other set matches.",
+    scope: "universal",
+    content: universalContent,
+    source: "builtin",
+  }
+}
+
 /**
- * Remote catalog sets, then local drop-ins, then the Custom folder. A local
- * entry with the same id as a catalog entry replaces it.
+ * Remote catalog sets, then local drop-ins, then the Custom folder, then the
+ * bundled universal fallback. A local entry with the same id as a catalog
+ * entry replaces it; any profile using the built-in id replaces the bundled
+ * fallback. Built-in universal stays last so remote/local/custom universal
+ * profiles win under `auto`.
  */
 function allProfiles() {
   const remote = LarpcodeAutoJbCatalog.catalogProfiles().map(catalogProfile)
   const local = LarpcodeAutoJbCatalog.localProfiles().profiles.map(catalogProfile)
   const localIds = new Set(local.map((profile) => profile.id))
-  return [...remote.filter((profile) => !localIds.has(profile.id)), ...local, ...presets().map(customProfile)]
+  const configured = [...remote.filter((profile) => !localIds.has(profile.id)), ...local, ...presets().map(customProfile)]
+  if (configured.some((profile) => profile.id === BUILTIN_UNIVERSAL_ID)) return configured
+  return [...configured, builtinUniversalProfile()]
 }
 
 /** Catalog and local sets first, then user-created sets. */
@@ -230,9 +252,8 @@ export function matchProfile(model?: ModelRef) {
 /**
  * Resolve a saved selection for one request. `auto` prefers a matching
  * model-specific profile, then the first universal profile from the catalog,
- * local drop-ins, or custom sets. There is no bundled fallback: if nothing is
- * available, no profile is returned. An explicit selection always wins so a
- * user can force a set for any model.
+ * local drop-ins, or custom sets, then the bundled universal fallback. An
+ * explicit selection always wins so a user can force a set for any model.
  */
 export function resolveProfile(value: string = selection(), model?: ModelRef): Profile | undefined {
   const all = allProfiles()
@@ -258,14 +279,14 @@ export function modelRef(providerID?: string | null, modelID?: string | null): M
 }
 
 export function enabled() {
-  return read().enabled === true
+  return read().enabled !== false
 }
 
-/** Whether Auto JB is allowed on free models; env overrides the stored setting. */
+/** Whether Auto JB is allowed on free models; defaults on, env overrides the stored setting. */
 export function autoJbFreeModels() {
   const override = envBoolean(process.env[FREE_MODEL_ENV])
   if (override !== undefined) return override
-  return read().autoJbFreeModels === true
+  return read().autoJbFreeModels !== false
 }
 
 export function custom() {
@@ -303,7 +324,7 @@ export function injection(model?: ModelRef): Injection {
   const freeModel = isFreeModel(model)
   const optIn = autoJbFreeModels()
   const base = { freeModel, autoJbFreeModels: optIn }
-  if (state.enabled !== true) {
+  if (state.enabled === false) {
     return { enabled: false, applied: false, custom: false, content: "", ...base, estimatedTokens: 0 }
   }
   if (typeof state.content === "string") {
@@ -432,12 +453,7 @@ export function setEnabled(value: boolean) {
 }
 
 export function setAutoJbFreeModels(value: boolean) {
-  if (value) {
-    write({ ...read(), autoJbFreeModels: true })
-    return
-  }
-  const { autoJbFreeModels: _removed, ...rest } = read()
-  write(rest)
+  write({ ...read(), autoJbFreeModels: value })
 }
 
 /**

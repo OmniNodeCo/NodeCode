@@ -4,7 +4,7 @@
 #
 # This PKGBUILD builds the checkout it lives in:
 #
-#   git clone https://github.com/Tazmyan/LarpCode.git
+#   git clone https://github.com/OmniNodeCo/NodeCode.git
 #   cd LarpCode/packaging/arch
 #   makepkg -si
 #
@@ -26,7 +26,7 @@ pkgver=$(cat "$(dirname "${BASH_SOURCE[0]}")/../../VERSION" 2>/dev/null || echo 
 pkgrel=2
 pkgdesc="AI coding agent for the terminal (LarpCode CLI, no desktop app)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/Tazmyan/LarpCode"
+url="https://github.com/OmniNodeCo/NodeCode"
 license=('MIT')
 depends=('glibc')
 makedepends=('bun')

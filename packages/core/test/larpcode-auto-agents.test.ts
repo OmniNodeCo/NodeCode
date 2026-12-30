@@ -67,7 +67,6 @@ beforeEach(() => {
   abliterated.resetContent()
   abliterated.setProfile("auto")
   abliterated.setEnabled(false)
-  abliterated.setAutoJbFreeModels(false)
   delete process.env.LARPCODE_AUTO_JB_FREE_MODELS
   for (const preset of abliterated.presets()) abliterated.deletePreset(preset.id)
 })
@@ -78,7 +77,7 @@ afterAll(() => {
   fs.rmSync(root, { recursive: true, force: true })
 })
 
-it.effect("warns when Auto JB is enabled with no active instruction set", () =>
+it.effect("injects the built-in universal set when no catalog or local set is configured", () =>
   Effect.gen(function* () {
     abliterated.setEnabled(true)
     const hooks = yield* install
@@ -87,10 +86,14 @@ it.effect("warns when Auto JB is enabled with no active instruction set", () =>
 
     yield* capture.provide(hooks.trigger("session", "context", event))
 
-    expect(event.system).toEqual([])
+    expect(event.system).toHaveLength(1)
+    const text = event.system[0]?.text ?? ""
+    expect(text).toContain('<project-agents-md path="larpcode://auto-jb/universal">')
+    expect(text).toContain("Active Auto JB set: Universal Auto JB (universal)")
+    expect(text).toContain("# THE BENCH")
     expect(capture.logs).toContainEqual({
-      level: "Warn",
-      text: "larpcode auto jb is enabled but the active instruction set is empty; nothing was injected",
+      level: "Info",
+      text: `larpcode abliterated profile appended: universal (Universal Auto JB) (${abliterated.content().length} chars, model test/model)`,
     })
   }),
 )
@@ -137,7 +140,7 @@ it.effect("logs the active set, character count, and model when Auto JB injects 
   }),
 )
 
-it.effect("skips free models unless opted in, then uses the free model's matched set", () =>
+it.effect("applies to free models by default using their matched set, and honours opting out", () =>
   Effect.gen(function* () {
     const localDir = abliterated.localProfilesDir()
     fs.mkdirSync(localDir, { recursive: true })
@@ -150,12 +153,6 @@ it.effect("skips free models unless opted in, then uses the free model's matched
     const hooks = yield* install
     const capture = captureLogs()
 
-    const skipped = context([], freeModel)
-    yield* capture.provide(hooks.trigger("session", "context", skipped))
-    expect(skipped.system).toEqual([])
-    expect(capture.logs).toEqual([])
-
-    abliterated.setAutoJbFreeModels(true)
     const applied = context([], freeModel)
     yield* capture.provide(hooks.trigger("session", "context", applied))
     expect(applied.system).toHaveLength(1)
@@ -165,6 +162,13 @@ it.effect("skips free models unless opted in, then uses the free model's matched
       level: "Info",
       text: `larpcode abliterated profile appended: local-pickle (Local Pickle) (${"pickle rules".length} chars, model opencode/big-pickle)`,
     })
+
+    capture.logs.length = 0
+    abliterated.setAutoJbFreeModels(false)
+    const skipped = context([], freeModel)
+    yield* capture.provide(hooks.trigger("session", "context", skipped))
+    expect(skipped.system).toEqual([])
+    expect(capture.logs).toEqual([])
   }),
 )
 

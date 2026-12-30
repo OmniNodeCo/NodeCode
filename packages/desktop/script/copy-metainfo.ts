@@ -43,13 +43,13 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <content_rating type="oars-1.1" />
 
-  <url type="bugtracker">https://github.com/Tazmyan/LarpCode/issues</url>
-  <url type="homepage">https://github.com/Tazmyan/LarpCode</url>
-  <url type="vcs-browser">https://github.com/Tazmyan/LarpCode</url>
+  <url type="bugtracker">https://github.com/OmniNodeCo/NodeCode/issues</url>
+  <url type="homepage">https://github.com/OmniNodeCo/NodeCode</url>
+  <url type="vcs-browser">https://github.com/OmniNodeCo/NodeCode</url>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/Tazmyan/LarpCode/main/packages/web/src/assets/lander/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/packages/web/src/assets/lander/screenshot.png</image>
     </screenshot>
   </screenshots>
 </component>

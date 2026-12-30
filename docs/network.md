@@ -6,7 +6,7 @@ requires admin rights, or captures other applications. Your browser, games,
 shell, and other tools keep using your normal connection.
 
 The route is chosen in **Settings → Network** or with
-`larpcode egress mode direct|warp|tor`. **Direct** is the default and means
+`larpcode egress mode direct|warp|tor`. **WARP** is the default; **Direct** means
 “use your normal connection”.
 
 ## Ownership
@@ -206,8 +206,8 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
 
 ## Direct parity and the shared free pool
 
-Direct is the default and is meant to be indistinguishable from stock OpenCode
-on the wire. No LarpCode layer adds probes, retries, or extra `opencode.ai`
+Direct is selectable in **Settings → Network** and is meant to be
+indistinguishable from stock OpenCode on the wire. No LarpCode layer adds probes, retries, or extra `opencode.ai`
 requests in Direct:
 
 - **No proxy path.** The shared router returns the direct route without a
@@ -244,8 +244,8 @@ requests in Direct:
   `--write-fixture` refreshes the checked-in stock snapshot at
   `script/fixtures/request-parity-stock.json`. The harness arms the real
   `LarpcodeAutoAgentsPlugin` with Auto JB content through
-  `LarpcodeAbliterated.setContent` / `setEnabled(true)` and leaves the free-model
-  opt-in off, asserting the snapshot
+  `LarpcodeAbliterated.setContent` / `setEnabled(true)` and turns the free-model
+  switch off explicitly, asserting the snapshot
   `{ skipped: "free-model", content: "", estimatedTokens }` and that the Auto JB
   payload is absent from the request body. CI runs `bun script/request-parity.ts`
   and `packages/core/test/larpcode-request-parity.test.ts` in the
@@ -271,16 +271,17 @@ diagnostics report). There is no `fallbackModel`/`askOnPoolLimit` setting and
 no automatic retry or model switch. The **LarpCode** provider's **Kilo
 Free** model is a separate built-in provider and is only used when selected.
 
-**Auto JB on free models.** Because injected instructions add tokens to every
-request on a pool whose quota is shared, Auto JB skips free models by default
-(`opencode`/`larpcode`, explicit model `free` flag, or zero input cost) and
-reports the estimated overhead (`Math.ceil(chars / 4)`) in the desktop and TUI
-settings. Users can opt in with the **Free models** switch
-(`autoJbFreeModels` in `larpcode-abliterated.json`, or
+**Auto JB on free models.** Injected instructions add tokens to every request
+on a pool whose quota is shared (`opencode`/`larpcode`, explicit model `free`
+flag, or zero input cost), but Auto JB applies to free models by default just
+like other models and reports the estimated overhead (`Math.ceil(chars / 4)`) in
+the desktop and TUI settings. Users can turn it off for free models with the
+**Free models** switch (`autoJbFreeModels` in `larpcode-abliterated.json`, or
 `LARPCODE_AUTO_JB_FREE_MODELS=1|true|yes|on` / `0|false|no|off`, which overrides
-the stored value when valid). When opted in, per-model profile resolution still
-runs first, so a matched model-specific set is used on that free model. When the
-key is absent the default is off and backup summaries/restores are unchanged.
+the stored value when valid). Per-model profile resolution still runs first, so
+a matched model-specific set is used on that free model; otherwise the universal
+set (including the bundled `Universal Auto JB` fallback) applies. When the key is
+absent the default is on and backup summaries/restores are unchanged.
 
 ## Readiness proofs
 

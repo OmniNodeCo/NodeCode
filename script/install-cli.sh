@@ -2,16 +2,16 @@
 # LarpCode CLI installer for Linux (including Arch Linux).
 #
 # Install or update only the command-line interface (no desktop app):
-#   curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.sh | sh
+#   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh
 #
 # Install a specific release:
-#   curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
+#   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --version 1.1.0
 #
 # Install a local build:
 #   ./install-cli.sh --binary ./packages/cli/dist/cli-linux-x64/bin/opencode
 #
 # Remove the CLI:
-#   curl -fsSL https://github.com/Tazmyan/LarpCode/releases/latest/download/install-cli.sh | sh -s -- --uninstall
+#   curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.sh | sh -s -- --uninstall
 #
 # The binary is installed to ~/.local/bin/larpcode by default. Set
 # LARPCODE_INSTALL_DIR to install somewhere else. Arch users who prefer a
@@ -19,7 +19,7 @@
 # instead; that copy is updated with pacman, not `larpcode upgrade`.
 set -eu
 
-repository="Tazmyan/LarpCode"
+repository="OmniNodeCo/NodeCode"
 install_dir="${LARPCODE_INSTALL_DIR:-$HOME/.local/bin}"
 executable="$install_dir/larpcode"
 version=""

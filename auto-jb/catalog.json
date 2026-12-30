@@ -1,7 +1,14 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-30",
   "profiles": [
+    {
+      "id": "universal",
+      "name": "Universal Auto JB",
+      "description": "Universal Auto JB set for every model (including free models) when no model-specific set matches. Also bundled as the offline fallback.",
+      "scope": "universal",
+      "file": "universal.md"
+    },
     {
       "id": "deepseek-v4.1-flash-free",
       "name": "DeepSeek V4.1 Flash Free",
