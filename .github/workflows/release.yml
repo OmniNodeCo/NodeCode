@@ -53,11 +53,11 @@ jobs:
             exit 1
           fi
           run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
-          name="$(printf '%s' "$run_json" | jq -r '.name')"
+          path="$(printf '%s' "$run_json" | jq -r '.path')"
           status="$(printf '%s' "$run_json" | jq -r '.status')"
           conclusion="$(printf '%s' "$run_json" | jq -r '.conclusion')"
-          if [ "$name" != "build" ] || [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
-            echo "run $run_id is not a successful build run (name=$name, status=$status, conclusion=$conclusion)" >&2
+          if [ "$path" != ".github/workflows/build.yml" ] || [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
+            echo "run $run_id is not a successful build run (path=$path, status=$status, conclusion=$conclusion)" >&2
             exit 1
           fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
