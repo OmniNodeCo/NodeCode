@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { mkdirSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, rmSync } from "node:fs"
 import { enableCompileCache } from "node:module"
 import { homedir, tmpdir } from "node:os"
 import path from "node:path"
@@ -16,6 +16,22 @@ const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 // drops XDG_STATE_HOME so the app follows the user's shell, but LarpCode keeps
 // its data, config, cache and service registration away from OpenCode's.
 export const XDG_ROOT_ENV = "LARPCODE_DESKTOP_XDG_ROOT"
+
+// Portable builds are extracted folders with a portable.flag marker at the
+// root (next to electron/ and desktop-pkg/). The launcher may also pass the
+// root explicitly through LARPCODE_PORTABLE_DIR.
+export const PORTABLE_ROOT_ENV = "LARPCODE_PORTABLE_DIR"
+export const PORTABLE_MARKER = "portable.flag"
+
+export function portableRoot(): string | undefined {
+  const configured = process.env[PORTABLE_ROOT_ENV]?.trim()
+  if (configured) return path.resolve(configured)
+  const candidates = new Set([path.dirname(app.getAppPath()), path.dirname(path.dirname(process.execPath))])
+  for (const root of candidates) {
+    if (existsSync(path.join(root, PORTABLE_MARKER))) return root
+  }
+  return undefined
+}
 
 export function applyXdgRoots(root: string) {
   process.env[XDG_ROOT_ENV] = root
@@ -57,13 +73,23 @@ export function configureApplication() {
     app.commandLine.appendSwitch("enable-precise-memory-info")
 
   const testRoot = createTestRoot()
-  app.setPath("userData", testRoot ? path.join(testRoot, "desktop") : path.join(app.getPath("appData"), APP_ID))
+  const portable = testRoot ? undefined : portableRoot()
 
   if (testRoot) {
+    app.setPath("userData", path.join(testRoot, "desktop"))
     app.setPath("sessionData", path.join(testRoot, "session"))
 
     if (testOnboarding) app.setPath("documents", path.join(testRoot, "documents"))
+  } else if (portable) {
+    // Keep every portable artifact (desktop profile, sidecar state, caches,
+    // staged CLI copy) inside the extracted folder so deleting it leaves no
+    // trace on the host profile.
+    const data = path.join(portable, "data")
+    mkdirSync(data, { recursive: true })
+    app.setPath("userData", data)
+    applyXdgRoots(path.join(data, "xdg"))
   } else {
+    app.setPath("userData", path.join(app.getPath("appData"), APP_ID))
     // Keep the CLI sidecar's config, data, cache and service registration under
     // LarpCode's userData. Without this an installed OpenCode shares
     // ~/.local/share/opencode, ~/.config/opencode and the service registration

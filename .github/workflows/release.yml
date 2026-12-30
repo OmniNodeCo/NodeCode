@@ -145,7 +145,7 @@ jobs:
           run-id: ${{ needs.prepare.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download Windows GUI installer
+      - name: Download Windows GUI build
         uses: actions/download-artifact@v4
         with:
           name: gui-windows-x64
@@ -175,7 +175,8 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            dist/release/LarpCode-Setup.exe
+            dist/release/NodeCode-Setup.exe
+            dist/release/NodeCode-Portable.zip
             dist/release/larpcode.exe
             dist/release/larpcode-linux-x64
             dist/release/larpcode-linux-arm64

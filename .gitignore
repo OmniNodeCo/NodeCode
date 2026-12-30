@@ -53,6 +53,7 @@ tsconfig.tsbuildinfo
 # Installer inputs and staging (built by script/stage-installer.ts)
 installer/app/
 installer/dist/
+installer/portable/
 installer/.deps-download/
 installer/.electron-download/
 installer/deps/warp/

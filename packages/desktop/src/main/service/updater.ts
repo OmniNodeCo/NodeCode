@@ -29,6 +29,7 @@ import * as os from "node:os"
 import * as path from "node:path"
 import { nativeT } from "../native/translations"
 import { VERSION } from "../constants"
+import { portableRoot } from "../lifecycle/configure"
 
 const POLL_INITIAL_DELAY_MS = 30_000
 const POLL_INTERVAL_MS = 6 * 60 * 60 * 1000
@@ -111,7 +112,7 @@ async function downloadVerify(meta: UpdateMeta): Promise<string | undefined> {
   // Fresh filename per version so a failed previous download doesn't
   // leave a stale file that passes the sha check later for the wrong
   // version string.
-  const dest = path.join(dir, `LarpCode-Setup-${meta.version.replace(/[^A-Za-z0-9._-]/g, "_")}.exe`)
+  const dest = path.join(dir, `NodeCode-Setup-${meta.version.replace(/[^A-Za-z0-9._-]/g, "_")}.exe`)
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS)
@@ -187,13 +188,17 @@ export function registerUpdater(): void {
   if (initialTimer) clearTimeout(initialTimer)
   if (pollTimer) clearInterval(pollTimer)
 
-  initialTimer = setTimeout(() => {
-    void tryUpdateCheck().catch(() => undefined)
-  }, POLL_INITIAL_DELAY_MS)
+  // Portable copies are updated by extracting a newer archive over them; the
+  // Inno Setup updater only targets installed builds.
+  if (!portableRoot()) {
+    initialTimer = setTimeout(() => {
+      void tryUpdateCheck().catch(() => undefined)
+    }, POLL_INITIAL_DELAY_MS)
 
-  pollTimer = setInterval(() => {
-    void tryUpdateCheck().catch(() => undefined)
-  }, POLL_INTERVAL_MS)
+    pollTimer = setInterval(() => {
+      void tryUpdateCheck().catch(() => undefined)
+    }, POLL_INTERVAL_MS)
+  }
 
   ipcMain.handle("larpcode:update-status", async () => {
     if (!currentUpdate) return { ready: false }

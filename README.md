@@ -33,15 +33,19 @@ connect your own provider, or use a local model and start coding.
 
 LarpCode comes in two shapes. Choose one:
 
-| Platform             | Desktop app | CLI | How to install                                          |
-| -------------------- | :---------: | :-: | ------------------------------------------------------- |
-| 🪟 Windows           |     ✅      | ✅  | `LarpCode-Setup.exe`, or the PowerShell CLI installer   |
-| 🐧 Linux x64 / ARM64 |      —      | ✅  | One-line `install-cli.sh` (picks your architecture)     |
-| 🏹 Arch Linux / ARM  |      —      | ✅  | `install-cli.sh`, or a native pacman package (PKGBUILD) |
-| 🍎 macOS Intel / ARM |      —      | ✅  | One-line `install-cli.sh` (Intel and Apple Silicon)     |
+| Platform             | Desktop app | CLI | How to install                                                                                          |
+| -------------------- | :---------: | :-: | ------------------------------------------------------------------------------------------------------- |
+| 🪟 Windows           |     ✅      | ✅  | `NodeCode-Setup.exe` (installer), `NodeCode-Portable.zip` (GUI only), or the PowerShell CLI installer    |
+| 🐧 Linux x64 / ARM64 |      —      | ✅  | One-line `install-cli.sh` (picks your architecture)                                                     |
+| 🏹 Arch Linux / ARM  |      —      | ✅  | `install-cli.sh`, or a native pacman package (PKGBUILD)                                                 |
+| 🍎 macOS Intel / ARM |      —      | ✅  | One-line `install-cli.sh` (Intel and Apple Silicon)                                                     |
 
 - **Desktop app (Windows, recommended)**: the full graphical app plus the
   `larpcode` terminal command.
+- **Portable desktop app (Windows, GUI only)**: extract
+  `NodeCode-Portable.zip` and run `LarpCode.vbs`. It needs no installer and
+  adds no CLI command, shortcuts, or `PATH` entry; data stays in its `data`
+  folder.
 - **CLI only (Windows, Linux, and macOS)**: the terminal UI and `larpcode`
   command, without the desktop app.
 
@@ -50,11 +54,19 @@ Both use the same LarpCode sessions, settings, and providers.
 ### 🪟 Desktop app (Windows)
 
 1. Open the [Releases page](https://github.com/OmniNodeCo/NodeCode/releases).
-2. Download the latest `LarpCode-Setup.exe`.
-3. Run the installer and launch **LarpCode** from the Start Menu or desktop.
+2. Download the latest `NodeCode-Setup.exe` to install, or `NodeCode-Portable.zip`
+   for the portable GUI-only build.
+3. Installer: run it and launch **LarpCode** from the Start Menu or desktop.
+   Portable: extract the zip anywhere and run `LarpCode.vbs`.
 
 The installer also adds the bundled `larpcode` command to your user `PATH`, so
 you can open a terminal and start the TUI in any folder.
+
+The portable build has no CLI launcher, does not add shortcuts or change `PATH`,
+and keeps sessions, settings, caches, and the internal sidecar under its own
+`data` folder next to `LarpCode.vbs`. To update it, download the newer zip and
+extract it over the folder (keep the `data` folder); the in-app installer
+updater is disabled in portable mode.
 
 The current build is for **Windows 10 and 11 (64-bit)**.
 
@@ -382,7 +394,7 @@ data of an OpenCode installation on the same machine.
 | 🔓  | **Auto JB**                  | Model-aware instruction profiles, remote catalog refresh on every server start, local drop-in sets, and your own custom sets, applied to every model request instead of the workspace `AGENTS.md`. |
 | 💾  | **Encrypted backup**         | Export and restore LarpCode settings, Auto JB sets, and local drop-ins as an encrypted `.lcbak` file, with pre-restore copies. |
 | 🧩  | **Full OpenCode experience** | Sessions, tools, plugins, projects, and the local agent runtime, with a LarpCode interface.                                                        |
-| 🪟  | **Windows desktop app**      | A normal installer, Start Menu shortcuts, and an in-app updater.                                                                                   |
+| 🪟  | **Windows desktop app**      | A normal installer, a GUI-only portable zip, Start Menu shortcuts, and an in-app updater (installer only).                                         |
 | 🐧  | **Native Linux / Arch CLI**  | Standalone glibc binary, checksum-verified installer, and a pacman package for Arch. macOS Intel and Apple Silicon CLI builds are published too.    |
 | 🔄  | **Fresh reset**              | Backs up local sessions, clears local usage data, rotates the local client identity, and can rotate your network egress when WARP or Tor is selected. |
 | 🧅  | **Network options**          | App-scoped WARP (all LarpCode traffic, the default), Direct, or Tor (only opencode.ai). Other apps are unaffected.                                     |
@@ -402,7 +414,8 @@ bun run script/stage-installer.ts
 ```
 
 The desktop build bundles the CLI. `script/stage-installer.ts` stages the app
-and builds `installer/dist/LarpCode-Setup.exe`. The fetch steps download the
+and builds `installer/dist/NodeCode-Setup.exe` and
+`installer/dist/NodeCode-Portable.zip`. The fetch steps download the
 third-party Tor, curl-impersonate, and Electron binaries used by the installer,
 plus the pinned wireproxy and wgcf WARP helpers with their license files.
 Electron is pinned to `packages/desktop/package.json` and verified against the
@@ -453,7 +466,7 @@ The GitHub Actions workflows are manual-only:
 - **`build`** (`.github/workflows/build.yml`) builds raw artifacts and runs
   the smoke tests: Linux CLI (`linux-x64`, `linux-arm64`), macOS CLI
   (`darwin-x64`, `darwin-arm64`), and the Windows CLI plus Windows GUI
-  installer. It does not publish a release.
+  installer and portable zip. It does not publish a release.
 - **`release`** (`.github/workflows/release.yml`) takes a successful `build`
   run ID (or the latest successful build run by default), downloads those raw
   artifacts, writes `cli.json`, `update.json`, and `SHA256SUMS`, and publishes

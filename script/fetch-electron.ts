@@ -12,7 +12,7 @@
 // Output: installer/deps/electron/electron.exe
 //
 // Override the version with LARPCODE_ELECTRON_VERSION. The installer is x64
-// only (installer/LarpCode-Setup.iss allows x64compatible).
+// only (installer/NodeCode-Setup.iss allows x64compatible).
 import { $ } from "bun"
 import { createHash } from "node:crypto"
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises"

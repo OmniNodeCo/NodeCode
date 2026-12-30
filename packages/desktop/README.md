@@ -93,6 +93,8 @@ egress history) through the sidecar's `/_larpcode/backup` routes.
 The release workflow publishes the Windows installer from a `v*` tag. The packaged app uses
 `ai.larpcode.desktop` (`ai.larpcode.desktop.beta` and `ai.larpcode.desktop.dev` for preview
 builds) and reads updates from the public `update.json` attached to the latest GitHub release.
+Portable builds (`portable.flag` at the app root) keep user data under `data/`, skip protocol
+registration, and disable the installer-based updater.
 
 ## Startup benchmark
 

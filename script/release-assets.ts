@@ -2,7 +2,8 @@
 // Assembles and verifies the files attached to a GitHub release.
 //
 // Inputs (produced by the build workflow and downloaded by the release workflow):
-//   installer/dist/LarpCode-Setup.exe
+//   installer/dist/NodeCode-Setup.exe
+//   installer/dist/NodeCode-Portable.zip
 //   packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe
 //   packages/cli/dist-cli-linux/cli-linux-x64-baseline/bin/opencode
 //   packages/cli/dist-cli-linux/cli-linux-arm64/bin/opencode
@@ -14,7 +15,8 @@
 //   script/install-cli.sh
 //
 // Output: dist/release/
-//   LarpCode-Setup.exe
+//   NodeCode-Setup.exe
+//   NodeCode-Portable.zip
 //   larpcode.exe
 //   larpcode-linux-x64, larpcode-linux-arm64
 //   larpcode-darwin-x64, larpcode-darwin-arm64 (when the macOS CLIs were built)
@@ -45,10 +47,11 @@ if (tag !== `v${version}`) throw new Error(`LARPCODE_TAG ${tag} does not match V
 
 const repository = process.env.GITHUB_REPOSITORY || "OmniNodeCo/NodeCode"
 const updateUrl =
-  process.env.LARPCODE_UPDATE_URL || `https://github.com/${repository}/releases/latest/download/LarpCode-Setup.exe`
+  process.env.LARPCODE_UPDATE_URL || `https://github.com/${repository}/releases/latest/download/NodeCode-Setup.exe`
 if (!updateUrl.startsWith("https://")) throw new Error(`LARPCODE_UPDATE_URL must be https, got ${updateUrl}`)
 
-const installer = "installer/dist/LarpCode-Setup.exe"
+const installer = "installer/dist/NodeCode-Setup.exe"
+const portable = "installer/dist/NodeCode-Portable.zip"
 const cli = "packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe"
 // Keyed by `${process.platform}-${process.arch}`, which is what the
 // standalone updater looks up, so `larpcode upgrade` works on Linux and macOS
@@ -84,7 +87,8 @@ const requireDarwinClis = process.env.LARPCODE_REQUIRE_DARWIN_CLI === "1"
 const installScript = "script/install-cli.ps1"
 const unixInstallScript = "script/install-cli.sh"
 const release = path.join(root, "dist", "release")
-const installerName = "LarpCode-Setup.exe"
+const installerName = "NodeCode-Setup.exe"
+const portableName = "NodeCode-Portable.zip"
 const cliName = "larpcode.exe"
 const sourceName = `LarpCode-${version}-source.zip`
 
@@ -114,6 +118,7 @@ function sha256(file: string) {
 }
 
 await require(installer, "installer", 50 * 1024 * 1024)
+await require(portable, "portable package", 50 * 1024 * 1024)
 await require(cli, "standalone Windows CLI", 20 * 1024 * 1024)
 await require(installScript, "CLI install script", 1024)
 await require(unixInstallScript, "Linux/macOS CLI install script", 1024)
@@ -149,6 +154,7 @@ await rm(release, { recursive: true, force: true })
 await mkdir(release, { recursive: true })
 
 await copyFile(installer, path.join(release, installerName))
+await copyFile(portable, path.join(release, portableName))
 await copyFile(cli, path.join(release, cliName))
 for (const unixCli of includedUnixClis) await copyFile(unixCli.source, path.join(release, unixCli.name))
 await copyFile(installScript, path.join(release, "install-cli.ps1"))

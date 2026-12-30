@@ -3,7 +3,7 @@
 // Setup. Called by .github/workflows/build.yml after the CLI and desktop
 // builds finish; also usable locally.
 //
-// Layout produced (matches installer/LarpCode-Setup.iss):
+// Layout produced (matches installer/NodeCode-Setup.iss):
 //   installer/app/electron/electron.exe
 //   installer/app/desktop-pkg/{package.json,out,resources,node_modules}
 //   installer/app/shortcuts/{LarpCode.vbs,larpcode.cmd}
@@ -11,6 +11,12 @@
 //   installer/deps/tor/{tor.exe,geoip,geoip6,lyrebird.exe,conjure-client.exe,pt_config.json}
 //   installer/deps/impersonate/{curl-impersonate.exe,LICENSE}
 //   installer/deps/electron/electron.exe (or a node_modules fallback)
+//
+// Outputs:
+//   installer/dist/NodeCode-Setup.exe    (Inno Setup installer)
+//   installer/dist/NodeCode-Portable.zip (GUI-only portable build; no CLI
+//                                         launcher, shortcuts folder, or PATH
+//                                         integration)
 //
 // Tor, curl-impersonate, wireproxy, wgcf, usque, and Electron are third-party
 // binaries and are never committed. The build workflow downloads them into
@@ -165,6 +171,105 @@ await cp("shortcuts", path.join(stage, "shortcuts"), { recursive: true })
 
 console.log(`staged LarpCode ${version} into installer/app`)
 
+// Portable build: same GUI runtime and bundled deps as the installer, but a
+// self-contained extracted folder with no terminal launcher, no shortcuts
+// folder, no Start Menu integration, and no PATH changes. The desktop app
+// detects portable.flag / LARPCODE_PORTABLE_DIR and stores its data inside the
+// extracted folder.
+async function zipFolder(parent: string, folder: string, destination: string) {
+  await rm(destination, { force: true })
+  const sevenZipCandidates = [
+    process.env.SEVEN_ZIP,
+    "C:/Program Files/7-Zip/7z.exe",
+    "C:/Program Files (x86)/7-Zip/7z.exe",
+  ].filter((value): value is string => Boolean(value))
+  let sevenZip: string | undefined
+  for (const candidate of sevenZipCandidates) {
+    if (await exists(candidate)) {
+      sevenZip = candidate
+      break
+    }
+  }
+  const run = (command: string[]) => {
+    const result = Bun.spawnSync(command, { cwd: parent, stdout: "pipe", stderr: "pipe" })
+    if (result.exitCode !== 0) {
+      throw new Error(
+        `${command[0]} failed (${result.exitCode}): ${result.stderr.toString().trim() || result.stdout.toString().trim()}`,
+      )
+    }
+  }
+  if (sevenZip) {
+    run([sevenZip, "a", "-tzip", "-mx=5", "-mmt=on", "-bd", "-bso0", "-bsp0", "-y", destination, folder])
+    return
+  }
+  // Windows 10+ ships bsdtar, which chooses zip from the .zip extension.
+  run([process.env.TAR || "tar.exe", "-a", "-c", "-f", destination, "-C", parent, folder])
+}
+
+async function buildPortable() {
+  const portableParent = path.join(root, "installer", "portable")
+  const portableName = "NodeCode-Portable"
+  const portableApp = path.join(portableParent, portableName)
+  await rm(portableApp, { recursive: true, force: true })
+  await mkdir(portableApp, { recursive: true })
+
+  await cp(path.join(stage, "electron"), path.join(portableApp, "electron"), { recursive: true })
+  await cp(path.join(stage, "desktop-pkg"), path.join(portableApp, "desktop-pkg"), { recursive: true })
+  for (const folder of ["warp", "tor", "impersonate"]) {
+    await cp(path.join("installer", "deps", folder), path.join(portableApp, "deps", folder), { recursive: true })
+  }
+
+  // Read by configureApplication() to keep userData/XDG state inside the
+  // portable folder, skip protocol registration, and disable the Inno updater.
+  await writeFile(path.join(portableApp, "portable.flag"), "")
+  await writeFile(
+    path.join(portableApp, "LarpCode.vbs"),
+    [
+      "' LarpCode portable launcher. portable.flag next to this script keeps",
+      "' all app data inside the data folder beside it.",
+      "Option Explicit",
+      "Dim shell, scriptDir, appRoot, electronExe, desktopPkg",
+      'Set shell = CreateObject("WScript.Shell")',
+      'scriptDir = Left(WScript.ScriptFullName, InStrRev(WScript.ScriptFullName, "\\"))',
+      "appRoot = Left(scriptDir, Len(scriptDir) - 1)",
+      'electronExe = appRoot & "\\electron\\electron.exe"',
+      'desktopPkg = appRoot & "\\desktop-pkg"',
+      'shell.Run """" & electronExe & """ """ & desktopPkg & """", 1, False',
+      "",
+    ].join("\r\n"),
+  )
+
+  const required = [
+    "electron/electron.exe",
+    "desktop-pkg/out/main/index.js",
+    "desktop-pkg/resources/opencode-cli.exe",
+    "deps/tor/tor.exe",
+    "deps/warp/wireproxy.exe",
+    "deps/impersonate/curl-impersonate.exe",
+    "portable.flag",
+    "LarpCode.vbs",
+  ]
+  for (const file of required) {
+    if (!(await exists(path.join(portableApp, file)))) throw new Error(`portable package is missing ${file}`)
+  }
+  for (const forbidden of ["shortcuts", "larpcode.cmd"]) {
+    if (await exists(path.join(portableApp, forbidden))) {
+      throw new Error(`portable package must not include ${forbidden}`)
+    }
+  }
+
+  const zipPath = path.join(root, "installer", "dist", `${portableName}.zip`)
+  await mkdir(path.dirname(zipPath), { recursive: true })
+  await zipFolder(portableParent, portableName, zipPath)
+  const zipSize = (await stat(zipPath)).size
+  if (zipSize < 50 * 1024 * 1024) {
+    throw new Error(`portable package is suspiciously small: ${zipPath} (${zipSize} bytes)`)
+  }
+  console.log(`portable package written to installer/dist/${portableName}.zip`)
+}
+
+await buildPortable()
+
 if (process.env.LARPCODE_SKIP_ISCC === "1") process.exit(0)
 
 const isccCandidates = [
@@ -177,5 +282,5 @@ const iscc = (await Promise.all(isccCandidates.map(async (file) => ((await exist
 )
 if (!iscc) throw new Error("ISCC.exe not found; install Inno Setup 6 or set ISCC")
 
-await $`${iscc} /DAppVersion=${version} ${path.join("installer", "LarpCode-Setup.iss")}`
-console.log(`installer written to installer/dist/LarpCode-Setup.exe`)
+await $`${iscc} /DAppVersion=${version} ${path.join("installer", "NodeCode-Setup.iss")}`
+console.log(`installer written to installer/dist/NodeCode-Setup.exe`)

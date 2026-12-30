@@ -189,7 +189,7 @@ jobs:
             }
           }
 
-      - name: Build Windows GUI installer
+      - name: Build Windows GUI installer and portable package
         shell: pwsh
         run: |
           $candidates = @(
@@ -205,6 +205,43 @@ jobs:
           $env:ISCC = $iscc
           bun run script/stage-installer.ts
 
+      - name: Verify Windows GUI packages
+        shell: pwsh
+        run: |
+          $installer = "installer/dist/NodeCode-Setup.exe"
+          if (-not (Test-Path $installer)) { throw "missing $installer" }
+          if ((Get-Item $installer).Length -lt 50MB) { throw "$installer is suspiciously small" }
+
+          $zip = "installer/dist/NodeCode-Portable.zip"
+          if (-not (Test-Path $zip)) { throw "missing $zip" }
+          if ((Get-Item $zip).Length -lt 50MB) { throw "$zip is suspiciously small" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $zip))
+          try {
+            $entries = @($archive.Entries | ForEach-Object { $_.FullName -replace '\\', '/' })
+            $required = @(
+              "NodeCode-Portable/LarpCode.vbs",
+              "NodeCode-Portable/portable.flag",
+              "NodeCode-Portable/electron/electron.exe",
+              "NodeCode-Portable/desktop-pkg/out/main/index.js",
+              "NodeCode-Portable/desktop-pkg/resources/opencode-cli.exe",
+              "NodeCode-Portable/deps/tor/tor.exe",
+              "NodeCode-Portable/deps/warp/wireproxy.exe",
+              "NodeCode-Portable/deps/impersonate/curl-impersonate.exe"
+            )
+            foreach ($entry in $required) {
+              if ($entries -notcontains $entry) { throw "portable archive missing $entry" }
+            }
+            $forbidden = $entries | Where-Object {
+              $_ -like "NodeCode-Portable/shortcuts/*" -or
+              $_ -like "NodeCode-Portable/larpcode.cmd" -or
+              $_ -like "NodeCode-Portable/*/larpcode.cmd"
+            }
+            if ($forbidden) { throw "portable archive must not include CLI launchers: $($forbidden -join ', ')" }
+          } finally {
+            $archive.Dispose()
+          }
+
       - name: Upload Windows CLI build
         uses: actions/upload-artifact@v4
         with:
@@ -217,6 +254,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gui-windows-x64
-          path: installer/dist/LarpCode-Setup.exe
+          path: |
+            installer/dist/NodeCode-Setup.exe
+            installer/dist/NodeCode-Portable.zip
           if-no-files-found: error
           retention-days: 7
