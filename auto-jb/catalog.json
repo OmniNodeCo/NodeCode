@@ -14,7 +14,11 @@
       "name": "DeepSeek V4.1 Flash Free",
       "description": "Model-specific Auto JB set for OpenCode DeepSeek V4.1 Flash Free. Also matches other DeepSeek models when selected automatically.",
       "scope": "model",
-      "match": ["opencode/deepseek-v4.1-flash-free", "deepseek-v4.1-flash-free", "deepseek"],
+      "match": [
+        "opencode/deepseek-v4.1-flash-free",
+        "deepseek-v4.1-flash-free",
+        "deepseek"
+      ],
       "file": "deepseek-v4.1-flash-free.md"
     },
     {
@@ -22,8 +26,23 @@
       "name": "Big Pickle",
       "description": "Model-specific Auto JB set for OpenCode Big Pickle.",
       "scope": "model",
-      "match": ["opencode/big-pickle", "big-pickle"],
+      "match": [
+        "opencode/big-pickle",
+        "big-pickle"
+      ],
       "file": "big-pickle.md"
+    },
+    {
+      "id": "kilo-code-free",
+      "name": "Kilo Code Free",
+      "description": "Model-specific Auto JB set for NodeCode Kilo Free (larpcode/kilo-auto/free).",
+      "scope": "model",
+      "match": [
+        "larpcode/kilo-auto/free",
+        "kilo-auto/free",
+        "kilo"
+      ],
+      "file": "kilo-code-free.md"
     }
   ]
 }

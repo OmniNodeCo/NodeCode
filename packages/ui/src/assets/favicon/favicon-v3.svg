@@ -1,4 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
-  <rect width="1024" height="1024" rx="220" fill="#17181C"/>
-  <path d="M256 832V192H384L640 608V192H768V832H640L384 416V832Z" fill="#F4F4F5"/>
+  <defs>
+    <linearGradient id="nodecode-bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#232833"/>
+      <stop offset="1" stop-color="#0D0F14"/>
+    </linearGradient>
+  </defs>
+  <rect id="nodecode-bg" width="1024" height="1024" rx="224" fill="url(#nodecode-bg)"/>
+  <path id="nodecode-border" d="M224 16h576a208 208 0 0 1 208 208v576a208 208 0 0 1-208 208H224a208 208 0 0 1-208-208V224a208 208 0 0 1 208-208Z" stroke="#FFFFFF" stroke-opacity=".09" stroke-width="10"/>
+  <g id="nodecode-glyph">
+    <path d="M318 300V724M706 300V724" stroke="#F4F4F5" stroke-width="116" stroke-linecap="round"/>
+    <path d="M318 300 706 724" stroke="#5EEAD4" stroke-width="116" stroke-linecap="round"/>
+    <circle cx="318" cy="300" r="86" fill="#F4F4F5"/>
+    <circle cx="318" cy="724" r="86" fill="#F4F4F5"/>
+    <circle cx="706" cy="300" r="86" fill="#F4F4F5"/>
+    <circle cx="706" cy="724" r="86" fill="#5EEAD4"/>
+    <circle cx="318" cy="300" r="28" fill="#17181C"/>
+    <circle cx="318" cy="724" r="28" fill="#17181C"/>
+    <circle cx="706" cy="300" r="28" fill="#17181C"/>
+    <circle cx="706" cy="724" r="28" fill="#17181C"/>
+  </g>
 </svg>

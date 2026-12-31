@@ -31,7 +31,10 @@
 ; per-machine uninstaller, which required elevation and could be blocked by
 ; endpoint security. Older all-users installs stay in Program Files and can be
 ; removed once from Apps & features.
-AppId={{B7E4D2A9-3C15-4F8B-8D62-9A1E5C7F2B40}
+; Fresh NodeCode-only identity. The previous shared LarpCode AppId made Inno Setup
+; treat an existing LarpCode install as the same app/update target; this GUID keeps
+; NodeCode installs independent while leaving any legacy LarpCode install alone.
+AppId={{41025149-D863-499E-A460-50D787B8CC0E}
 AppName={#AppName}
 AppVersion={#AppVersion}
 ; VersionInfo* drive the file's Properties->Details fields and the string
@@ -61,11 +64,16 @@ OutputBaseFilename=NodeCode-Setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
+; Branded installer wizard: dark NodeCode panel + mint setup badge.
+WizardImageFile=assets\wizard-large-202x386.png,assets\wizard-large-269x515.png,assets\wizard-large-336x643.png,assets\wizard-large-403x772.png,assets\wizard-large-430x824.png,assets\wizard-large-498x953.png,assets\wizard-large-534x1022.png
+WizardSmallImageFile=assets\wizard-small-58x58.png,assets\wizard-small-77x77.png,assets\wizard-small-97x97.png,assets\wizard-small-116x116.png,assets\wizard-small-124x124.png,assets\wizard-small-143x143.png,assets\wizard-small-159x159.png
+WizardImageBackColor=#17181C
+WizardSmallImageBackColor=none
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayName=NodeCode
 UninstallDisplayIcon={app}\{#AppIconFile}
-SetupIconFile=app\{#AppIconFile}
+SetupIconFile=assets\setup-logo.ico
 AllowNoIcons=yes
 SetupLogging=yes
 ; The CLI launcher folder is added to the per-user PATH in [Code], so `nodecode`
@@ -75,6 +83,14 @@ ChangesEnvironment=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Messages]
+SetupAppTitle=NodeCode Setup
+SetupWindowTitle=NodeCode Setup
+WelcomeLabel1=Welcome to NodeCode
+WelcomeLabel2=This will install NodeCode {#AppVersion} on your computer.%n%nNodeCode is a branded AI coding workspace with its own installer, app icon, and desktop integration.
+FinishedHeadingLabel=Completing the NodeCode Setup
+FinishedLabel=NodeCode has been installed on your computer.%n%nClick Finish to close Setup.
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked

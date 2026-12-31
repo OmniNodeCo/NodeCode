@@ -30,11 +30,17 @@ const background = "#17181C"
 const source = await readFile(sourcePath, "utf8")
 
 // Variants derived from the same source SVG so every asset stays in lockstep.
-const fullBleed = source.replace(/<rect[^>]*\/>/, `<rect width="1024" height="1024" fill="${background}"/>`)
-const circular = source.replace(/<rect[^>]*\/>/, `<circle cx="512" cy="512" r="512" fill="${background}"/>`)
-const foreground = source
-  .replace(/<rect[^>]*\/>\s*/, "")
-  .replace(/<path([^>]*)\/>/, `<g transform="translate(512 512) scale(0.68) translate(-512 -512)"><path$1/></g>`)
+const withoutBackground = (svg: string) => svg.replace(/\s*<rect id="nodecode-bg"[^>]*\/>/, "")
+const withoutBorder = (svg: string) => svg.replace(/\s*<path id="nodecode-border"[^>]*\/>/, "")
+const fullBleed = withoutBorder(
+  source.replace(/<rect id="nodecode-bg"[^>]*\/>/, `<rect width="1024" height="1024" fill="${background}"/>`),
+)
+const circular = withoutBorder(
+  source.replace(/<rect id="nodecode-bg"[^>]*\/>/, `<circle cx="512" cy="512" r="512" fill="${background}"/>`),
+)
+const foreground = withoutBackground(source)
+  .replace(/\s*<path id="nodecode-border"[^>]*\/>/, "")
+  .replace(/<g id="nodecode-glyph">/, `<g id="nodecode-glyph" transform="translate(512 512) scale(0.68) translate(-512 -512)">`)
 
 const roundedPng = await sharp(Buffer.from(source), { density: 384 }).resize(1024, 1024).png().toBuffer()
 const fullBleedPng = await sharp(Buffer.from(fullBleed), { density: 384 }).resize(1024, 1024).png().toBuffer()
