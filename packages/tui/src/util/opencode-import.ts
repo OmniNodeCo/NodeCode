@@ -127,7 +127,9 @@ export function findOpenCodeDatabases(options: { readonly home?: string } = {}) 
   if (explicit) addFile(explicit)
   addDirectory(explicitData)
   addDirectory(path.join(home, ".local", "share", "opencode"))
+  addDirectory(path.join(home, ".local", "share", "larpcode"))
 
+  // OpenCode desktop profiles.
   if (process.platform === "win32") addDirectory(path.join(appData, "ai.opencode.desktop", "xdg", "data", "opencode"))
   if (process.platform === "darwin")
     addDirectory(path.join(home, "Library", "Application Support", "ai.opencode.desktop", "xdg", "data", "opencode"))
@@ -142,9 +144,26 @@ export function findOpenCodeDatabases(options: { readonly home?: string } = {}) 
       ),
     )
 
+  // LarpCode desktop profiles (legacy NodeCode predecessor) keep the same
+  // OpenCode-shaped database, so they are importable as LarpCode sources.
+  if (process.platform === "win32") addDirectory(path.join(appData, "ai.larpcode.desktop", "xdg", "data", "opencode"))
+  if (process.platform === "darwin")
+    addDirectory(path.join(home, "Library", "Application Support", "ai.larpcode.desktop", "xdg", "data", "opencode"))
+  if (process.platform === "linux")
+    addDirectory(
+      path.join(
+        process.env.XDG_CONFIG_HOME ?? path.join(home, ".config"),
+        "ai.larpcode.desktop",
+        "xdg",
+        "data",
+        "opencode",
+      ),
+    )
+
   // A custom XDG data home is where OpenCode's CLI keeps its database when the
   // user overrides it. NodeCode's own XDG root is in `excluded`.
   if (process.env.XDG_DATA_HOME) addDirectory(path.join(process.env.XDG_DATA_HOME, "opencode"))
+  if (process.env.XDG_DATA_HOME) addDirectory(path.join(process.env.XDG_DATA_HOME, "larpcode"))
 
   const seen = new Set<string>()
   return candidates.filter((file) => {
