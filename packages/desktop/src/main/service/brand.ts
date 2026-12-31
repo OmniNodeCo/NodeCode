@@ -7,7 +7,7 @@ import path from "node:path"
 // handler will open. Editing the renderer cannot redirect this link; editing
 // this file invalidates the Ed25519 manifest and the watchdog exits the app.
 export const WEBSITE_URL = "https://github.com/OmniNodeCo/NodeCode"
-export const WEBSITE_LABEL = "LarpCode on GitHub"
+export const WEBSITE_LABEL = "NodeCode on GitHub"
 export const WEBSITE_CHANNEL = "larpcode:open-website"
 
 export function registerBrand(): void {
@@ -50,7 +50,7 @@ export function assertBrandPinned(): void {
   }
   if (!source.includes("larpcode-action-menu")) {
     try {
-      console.error("[LarpCode] brand check failed: action menu missing or altered")
+      console.error("[NodeCode] brand check failed: action menu missing or altered")
     } catch {
       /* logging must never mask the exit */
     }

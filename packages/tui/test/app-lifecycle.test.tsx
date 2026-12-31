@@ -253,7 +253,7 @@ test("SIGHUP clears title and disposes scoped resources once", async () => {
   })
   const setTitle = setup.renderer.setTerminalTitle.bind(setup.renderer)
   setup.renderer.setTerminalTitle = (title) => {
-    if (title === "LarpCode") started()
+    if (title === "NodeCode") started()
     setTitle(title)
   }
   const listeners = new Set(process.listeners("SIGHUP"))
@@ -366,7 +366,7 @@ test("session lifecycle updates the terminal title and prints the epilogue after
     await task
 
     expect(stdout).toContain("Renamed session")
-    expect(stdout).toContain("larpcode -s dummy")
+    expect(stdout).toContain("nodecode -s dummy")
     expect(promptRequests).toBe(0)
   } finally {
     process.stdout.write = originalWrite
@@ -454,7 +454,7 @@ test("session title generated while an untitled session is loading remains visib
 
     const generated = titles.lastIndexOf("LC | Generated title")
     expect(generated).toBeGreaterThan(-1)
-    expect(titles.slice(generated + 1)).not.toContain("LarpCode")
+    expect(titles.slice(generated + 1)).not.toContain("NodeCode")
     setup.renderer.destroy()
     await task
   } finally {
@@ -1779,7 +1779,7 @@ test("free usage limit shows an inline retry notice and keeps the composer usabl
   expect(frame).toContain("This is not your local usage")
   expect(frame).toContain("Switch model → /models")
   expect(frame).not.toContain("Switch to WARP mode")
-  expect(frame).not.toContain("/larpcode:settings")
+  expect(frame).not.toContain("/nodecode:settings")
   expect(frame).not.toContain("OpenCode Go")
   expect(frame).not.toContain("Free limit reached")
   expect(frame).not.toContain("Session failed")
@@ -1872,7 +1872,7 @@ test("Direct-mode free usage limit notice suggests switching to WARP mode", asyn
   )
   const frame = setup.captureCharFrame().replace(/\s+/g, " ")
   expect(frame).toContain("This is not your local usage")
-  expect(frame).toContain("Switch to WARP mode → /larpcode:settings")
+  expect(frame).toContain("Switch to WARP mode → /nodecode:settings")
   expect(frame).toContain("Switch model → /models")
   expect(frame).not.toContain("Free limit reached")
   expect(frame).not.toContain("Session failed")
@@ -1891,7 +1891,7 @@ test("Direct-mode free usage limit notice suggests switching to WARP mode", asyn
     type: "larpcode.egress.updated",
     data: { state: { mode: "direct", phase: "off" } },
   })
-  await setup.waitForFrame((frame) => frame.includes("Switch to WARP mode → /larpcode:settings"))
+  await setup.waitForFrame((frame) => frame.includes("Switch to WARP mode → /nodecode:settings"))
 })
 test("free usage limit notice never opens a modal or overwrites a typing draft across two TUI instances", async () => {
   await using state = await tmpdir()

@@ -213,7 +213,7 @@ function NewSessionTips(props: {
     element: () => ref() ?? null,
   })
 
-  // LarpCode is the only available model source: the tip becomes an explicit free start.
+  // NodeCode is the only available model source: the tip becomes an explicit free start.
   const larpcode = createMemo(() => {
     const connected = providers.connected()
     const provider = connected.find((item) => item.id === "larpcode")

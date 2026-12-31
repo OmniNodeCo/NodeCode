@@ -2466,7 +2466,7 @@ function FreeLimitNotice(props: { message: Pick<SessionMessageAssistant, "error"
       </text>
       <Show when={direct()}>
         <text fg={theme.text.muted}>
-          Switch to WARP mode → <span style={{ fg: theme.text.base }}>/larpcode:settings</span>
+          Switch to WARP mode → <span style={{ fg: theme.text.base }}>/nodecode:settings</span>
         </text>
       </Show>
       <text fg={theme.text.muted}>

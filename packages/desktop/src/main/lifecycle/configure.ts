@@ -12,8 +12,8 @@ const testOnboarding = process.env.OPENCODE_TEST_ONBOARDING === "1"
 
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
-// Marks the XDG roots as LarpCode-owned. The shell environment merge normally
-// drops XDG_STATE_HOME so the app follows the user's shell, but LarpCode keeps
+// Marks the XDG roots as NodeCode-owned. The shell environment merge normally
+// drops XDG_STATE_HOME so the app follows the user's shell, but NodeCode keeps
 // its data, config, cache and service registration away from OpenCode's.
 export const XDG_ROOT_ENV = "LARPCODE_DESKTOP_XDG_ROOT"
 
@@ -91,7 +91,7 @@ export function configureApplication() {
   } else {
     app.setPath("userData", path.join(app.getPath("appData"), APP_ID))
     // Keep the CLI sidecar's config, data, cache and service registration under
-    // LarpCode's userData. Without this an installed OpenCode shares
+    // NodeCode's userData. Without this an installed OpenCode shares
     // ~/.local/share/opencode, ~/.config/opencode and the service registration
     // and one app can replace the other's background service.
     applyXdgRoots(path.join(app.getPath("userData"), "xdg"))

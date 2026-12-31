@@ -10,7 +10,7 @@ function resolveChannel() {
 
   if (raw === "latest") return "prod"
 
-  // LarpCode: default to "local" so desktop User-Agent matches the standalone
+  // NodeCode: default to "local" so desktop User-Agent matches the standalone
   // CLI (which also defaults to "local" via packages/cli/src/version.ts).
   return "local"
 }
@@ -45,7 +45,7 @@ export default defineConfig(({ command }) => {
         dedupe: ["effect"],
       },
       define: {
-        // LarpCode: do NOT coerce "local" to "dev" here. The upstream mapping
+        // NodeCode: do NOT coerce "local" to "dev" here. The upstream mapping
         // was done so Dev-channel branding + updater applied to local builds,
         // but it also sent User-Agent `opencode/dev/...` which opencode.ai
         // rate-limits more aggressively than `opencode/local/...` (the TUI's

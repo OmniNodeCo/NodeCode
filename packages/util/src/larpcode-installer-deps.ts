@@ -9,7 +9,7 @@ import {
   type EgressAsset,
 } from "./larpcode-egress-manifest.js"
 
-// Pins and verification for the binaries bundled next to LarpCode. The
+// Pins and verification for the binaries bundled next to NodeCode. The
 // download script and the installer/desktop staging scripts both read these
 // values so bundled copies can never drift from the runtime auto-install
 // manifest.

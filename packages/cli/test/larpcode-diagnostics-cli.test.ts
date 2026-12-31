@@ -62,7 +62,7 @@ async function stubServer() {
         return Response.json({
           ok: true,
           report:
-            "LARPCODE DEBUG REPORT\nAuthorization: Bearer super-secret-token\nproxy https://user:pass@proxy.example:8080\n",
+            "NODECODE DEBUG REPORT\nAuthorization: Bearer super-secret-token\nproxy https://user:pass@proxy.example:8080\n",
           logPath: path.join(root, "diag.log"),
           settingsPath: path.join(root, "larpcode-settings.json"),
         })
@@ -80,7 +80,7 @@ describe("CLI diagnostics commands", () => {
       const result = await runCli(["--server", stub.url, "egress", "report"])
       expect(result.exitCode).toBe(0)
       expect(result.stderr).toBe("")
-      expect(result.stdout).toContain("LARPCODE DEBUG REPORT")
+      expect(result.stdout).toContain("NODECODE DEBUG REPORT")
       expect(result.stdout).not.toContain("super-secret-token")
       expect(result.stdout).not.toContain("user:pass")
     } finally {
@@ -105,7 +105,7 @@ describe("CLI diagnostics commands", () => {
       const withReport = await runCli(["--server", stub.url, "doctor", "--json", "--report"], cleanEnv())
       expect(withReport.exitCode).toBe(0)
       const reportBody = JSON.parse(withReport.stdout) as { report: string; checks: Array<{ name: string }> }
-      expect(reportBody.report).toContain("LARPCODE DEBUG REPORT")
+      expect(reportBody.report).toContain("NODECODE DEBUG REPORT")
       expect(reportBody.report).not.toContain("super-secret-token")
       expect(reportBody.checks.some((check) => check.name === "Diagnostics log")).toBe(true)
     } finally {

@@ -32,11 +32,11 @@ const handler = Effect.fn("cli.egress.mode")(function* (
       const missing = dependencies.filter((dependency) => !dependency.installed)
       if (missing.length > 0) {
         lines.push(`  missing        ${missing.map((dependency) => dependency.name).join(", ")}`)
-        lines.push(`  install        larpcode egress setup`)
-        lines.push(`  or switch      larpcode egress mode direct`)
+        lines.push(`  install        nodecode egress setup`)
+        lines.push(`  or switch      nodecode egress mode direct`)
       }
     }
-    lines.push("", "Saved. Start LarpCode or run `larpcode serve` to apply the selected mode.")
+    lines.push("", "Saved. Start NodeCode or run `nodecode serve` to apply the selected mode.")
     write(lines.join(EOL))
     return
   }

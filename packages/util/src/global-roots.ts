@@ -6,9 +6,9 @@ declare const LARPCODE_CLI_DISTRIBUTION: string | undefined
 /** The XDG base directories that root opencode's global paths. */
 export function roots(app: string) {
   const home = os.homedir()
-  // A standalone LarpCode CLI runs without the desktop launcher that normally
+  // A standalone NodeCode CLI runs without the desktop launcher that normally
   // sets XDG roots. Keep it out of OpenCode's ~/.local/share/opencode and use the
-  // same LarpCode-owned roots as the desktop app instead.
+  // same NodeCode-owned roots as the desktop app instead.
   const standalone = typeof LARPCODE_CLI_DISTRIBUTION === "string"
   const appData = process.env.APPDATA || (home ? path.join(home, "AppData", "Roaming") : undefined)
   const standaloneRoot =

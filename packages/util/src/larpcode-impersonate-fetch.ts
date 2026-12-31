@@ -1,9 +1,9 @@
 export * as LarpcodeImpersonateFetch from "./larpcode-impersonate-fetch.js"
 
-// LarpCode TLS-fingerprint impersonation for opencode.ai.
+// NodeCode TLS-fingerprint impersonation for opencode.ai.
 //
 // The sidecar is compiled with Bun, whose native fetch rides BoringSSL with
-// a fixed ClientHello. That gives every LarpCode install the SAME JA3/JA4
+// a fixed ClientHello. That gives every NodeCode install the SAME JA3/JA4
 // fingerprint on the wire, and Cloudflare's Bot Management (which fronts
 // opencode.ai) correlates that fingerprint across IP changes — the Reset
 // pill can rotate nonces, UA strings, client labels, Tor exit IPs, and WARP
@@ -639,7 +639,7 @@ export type ImpersonateOptions = {
 
 // Reference net.rs own_proxy: env lookup order, trim/ignore empty values, add
 // http:// when no scheme is present, accept only http:// proxies (socks5://
-// and https:// are ignored), and ignore loopback endpoints on LarpCode's own
+// and https:// are ignored), and ignore loopback endpoints on NodeCode's own
 // historical proxy/gate ports.
 const PROXY_ENV_KEYS = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"] as const
 const APP_OWNED_PROXY_PORTS = new Set([18118, 18119, 18120, 19050, 40000, 40001])

@@ -105,7 +105,7 @@ async function call(routes: Routes, method: string, route: string, body?: unknow
   return { status: response.status, json }
 }
 
-describe("LarpCode server routes", () => {
+describe("NodeCode server routes", () => {
   it.live("exports and restores encrypted backups and validates the backup routes", () =>
     Effect.gen(function* () {
       const routes = yield* boot()
@@ -151,7 +151,7 @@ describe("LarpCode server routes", () => {
       expect(exported.status).toBe(200)
       expect(exported.json).toMatchObject({
         ok: true,
-        filename: expect.stringMatching(/^larpcode-backup-\d{4}-\d{2}-\d{2}\.lcbak$/),
+        filename: expect.stringMatching(/^nodecode-backup-\d{4}-\d{2}-\d{2}\.lcbak$/),
         settings: { egress: "direct", autoRotate: false, keys: 6 },
         autoJb: { enabled: true, custom: false, presets: 1, localFiles: 1 },
       })
@@ -829,7 +829,7 @@ describe("LarpCode server routes", () => {
       const diag = yield* Effect.promise(() => call(routes, "GET", "/_larpcode/egress/diagnostics?format=json"))
       expect(diag.status).toBe(200)
       expect(diag.json.ok).toBe(true)
-      expect(diag.json.report).toContain("LarpCode debug report")
+      expect(diag.json.report).toContain("NodeCode debug report")
       expect(diag.json.report).toContain("obfs4 [redacted]")
       expect(diag.json.report).not.toContain("cert=abc")
       const full = yield* Effect.promise(() =>

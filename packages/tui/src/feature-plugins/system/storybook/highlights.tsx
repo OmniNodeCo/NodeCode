@@ -13,7 +13,7 @@ const items = [
   },
   {
     title: "Safer Remote Pairing",
-    body: "The first `larpcode pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `larpcode pair --remote --yes`.",
+    body: "The first `nodecode pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `nodecode pair --remote --yes`.",
   },
   {
     title: "Installable Web App",

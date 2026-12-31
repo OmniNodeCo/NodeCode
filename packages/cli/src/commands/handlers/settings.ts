@@ -93,7 +93,7 @@ type Report = {
 }
 
 function render(report: Report, cliPath: string) {
-  const lines = ["LARPCODE SETTINGS", "", `CLI SETTINGS · ${cliPath}`]
+  const lines = ["NODECODE SETTINGS", "", `CLI SETTINGS · ${cliPath}`]
   const cli = flatten(report.cli)
   lines.push(...(cli.length === 0 ? ["  (empty)"] : cli.map(([key, value]) => row(key, value))))
   lines.push("", "SERVER CONFIG")
@@ -104,7 +104,7 @@ function render(report: Report, cliPath: string) {
   const larpcode = report.larpcode
   lines.push(
     "",
-    "LARPCODE",
+    "NODECODE",
     row("autoRotate", `${onOff(larpcode.settings.autoRotate)} (${larpcode.sources.autoRotate})`),
     row("autoReset", `${onOff(larpcode.settings.autoReset)} (${larpcode.sources.autoReset})`),
     row("autoRotateMaxPerHour", String(larpcode.settings.autoRotateMaxPerHour)),

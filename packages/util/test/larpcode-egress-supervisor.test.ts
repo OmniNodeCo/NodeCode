@@ -132,7 +132,7 @@ describe("stale PID cleanup", () => {
     expect(fs.existsSync(pidFile)).toBe(false)
   })
 
-  test("kills a live child only when its command line matches the LarpCode config", async () => {
+  test("kills a live child only when its command line matches the NodeCode config", async () => {
     const marker = "opencode"
     const configPath = path.join(root, marker, "egress", "owner", "wireproxy.conf")
     fs.mkdirSync(path.dirname(configPath), { recursive: true })
@@ -141,7 +141,7 @@ describe("stale PID cleanup", () => {
     const unrelatedPidFile = path.join(root, "unrelated.pid")
     writePidRecord(unrelatedPidFile, { childPid: unrelated.pid, configPath, command: "wireproxy" })
     const wrongMarker = cleanupStalePid(unrelatedPidFile, "some-other-marker")
-    expect(wrongMarker).toEqual({ killed: false, reason: "pid does not belong to LarpCode" })
+    expect(wrongMarker).toEqual({ killed: false, reason: "pid does not belong to NodeCode" })
     expect(isPidAlive(unrelated.pid)).toBe(true)
     expect(fs.existsSync(unrelatedPidFile)).toBe(true)
 

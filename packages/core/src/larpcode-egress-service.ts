@@ -454,7 +454,7 @@ export function readinessEgress(): EgressReadiness {
           missing.length === 0
             ? relevant.map((dependency) => `${dependency.name} installed`).join(", ") || "Installed"
             : `Missing: ${missing.map((dependency) => dependency.name).join(", ")}`,
-        ...(missing.length > 0 ? { hint: "Run `larpcode egress setup` or open Settings › Network.", fix: "setup" as const } : {}),
+        ...(missing.length > 0 ? { hint: "Run `nodecode egress setup` or open Settings › Network.", fix: "setup" as const } : {}),
       },
       {
         id: "tunnel",
@@ -462,7 +462,7 @@ export function readinessEgress(): EgressReadiness {
         label: `${badge(mode)} tunnel`,
         detail: tunnelReady ? "Ready" : [current.phase, current.step].filter(Boolean).join(" — "),
         ...(!tunnelReady
-          ? { hint: current.error ?? "Start the tunnel from Settings › Network or run `larpcode egress setup`.", fix: "setup" as const }
+          ? { hint: current.error ?? "Start the tunnel from Settings › Network or run `nodecode egress setup`.", fix: "setup" as const }
           : {}),
       },
       {

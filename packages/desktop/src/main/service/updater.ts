@@ -1,4 +1,4 @@
-// LarpCode in-app auto-updater.
+// NodeCode in-app auto-updater.
 //
 // Polls the public GitHub release feed for `update.json`, downloads the Inno
 // Setup installer to %TEMP%, verifies its sha256, and surfaces an update action

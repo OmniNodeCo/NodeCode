@@ -53,8 +53,8 @@ const egressScope = (mode: LarpcodeEgress) =>
   mode === "direct"
     ? "No tunnel. Uses your normal connection."
     : mode === "warp"
-      ? "All LarpCode requests use WARP. Other apps are not affected. Stops when LarpCode closes."
-      : "Only opencode.ai requests use Tor. Other LarpCode traffic is direct."
+      ? "All NodeCode requests use WARP. Other apps are not affected. Stops when NodeCode closes."
+      : "Only opencode.ai requests use Tor. Other NodeCode traffic is direct."
 
 const matchesModel = (profile: LarpcodeProfile, model: { providerID: string; modelID: string } | undefined) => {
   if (!model || profile.scope !== "model") return false
@@ -304,7 +304,7 @@ export function DialogLarpcodeSettings() {
           value: "egressStop",
           description: state?.phase === "failed" && state.step === "Stopped"
             ? "The tunnel is already stopped. Switch to Direct or set it up again."
-            : "Stop the selected tunnel. LarpCode requests fail closed until you set it up again or switch to Direct.",
+            : "Stop the selected tunnel. NodeCode requests fail closed until you set it up again or switch to Direct.",
           keywords: "stop network tunnel disable",
           footer: "stop",
           open: true,
@@ -318,7 +318,7 @@ export function DialogLarpcodeSettings() {
         category: "Diagnostics",
         value: "networkLog",
         description:
-          "Show the persistent LarpCode network diagnostics log (tunnel setup, route decisions, rotations, errors).",
+          "Show the persistent NodeCode network diagnostics log (tunnel setup, route decisions, rotations, errors).",
         keywords: "network log diagnostics egress debug report tunnel route errors",
         footer: "show",
         open: true,
@@ -364,7 +364,7 @@ export function DialogLarpcodeSettings() {
         title: "Rotations per hour",
         category: "Network",
         value: "autoRotateMaxPerHour",
-        description: "Most automatic rotations allowed in a rolling hour, shared across LarpCode",
+        description: "Most automatic rotations allowed in a rolling hour, shared across NodeCode",
         keywords: "rotation cap limit hour maximum",
         footer: `${data.settings.autoRotateMaxPerHour} / hour`,
         choice: true,
@@ -427,7 +427,7 @@ export function DialogLarpcodeSettings() {
         title: "Full settings",
         category: "Advanced",
         value: "full",
-        description: `Everything else, including themes and OpenCode config. LarpCode settings live in ${data.settingsPath}`,
+        description: `Everything else, including themes and OpenCode config. NodeCode settings live in ${data.settingsPath}`,
         keywords: "full settings opencode config theme",
         footer: "open",
         open: true,
@@ -827,22 +827,22 @@ export function DialogLarpcodeSettings() {
     <Show
       when={data()}
       fallback={
-        <DialogLayout header={<DialogHeader title="LarpCode settings" />}>
+        <DialogLayout header={<DialogHeader title="NodeCode settings" />}>
           <text fg={larpcode.error() ? theme.text.feedback.error.base : theme.text.muted} wrapMode="word">
-            {larpcode.error() ? `Could not load LarpCode settings: ${larpcode.error()}` : "Loading LarpCode settings…"}
+            {larpcode.error() ? `Could not load NodeCode settings: ${larpcode.error()}` : "Loading NodeCode settings…"}
           </text>
           <Show when={larpcode.error()}>
             <text fg={theme.text.muted} wrapMode="word">
-              Open /larpcode:settings again to retry.
+              Open /nodecode:settings again to retry.
             </text>
           </Show>
         </DialogLayout>
       }
     >
       <DialogSelect
-        title="LarpCode settings"
+        title="NodeCode settings"
         searchInTitle
-        titlePlaceholder="Search LarpCode settings"
+        titlePlaceholder="Search NodeCode settings"
         options={options()}
         preserveSelection={newDesigns()}
         filterThreshold={0.7}
@@ -853,13 +853,13 @@ export function DialogLarpcodeSettings() {
           {
             bind: "left",
             title: "Previous value",
-            group: "LarpCode",
+            group: "NodeCode",
             run: () => void change(-1),
           },
           {
             bind: "right",
             title: "Next value",
-            group: "LarpCode",
+            group: "NodeCode",
             run: () => void change(1),
           },
         ]}

@@ -13,7 +13,7 @@ import {
   type RouteReason,
 } from "./larpcode-egress-state.js"
 
-// One route module for every LarpCode request. The model/provider path and the
+// One route module for every NodeCode request. The model/provider path and the
 // CLI/server global fetch wrapper make their decision here. Nothing else proxies
 // traffic. opencode.ai must go through the runtime's native fetch: the gateway
 // rejects curl-impersonate's TLS/client fingerprint with a synthetic 429 even

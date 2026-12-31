@@ -1,9 +1,9 @@
 import { For, type ComponentProps } from "solid-js"
 import { LETTERS } from "../typography/wordmark/letters"
 
-// LarpCode wordmark glyph set.
+// NodeCode wordmark glyph set.
 //
-// Eight letters - L A R P C O D E - on the shared 234x42 viewBox with the
+// Eight letters - N O D E C O D E - on the shared 234x42 viewBox with the
 // animated wordmark. Glyph geometry lives in `typography/wordmark/letters.ts`
 // so the static Logo, splash, lodger animation, and pin board all share one
 // source of truth. The weak paths render under the stems with
@@ -21,22 +21,32 @@ export const Mark = (props: { class?: string }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path data-slot="logo-mark-l" d="M0 0H6V14H0ZM0 14H16V20H0Z" fill="var(--icon-strong-base)" />
+      <path data-slot="logo-mark-n" d="M0 20V0H4L12 13V0H16V20H12L4 7V20Z" fill="var(--icon-strong-base)" />
     </svg>
   )
 }
 
-export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
+export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class"> & { outline?: boolean }) => {
   return (
     <svg
       ref={props.ref}
       data-component="logo-splash"
-      classList={{ [props.class ?? ""]: !!props.class }}
+      classList={{
+        [props.class ?? ""]: !!props.class,
+        "overflow-visible [&_path]:[vector-effect:non-scaling-stroke]": !!props.outline,
+      }}
       viewBox="0 0 80 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path data-slot="logo-splash-l" d="M0 0H24V76H0ZM0 76H80V100H0Z" fill="var(--icon-strong-base)" />
+      <path
+        data-slot="logo-splash-n"
+        pathLength={props.outline ? 1 : undefined}
+        d="M0 100V0H20L60 65V0H80V100H60L20 35V100Z"
+        fill={props.outline ? "none" : "var(--icon-strong-base)"}
+        stroke={props.outline ? "currentColor" : undefined}
+        stroke-width={props.outline ? 1 : undefined}
+      />
     </svg>
   )
 }

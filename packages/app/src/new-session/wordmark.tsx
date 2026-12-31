@@ -781,7 +781,7 @@ function mountLodger(
   ]
 
   // Reverse sequence: the lodger hops into the "O" counter, grabs the corner pin, and reels all 800 pins
-  // from left ("L") back into the "O" before tucking itself back inside.
+  // from left ("N") back into the "O" before tucking itself back inside.
   const pack = (t: number, cue: number) => {
     const reached = runCues(packCues, cue, t)
 
@@ -822,7 +822,7 @@ function mountLodger(
       return
     }
 
-    // Reels the wave in from "L" -> "O" while holding the corner pin.
+    // Reels the wave in from "N" -> "O" while holding the corner pin.
     if (t < 0.9) {
       const u = seg(t, 0.3, 0.9)
       const tug = Math.sin(u * Math.PI * 3)

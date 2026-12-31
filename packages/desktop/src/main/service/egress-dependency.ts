@@ -64,7 +64,7 @@ export function dependencyFailureNotice(input: {
   return {
     message,
     hint: masque
-      ? "Open Settings → Network and run setup, switch the WARP protocol to WireGuard, or switch to Direct. In a terminal, run `larpcode egress setup`."
-      : "Open Settings → Network and run setup, or switch to Direct. In a terminal, run `larpcode egress setup`.",
+      ? "Open Settings → Network and run setup, switch the WARP protocol to WireGuard, or switch to Direct. In a terminal, run `nodecode egress setup`."
+      : "Open Settings → Network and run setup, or switch to Direct. In a terminal, run `nodecode egress setup`.",
   }
 }

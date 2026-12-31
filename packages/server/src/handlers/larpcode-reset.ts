@@ -12,7 +12,7 @@ import { clearLocalLimitState } from "@opencode/core/larpcode-limit-state"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import { diagLogPath, larpcodeGlobalDataDir } from "@opencode/util/larpcode-egress-state"
 
-// LarpCode: side-channel routes the Reset button and the Abliterated setting
+// NodeCode: side-channel routes the Reset button and the Abliterated setting
 // call. There is no license, activation or signed-directive layer here: the
 // app is fully usable without a key, so reset is a local operation.
 //
@@ -101,7 +101,7 @@ export const larpcodePreflight = preflight
 
 export const LarpcodeResetLayer = HttpRouter.use((router) =>
   Effect.gen(function* () {
-    // LarpCode: snapshot the live SQLite database to a self-contained .db
+    // NodeCode: snapshot the live SQLite database to a self-contained .db
     // file under <data-dir>/session-backups/<timestamp>.db. One VACUUM INTO
     // call writes a complete copy (every table, every blob, every row) with
     // no WAL dependency, so the file can be opened offline or swapped back
@@ -486,7 +486,7 @@ export const LarpcodeResetLayer = HttpRouter.use((router) =>
             checkpointResult.failure instanceof Error
               ? checkpointResult.failure.message
               : String(checkpointResult.failure)
-          console.warn(`[larpcode-reset] wal_checkpoint failed: ${msg}`)
+          console.warn(`[nodecode-reset] wal_checkpoint failed: ${msg}`)
           diagWrite(`[reset] wal_checkpoint FAILED: ${msg}`)
         } else {
           diagWrite("[reset] wal_checkpoint TRUNCATE ok")
@@ -534,7 +534,7 @@ export const LarpcodeResetLayer = HttpRouter.use((router) =>
         // never runs the post-success reload that assumed state was clean.
         Effect.catchCause((cause) => {
           // eslint-disable-next-line no-console
-          console.error("[larpcode-reset] uncaught in handler:", cause)
+          console.error("[nodecode-reset] uncaught in handler:", cause)
           const pretty =
             typeof cause === "object" && cause !== null && "toString" in cause
               ? (cause as { toString(): string }).toString()

@@ -8,7 +8,7 @@ import {
   PIN_BOARD_STARTER,
 } from "./pin-board-grid"
 
-describe("LARPCODE pin board grid", () => {
+describe("NODECODE pin board grid", () => {
   test("is a 78x14 board with eight 8-column letter slots separated by 2-column gaps", () => {
     expect(PIN_BOARD_COLS).toBe(78)
     expect(PIN_BOARD_ROWS).toBe(14)
@@ -18,7 +18,7 @@ describe("LARPCODE pin board grid", () => {
 
     for (let row = 0; row < PIN_BOARD_ROWS; row++) {
       const line = PIN_BOARD_GRID[row]!
-      // Rows 12-13 stay empty; rows 0-1 carry only the D ascender.
+      // Rows 12-13 stay empty; rows 0-1 carry only the two D ascenders.
       if (row >= 12) expect(line).toMatch(/^\.+$/)
       else expect(line).toMatch(/^[123.]+$/)
 
@@ -28,9 +28,11 @@ describe("LARPCODE pin board grid", () => {
         if (index < PIN_BOARD_LETTERS.length - 1) expect(line.slice(start + 8, start + 10)).toBe("..")
       }
     }
+    expect(PIN_BOARD_LETTERS).toEqual(["N", "O", "D", "E", "C", "O", "D", "E"])
+    expect(PIN_BOARD_GRID.slice(0, 2).map((row) => row.slice(20, 28))).toEqual(["......22", "......22"])
     expect(PIN_BOARD_GRID.slice(0, 2).map((row) => row.slice(60, 68))).toEqual(["......33", "......33"])
-    expect(PIN_BOARD_GRID[0]!.slice(0, 66)).toMatch(/^\.+$/)
-    expect(PIN_BOARD_GRID[1]!.slice(0, 66)).toMatch(/^\.+$/)
+    expect(PIN_BOARD_GRID[0]!.replaceAll(".", "")).toBe("2233")
+    expect(PIN_BOARD_GRID[1]!.replaceAll(".", "")).toBe("2233")
     expect(PIN_BOARD_GRID.slice(2, 12).some((row) => row.includes("2") || row.includes("3"))).toBe(true)
   })
 

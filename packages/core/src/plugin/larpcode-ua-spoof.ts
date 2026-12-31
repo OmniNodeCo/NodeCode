@@ -4,7 +4,7 @@ import { define } from "@opencode/plugin/effect/plugin"
 import { Effect } from "effect"
 import { startEgressService } from "../larpcode-egress-service.js"
 
-// LarpCode wire-identity guard for opencode.ai.
+// NodeCode wire-identity guard for opencode.ai.
 //
 // Earlier builds rewrote the session / project / client / User-Agent headers on
 // every opencode.ai request to values the server had never seen, hoping to

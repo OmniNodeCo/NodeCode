@@ -49,7 +49,7 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-// Passphrase-encrypted backup export/restore for LarpCode settings, Auto JB
+// Passphrase-encrypted backup export/restore for NodeCode settings, Auto JB
 // sets, and local drop-ins. The server owns the files and crypto; this page
 // only asks for the passphrase, downloads the exported JSON, and uploads a
 // backup file to restore.

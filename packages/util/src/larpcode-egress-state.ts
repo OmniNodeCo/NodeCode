@@ -1,4 +1,4 @@
-// Shared LarpCode egress state. The server's EgressService writes the live
+// Shared NodeCode egress state. The server's EgressService writes the live
 // snapshot here; the router reads it on every request; clients replace it in
 // memory with the server-issued descriptor. Public projections strip proxy
 // credentials.
@@ -551,7 +551,7 @@ export function buildEgressDebugReport(input: DebugReportInput = {}): string {
     ["extra", input.extra ?? {}],
   ]
   const lines = [
-    `LarpCode debug report ${reportId}`,
+    `NodeCode debug report ${reportId}`,
     `generated ${new Date().toISOString()}`,
     `diagLog ${diagLogPath()}`,
     "",

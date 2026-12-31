@@ -19,7 +19,7 @@ function fetchProviders(url: URL) {
   if (url.pathname === "/api/provider") {
     return json({
       location,
-      data: [{ id: "larpcode", name: "LarpCode", activation: "enabled", settings: { apiKey: false } }],
+      data: [{ id: "larpcode", name: "NodeCode", activation: "enabled", settings: { apiKey: false } }],
     })
   }
   if (url.pathname === "/api/integration") return json({ location, data: [] })
@@ -39,14 +39,14 @@ test("larpcode sorts first among model groups", () => {
     [
       { providerID: "openai", providerName: "OpenAI", title: "GPT", free: false },
       { providerID: "opencode", providerName: "OpenCode", title: "Free Zen", free: true },
-      { providerID: "larpcode", providerName: "LarpCode", title: "Kilo Free", free: true },
+      { providerID: "larpcode", providerName: "NodeCode", title: "Kilo Free", free: true },
     ],
     true,
   )
   expect(sorted.map((item) => item.providerID)).toEqual(["larpcode", "opencode", "openai"])
 })
 
-test("free model picker lists LarpCode Kilo Free with the no-key disclosure", async () => {
+test("free model picker lists NodeCode Kilo Free with the no-key disclosure", async () => {
   await using setup = await renderLocal({
     models: [{ ...model("free"), modelID: "kilo-auto/free", providerID: "larpcode", name: "Kilo Free" }],
     fetch: fetchProviders,
@@ -57,14 +57,14 @@ test("free model picker lists LarpCode Kilo Free with the no-key disclosure", as
   expect(frame).toContain(LARPCODE_GROUP_LABEL)
 })
 
-test("model dialog shows LarpCode without credentials and can select it explicitly", async () => {
+test("model dialog shows NodeCode without credentials and can select it explicitly", async () => {
   await using setup = await renderLocal({
     models: [{ ...model("free"), modelID: "kilo-auto/free", providerID: "larpcode", name: "Kilo Free" }],
     fetch: fetchProviders,
   })
   setup.dialog.replace(() => <DialogModel />)
   const frame = await setup.waitForFrame((value) => value.includes("Kilo Free"))
-  expect(frame).toContain("LarpCode")
+  expect(frame).toContain("NodeCode")
   expect(frame).toContain("No account")
   setup.mockInput.pressEnter()
   await setup.waitFor(() => setup.local.model.current()?.providerID === "larpcode")

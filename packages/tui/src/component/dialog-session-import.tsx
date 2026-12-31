@@ -13,10 +13,10 @@ import { listOpenCodeSessions, readOpenCodeSession, type OpenCodeSessionSummary 
 import { Spinner } from "./spinner"
 
 /**
- * Copies a session out of an installed OpenCode profile into the current LarpCode location.
+ * Copies a session out of an installed OpenCode profile into the current NodeCode location.
  *
  * The source database is opened read-only. Selecting a row never changes what OpenCode sees, and repeated imports
- * create separate LarpCode sessions with fresh ids.
+ * create separate NodeCode sessions with fresh ids.
  */
 export function DialogSessionImport(props: { directory: string }) {
   const dialog = useDialog()

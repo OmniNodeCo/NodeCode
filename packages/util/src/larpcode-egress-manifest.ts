@@ -1,4 +1,4 @@
-// Pinned dependency manifest for LarpCode's app-scoped WARP and Tor tunnels.
+// Pinned dependency manifest for NodeCode's app-scoped WARP and Tor tunnels.
 // Every runtime download is verified against the SHA256 recorded here before
 // extraction or installation. Bundled copies are preferred by the resolver.
 

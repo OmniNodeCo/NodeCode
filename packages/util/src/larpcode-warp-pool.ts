@@ -6,7 +6,7 @@
 // fresh registration usable. Profiles also get a conservative MTU (1280) and a
 // 15 second keepalive so the userspace tunnel survives NAT timeouts.
 //
-// Older LarpCode builds wrote wireproxy's `CheckAlive` / `CheckAliveInterval`
+// Older NodeCode builds wrote wireproxy's `CheckAlive` / `CheckAliveInterval`
 // health pings into the profile. Those ICMP pings can time out while the
 // tunnel itself is healthy (and make wireproxy leak ping sockets), so tuning
 // strips them and readiness is proven with the WireGuard handshake log plus a
@@ -53,7 +53,7 @@ export const WARP_ENDPOINTS = [
   "162.159.193.1:880",
 ] as const
 
-/** The four endpoints the older LarpCode builds tried in order. */
+/** The four endpoints the older NodeCode builds tried in order. */
 export const LEGACY_WARP_ENDPOINTS = [
   "162.159.192.1:2408",
   "162.159.192.1:500",
@@ -132,7 +132,7 @@ export function rewriteWarpEndpoint(profile: string, endpoint: string): string {
 }
 
 /**
- * Apply LarpCode's WireGuard tuning: MTU 1280, 15s keepalive, and the chosen
+ * Apply NodeCode's WireGuard tuning: MTU 1280, 15s keepalive, and the chosen
  * endpoint. Existing values are replaced, not appended, and legacy wireproxy
  * `CheckAlive` / `CheckAliveInterval` health-check keys are stripped.
  */

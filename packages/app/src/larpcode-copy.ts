@@ -53,7 +53,7 @@ export const LARPCODE_COPY = {
   "dialog.provider.larpcode.note": "No account needed",
   "dialog.provider.larpcode.details": "Details",
   "dialog.provider.larpcode.badge": "NO KEY",
-  "dialog.provider.larpcode.sublabel": "LarpCode · no key",
+  "dialog.provider.larpcode.sublabel": "NodeCode · no key",
   "dialog.provider.larpcode.privacy":
     "Prompts may be logged by Kilo and used to improve their services. Not suitable for production or sensitive data work.",
   "dialog.provider.larpcode.tagline": "Free with no account",
@@ -90,8 +90,8 @@ export const LARPCODE_COPY = {
     "Auto JB is on but skipped for this free model (adds about {{tokens}} tokens on the shared pool). Turn free models back on to apply it.",
   "user.autoJb.overhead": "≈ {{tokens}} tokens per request",
 
-  "home.providerTipFree": "Start free with LarpCode",
-  "home.larpcodeCard.title": "Start free with LarpCode",
+  "home.providerTipFree": "Start free with NodeCode",
+  "home.larpcodeCard.title": "Start free with NodeCode",
   "home.larpcodeCard.description": "No account needed",
   "home.larpcodeCard.privacy":
     "Prompts may be logged by Kilo and used to improve their services. Not suitable for production or sensitive data work.",
@@ -106,7 +106,7 @@ export const LARPCODE_COPY = {
     "Prompts may be logged by Kilo and used to improve their services. Not suitable for production or sensitive data work.",
   "settings.providers.larpcode.details": "Kilo auto-model details",
   "settings.providers.larpcode.use": "Use this model",
-  "settings.providers.larpcode.unavailableHint": "The LarpCode provider is disabled in your configuration.",
+  "settings.providers.larpcode.unavailableHint": "The NodeCode provider is disabled in your configuration.",
 
   "settings.tab.network": "Network",
   "settings.autoJb.title": "Auto JB",
@@ -134,7 +134,7 @@ export const LARPCODE_COPY = {
     "Open the editor to create a custom set, edit instructions, or manage the Custom folder.",
   "settings.autoJb.instructions.edit": "Manage sets",
   "settings.autoJb.error.load": "Couldn't load Auto JB settings: {{error}}",
-  "settings.autoJb.error.noServer": "Connect to a LarpCode server to change Auto JB settings.",
+  "settings.autoJb.error.noServer": "Connect to a NodeCode server to change Auto JB settings.",
   "settings.autoJb.error.save": "Couldn't save Auto JB settings: {{error}}",
   "settings.autoJb.catalog.url": "Catalog URL",
   "settings.autoJb.catalog.url.description":
@@ -148,7 +148,7 @@ export const LARPCODE_COPY = {
   "settings.autoJb.catalog.refreshing": "Refreshing…",
   "settings.autoJb.catalog.status": "Catalog status",
   "settings.autoJb.catalog.description":
-    "LarpCode downloads model-specific instruction sets from this catalog and keeps the last working copy for offline use.",
+    "NodeCode downloads model-specific instruction sets from this catalog and keeps the last working copy for offline use.",
   "settings.autoJb.catalog.status.value": "{{remote}} remote · {{local}} local",
   "settings.autoJb.catalog.cache": "Cached copy",
   "settings.autoJb.catalog.cache.value": "{{profiles}} profiles · updated {{time}}",
@@ -196,19 +196,19 @@ export const LARPCODE_COPY = {
   "settings.backup.restoreError": "Couldn't restore backup: {{error}}",
   "settings.backup.egressFailed": "Settings restored, but applying the network mode failed: {{error}}",
   "settings.backup.error.malformed": "The server returned an invalid backup.",
-  "settings.backup.noServer": "Connect to a LarpCode server to back up or restore settings.",
+  "settings.backup.noServer": "Connect to a NodeCode server to back up or restore settings.",
 
   "settings.network.title": "Network",
-  "settings.network.description": "Choose how LarpCode reaches the internet.",
+  "settings.network.description": "Choose how NodeCode reaches the internet.",
   "settings.network.mode.title": "Connection",
   "settings.network.mode.direct": "Direct",
   "settings.network.mode.direct.description": "No tunnel. Uses your normal connection.",
   "settings.network.mode.warp": "Cloudflare WARP",
   "settings.network.mode.warp.label": "Recommended",
   "settings.network.mode.warp.description":
-    "All LarpCode requests use WARP. Other apps are not affected. Stops when LarpCode closes.",
+    "All NodeCode requests use WARP. Other apps are not affected. Stops when NodeCode closes.",
   "settings.network.mode.tor": "Tor",
-  "settings.network.mode.tor.description": "Only opencode.ai requests use Tor. Other LarpCode traffic is direct.",
+  "settings.network.mode.tor.description": "Only opencode.ai requests use Tor. Other NodeCode traffic is direct.",
   "settings.network.protocol.title": "WARP protocol",
   "settings.network.protocol.masque": "MASQUE",
   "settings.network.protocol.masque.label": "Default",
@@ -267,7 +267,7 @@ export const LARPCODE_COPY = {
   "settings.network.desktop.waiting.tor.server-starting": "Waiting for Tor to start.",
   "settings.network.desktop.waiting.tor.server-rotating": "Waiting for Tor to rotate.",
   "settings.network.desktop.waiting.tor.server-failed": "Tor failed, so the desktop blocks opencode.ai requests.",
-  "settings.network.desktop.waiting.sidecar-down": "Waiting for the LarpCode server.",
+  "settings.network.desktop.waiting.sidecar-down": "Waiting for the NodeCode server.",
   "settings.network.desktop.failed": "WARP proxy failed",
   "settings.network.desktop.failedDescription":
     "The desktop app session could not use WARP. Requests stay fail-closed. {{error}}",
@@ -287,14 +287,14 @@ export const LARPCODE_COPY = {
   "settings.network.action.switchTor": "Switch to Tor",
   "settings.network.action.switchWireguard": "Switch to WireGuard",
   "settings.network.action.switchMasque": "Switch to MASQUE",
-  "settings.network.error.noServer": "Connect to a LarpCode server to change network settings.",
+  "settings.network.error.noServer": "Connect to a NodeCode server to change network settings.",
   "settings.network.error.load": "Couldn't load network status: {{error}}",
   "settings.network.error.action": "The action failed: {{error}}",
   "settings.network.error.malformed": "The server returned an invalid network state.",
   "settings.network.error.unknown": "Unknown error.",
   "settings.network.masqueLimited":
     "MASQUE exit IPs are hitting limits. Try switching the WARP protocol to WireGuard.",
-  "settings.network.rotation.cap": "Up to {{max}} rotations per hour, shared across LarpCode.",
+  "settings.network.rotation.cap": "Up to {{max}} rotations per hour, shared across NodeCode.",
   "settings.network.rotation.title": "Automatic rotation",
   "settings.network.rotation.autoReset": "Auto-reset on opencode.ai limits",
   "settings.network.rotation.autoReset.description":
@@ -304,7 +304,7 @@ export const LARPCODE_COPY = {
     "When opencode.ai refuses a request because you reached its limit, rotate to a new IP so you can keep coding. Kilo Free requests are never rotated.",
   "settings.network.rotation.maxPerHour": "Rotations per hour",
   "settings.network.rotation.maxPerHour.description":
-    "Most automatic rotations allowed in a rolling hour, shared across LarpCode.",
+    "Most automatic rotations allowed in a rolling hour, shared across NodeCode.",
   "settings.network.rotation.direct":
     "Automatic rotation applies when WARP or Tor is selected. Direct mode has no tunnel to rotate.",
   "settings.network.rotation.resume": "Resume after rotation",
@@ -410,7 +410,7 @@ export const LARPCODE_COPY = {
   "user.theme.mist.label": "Mist",
   "user.theme.mist.tagline": "Daylight blue",
 
-  "shell.brand": "LarpCode",
+  "shell.brand": "NodeCode",
   "shell.titlebar.label": "Titlebar",
   "shell.titlebar.actions": "Workspace actions",
   "shell.titlebar.menu": "More actions",
@@ -439,7 +439,7 @@ export const LARPCODE_COPY = {
   "shell.action.installUpdate": "Install update",
   "shell.action.installing": "Installing…",
   "shell.action.updateError": "Update failed: {{error}}",
-  "shell.action.confirmUpdate": "Install version {{version}}? LarpCode will close and reopen.",
+  "shell.action.confirmUpdate": "Install version {{version}}? NodeCode will close and reopen.",
   "shell.action.copyVersion": "Copy version",
   "shell.action.copied": "Copied",
   "shell.reset.title": "Reset & rotate",
@@ -464,7 +464,7 @@ export const LARPCODE_COPY = {
   "shell.theme.title": "Theme",
   "shell.theme.mode": "Mode",
   "shell.theme.kit": "{{name}} — {{tagline}}",
-  "shell.about.title": "About LarpCode",
+  "shell.about.title": "About NodeCode",
   "shell.about.console": "OpenCode Console",
   "shell.network.open": "Network settings",
   "shell.network.tooltip.phase": "Phase: {{phase}}",

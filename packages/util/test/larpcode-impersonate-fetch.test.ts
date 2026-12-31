@@ -114,7 +114,7 @@ describe("curl-impersonate Direct/own proxy semantics", () => {
     expect(ownProxy({ HTTPS_PROXY: "http://[bad" })).toBeUndefined()
   })
 
-  test("ignores LarpCode's own loopback proxy ports but keeps other local proxies", () => {
+  test("ignores NodeCode's own loopback proxy ports but keeps other local proxies", () => {
     for (const port of [18118, 18119, 18120, 19050, 40000, 40001]) {
       expect(ownProxy({ HTTPS_PROXY: `http://127.0.0.1:${port}` }), String(port)).toBeUndefined()
     }

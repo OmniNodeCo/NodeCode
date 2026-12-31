@@ -1,8 +1,8 @@
-' LarpCode direct-launch shortcut.
+' NodeCode direct-launch shortcut.
 '
 ' Fires the installed Electron binary straight at the desktop-pkg directory,
 ' no PowerShell chain, no Tor rotation, no DB wipe. This is what the Start
-' Menu + Desktop "LarpCode" shortcuts point at, so a normal launch takes ~5s
+' Menu + Desktop "NodeCode" shortcuts point at, so a normal launch takes ~5s
 ' (integrity-bootstrap + window paint) instead of the full reset ritual.
 '
 ' For the deliberate "reset my usage" workflow, use the Reset pill inside
@@ -11,9 +11,9 @@
 ' spawns Electron.
 '
 ' Routed from:
-'   (a) Start Menu "LarpCode" shortcut
-'   (b) Desktop "LarpCode" shortcut (if the user ticked that box)
-'   (c) Installer's post-install "Launch LarpCode now" option
+'   (a) Start Menu "NodeCode" shortcut
+'   (b) Desktop "NodeCode" shortcut (if the user ticked that box)
+'   (c) Installer's post-install "Launch NodeCode now" option
 
 Option Explicit
 Dim shell, scriptFullName, scriptDir, appRoot, electronExe, desktopPkg

@@ -583,7 +583,7 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("never makes the LarpCode provider the implicit default while an OpenCode model is usable", () =>
+  it.effect("never makes the NodeCode provider the implicit default while an OpenCode model is usable", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
@@ -614,7 +614,7 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("never makes the LarpCode provider the implicit default when a paid model is available", () =>
+  it.effect("never makes the NodeCode provider the implicit default when a paid model is available", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service

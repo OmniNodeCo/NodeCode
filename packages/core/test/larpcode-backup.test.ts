@@ -67,7 +67,7 @@ function encryptPayload(payload: unknown, passphrase = PASS) {
   })
 }
 
-describe("LarpCode encrypted backup", () => {
+describe("NodeCode encrypted backup", () => {
   test("exports and restores settings, Auto JB state, presets, and local drop-ins", () => {
     writeSettings({
       egress: "warp",
@@ -93,7 +93,7 @@ describe("LarpCode encrypted backup", () => {
     expect(summary.maxBytes).toBe(8 * 1024 * 1024)
 
     const createdBackup = backup.createBackup(PASS, new Date("2026-05-06T07:08:09.000Z"))
-    expect(createdBackup.filename).toBe("larpcode-backup-2026-05-06.lcbak")
+    expect(createdBackup.filename).toBe("nodecode-backup-2026-05-06.lcbak")
     expect(createdBackup.created).toBe("2026-05-06T07:08:09.000Z")
     expect(createdBackup.settings).toEqual({ egress: "warp", autoRotate: false, keys: 8 })
     expect(createdBackup.autoJb).toEqual({ enabled: true, custom: true, presets: 1, localFiles: 1 })
@@ -166,8 +166,8 @@ describe("LarpCode encrypted backup", () => {
 
   test("rejects short passphrases, wrong passphrases, damaged files, and unsupported KDFs", () => {
     expect(() => backup.createBackup("short")).toThrow("Passphrase must be at least 8 characters")
-    expect(() => backup.openBackup("not json", PASS)).toThrow("That is not a LarpCode backup file")
-    expect(() => backup.openBackup("{}", PASS)).toThrow("That is not a LarpCode backup file")
+    expect(() => backup.openBackup("not json", PASS)).toThrow("That is not a NodeCode backup file")
+    expect(() => backup.openBackup("{}", PASS)).toThrow("That is not a NodeCode backup file")
 
     const createdBackup = backup.createBackup(PASS)
     expect(() => backup.openBackup(createdBackup.content, "wrong passphrase")).toThrow(
@@ -196,13 +196,13 @@ describe("LarpCode encrypted backup", () => {
     expect(backup.openBackup(encryptPayload(valid), PASS).settings).toEqual({ egress: "direct" })
 
     const cases: Array<[string, unknown, string]> = [
-      ["__proto__", JSON.parse('{"kind":"larpcode-backup-payload","version":1,"settings":{"__proto__":{"polluted":true}},"autoJb":{},"autoJbLocal":{}}'), "The backup does not hold usable LarpCode settings"],
-      ["bad catalog URL", { ...valid, settings: { autoJbCatalogUrl: "ftp://example.com/x" } }, "The backup does not hold usable LarpCode settings"],
+      ["__proto__", JSON.parse('{"kind":"larpcode-backup-payload","version":1,"settings":{"__proto__":{"polluted":true}},"autoJb":{},"autoJbLocal":{}}'), "The backup does not hold usable NodeCode settings"],
+      ["bad catalog URL", { ...valid, settings: { autoJbCatalogUrl: "ftp://example.com/x" } }, "The backup does not hold usable NodeCode settings"],
       ["duplicate presets", { ...valid, autoJb: { presets: [{ id: "a", name: "A", content: "x" }, { id: "a", name: "B", content: "y" }] } }, "The backup contains duplicate Auto JB set ids"],
       ["too many presets", { ...valid, autoJb: { presets: Array.from({ length: 21 }, (_, i) => ({ id: `p${i}`, name: `P${i}`, content: "x" })) } }, "The backup holds too many Auto JB sets"],
       ["unsafe local name", { ...valid, autoJbLocal: { "../escape.md": "x" } }, "The backup does not hold usable Auto JB drop-ins"],
       ["bad local type", { ...valid, autoJbLocal: { "a.md": 5 } }, "The backup does not hold usable Auto JB drop-ins"],
-      ["bad payload kind", { ...valid, kind: "other" }, "The backup does not hold usable LarpCode settings"],
+      ["bad payload kind", { ...valid, kind: "other" }, "The backup does not hold usable NodeCode settings"],
     ]
     for (const [label, payload, message] of cases) {
       expect(() => backup.openBackup(encryptPayload(payload), PASS), label).toThrow(message)

@@ -54,10 +54,10 @@ describe("wrong-route verdict", () => {
     expect(problem?.logLine).toContain("interfaces=CloudflareWARP,tun0")
     expect(problem?.logLine).toContain("proxyEnv=HTTPS_PROXY")
     expect(problem?.error).toContain("Cloudflare One / WARP")
-    expect(problem?.error).toContain("LarpCode's own WARP tunnel exit is 2a09:bac5:50a:36e6::578:6")
+    expect(problem?.error).toContain("NodeCode's own WARP tunnel exit is 2a09:bac5:50a:36e6::578:6")
     expect(problem?.error).toContain("Active tunnel interfaces: CloudflareWARP, tun0.")
     expect(problem?.error).toContain("Proxy environment set: HTTPS_PROXY.")
-    expect(problem?.error).toContain("larpcode egress logs")
+    expect(problem?.error).toContain("nodecode egress logs")
   })
 
   test("flags same-exit when direct and tunnel exit IPs match without warp=on", () => {

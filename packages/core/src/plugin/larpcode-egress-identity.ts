@@ -8,7 +8,7 @@ import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { randomBytes } from "node:crypto"
 import { Effect } from "effect"
 
-// LarpCode shape-valid egress identity rotation.
+// NodeCode shape-valid egress identity rotation.
 //
 // Rotating the exit address is only half of a fresh identity: a provider can
 // group requests by the session ids carried in its headers and cache-affinity

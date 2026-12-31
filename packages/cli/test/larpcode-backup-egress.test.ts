@@ -104,12 +104,12 @@ describe("CLI missing-dependency notices", () => {
   test("builds notices for tunnel dependency failures and ignores other errors", () => {
     const warp = dependencyNoticeText({ mode: "warp", step: "dependency", error: "wireproxy was not found" })
     expect(warp).toContain("Network dependency: Cloudflare WARP needs wireproxy and wgcf.")
-    expect(warp).toContain("larpcode egress setup")
-    expect(warp).toContain("larpcode egress mode direct")
+    expect(warp).toContain("nodecode egress setup")
+    expect(warp).toContain("nodecode egress mode direct")
 
     const masque = dependencyNoticeText({ mode: "warp", protocol: "masque", step: "dependency", error: "usque was not found" })
     expect(masque).toContain("Network dependency: Cloudflare WARP needs usque.")
-    expect(masque).toContain("larpcode egress setup")
+    expect(masque).toContain("nodecode egress setup")
 
     const tor = dependencyNoticeText({ mode: "tor", error: "Tor binary was not found (bundled, managed, or PATH)" })
     expect(tor).toContain("Network dependency: Tor needs Tor.")
@@ -144,7 +144,7 @@ describe("CLI backup commands", () => {
     const content = JSON.stringify({ format: "larpcode-backup", data: "ciphertext" })
     stub.state.exportBody = {
       ok: true,
-      filename: "larpcode-backup-2026-01-02.lcbak",
+      filename: "nodecode-backup-2026-01-02.lcbak",
       content,
       bytes: content.length,
       created: "2026-01-02T03:04:05.000Z",
@@ -165,7 +165,7 @@ describe("CLI backup commands", () => {
       ])
       expect(result.exitCode).toBe(0)
       expect(result.stderr).toBe("")
-      expect(result.stdout).toContain("LarpCode backup exported")
+      expect(result.stdout).toContain("NodeCode backup exported")
       expect(result.stdout).toContain(`file        ${outFile}`)
       expect(result.stdout).toContain("settings    egress=warp keys=4")
       expect(result.stdout).toContain("auto jb     enabled=yes sets=2 local=1")
@@ -226,7 +226,7 @@ describe("CLI backup commands", () => {
       ])
       expect(result.exitCode).toBe(0)
       expect(result.stderr).toBe("")
-      expect(result.stdout).toContain("LarpCode backup restored")
+      expect(result.stdout).toContain("NodeCode backup restored")
       expect(result.stdout).toContain("settings    egress=direct keys=2")
       expect(result.stdout).toContain("auto jb     enabled=yes sets=1 local=2")
       expect(result.stdout).toContain(
@@ -259,7 +259,7 @@ describe("CLI backup commands", () => {
       expect(failedEgress.stderr).toBe("")
       expect(failedEgress.stdout).toContain("egress      not applied: Missing WARP dependency")
       expect(failedEgress.stdout).toContain("Network dependency: Cloudflare WARP needs wireproxy and wgcf.")
-      expect(failedEgress.stdout).toContain("larpcode egress mode direct")
+      expect(failedEgress.stdout).toContain("nodecode egress mode direct")
 
       stub.state.restoreBody = { ok: false, error: "Wrong passphrase, or the backup file is damaged" }
       stub.state.restoreStatus = 400

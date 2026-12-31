@@ -1,4 +1,4 @@
-# LarpCode CLI installer for Windows.
+# NodeCode CLI installer for Windows.
 #
 # Install or update only the command-line interface (no desktop app):
 #   irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/install-cli.ps1 | iex
@@ -23,10 +23,10 @@ $ErrorActionPreference = "Stop"
 
 $repository = "OmniNodeCo/NodeCode"
 $localAppData = [Environment]::GetFolderPath("LocalApplicationData")
-$installRoot = Join-Path $localAppData "Programs\LarpCode CLI"
+$installRoot = Join-Path $localAppData "Programs\NodeCode CLI"
 $binDir = Join-Path $installRoot "bin"
-$executable = Join-Path $binDir "larpcode.exe"
-$shim = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".local\bin\larpcode.cmd"
+$executable = Join-Path $binDir "nodecode.exe"
+$shim = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".local\bin\nodecode.cmd"
 
 function Get-UserPath {
   $value = [Environment]::GetEnvironmentVariable("Path", "User")
@@ -47,32 +47,32 @@ function Add-ToUserPath {
 
 if ($Uninstall) {
   $running = @()
-  try { $running = @(Get-CimInstance Win32_Process -Filter "Name = 'larpcode.exe'" -ErrorAction Stop) } catch {}
+  try { $running = @(Get-CimInstance Win32_Process -Filter "Name = 'nodecode.exe'" -ErrorAction Stop) } catch {}
   $running | Where-Object { $_.CommandLine -match "serve --service" } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
   if ($running.Count) { Start-Sleep -Milliseconds 750 }
   $remaining = @()
-  try { $remaining = @(Get-CimInstance Win32_Process -Filter "Name = 'larpcode.exe'" -ErrorAction Stop) } catch {}
+  try { $remaining = @(Get-CimInstance Win32_Process -Filter "Name = 'nodecode.exe'" -ErrorAction Stop) } catch {}
   if ($remaining.Count) {
-    throw "Close every LarpCode window and terminal, then run the uninstall again."
+    throw "Close every NodeCode window and terminal, then run the uninstall again."
   }
   if (Test-Path -LiteralPath $executable) {
     try {
       Remove-Item -LiteralPath $executable -Force -ErrorAction Stop
     } catch {
-      throw "Close every LarpCode window and terminal, then run the uninstall again."
+      throw "Close every NodeCode window and terminal, then run the uninstall again."
     }
   }
   Remove-FromUserPath
   if (Test-Path -LiteralPath $shim) {
     $shimText = Get-Content -LiteralPath $shim -Raw -ErrorAction SilentlyContinue
-    if ($shimText -match "larpcode\.exe") { Remove-Item -LiteralPath $shim -Force -ErrorAction SilentlyContinue }
+    if ($shimText -match "nodecode\.exe") { Remove-Item -LiteralPath $shim -Force -ErrorAction SilentlyContinue }
   }
   if (Test-Path -LiteralPath $installRoot) {
     Remove-Item -LiteralPath $installRoot -Recurse -Force -ErrorAction SilentlyContinue
   }
   Write-Host ""
-  Write-Host "LarpCode CLI removed from this account." -ForegroundColor Green
+  Write-Host "NodeCode CLI removed from this account." -ForegroundColor Green
   Write-Host "Open a new terminal for the PATH change to take effect."
   return
 }
@@ -92,27 +92,27 @@ if ($Binary) {
     "https://github.com/$repository/releases/latest/download/cli.json"
   }
 
-  Write-Host "Fetching LarpCode CLI release information..." -ForegroundColor Cyan
-  $manifest = Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing -Headers @{ "User-Agent" = "LarpCode-CLI-Installer" }
+  Write-Host "Fetching NodeCode CLI release information..." -ForegroundColor Cyan
+  $manifest = Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing -Headers @{ "User-Agent" = "NodeCode-CLI-Installer" }
 
   $architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
   $platform = switch ($architecture.ToLowerInvariant()) {
     "amd64" { "win32-x64" }
     "arm64" { "win32-arm64" }
-    default { throw "Unsupported Windows architecture: $architecture. LarpCode CLI currently supports 64-bit Windows." }
+    default { throw "Unsupported Windows architecture: $architecture. NodeCode CLI currently supports 64-bit Windows." }
   }
 
   $property = $manifest.assets.PSObject.Properties[$platform]
   if (-not $property) {
-    throw "LarpCode $($manifest.version) has no CLI download for $platform."
+    throw "NodeCode $($manifest.version) has no CLI download for $platform."
   }
   $asset = $property.Value
 }
 
-$temporary = Join-Path ([IO.Path]::GetTempPath()) ("larpcode-cli-" + [Guid]::NewGuid().ToString("N") + ".exe")
+$temporary = Join-Path ([IO.Path]::GetTempPath()) ("nodecode-cli-" + [Guid]::NewGuid().ToString("N") + ".exe")
 try {
   if ($Binary) {
-    Write-Host "Installing LarpCode CLI from a local build..." -ForegroundColor Cyan
+    Write-Host "Installing NodeCode CLI from a local build..." -ForegroundColor Cyan
     Copy-Item -LiteralPath $source -Destination $temporary -Force
     $probe = @(& $temporary --version 2>&1)
     $probeExit = $LASTEXITCODE
@@ -121,7 +121,7 @@ try {
       throw "The local build did not run. Rebuild it with 'bun run build' and try again."
     }
   } else {
-    Write-Host "Downloading LarpCode $($manifest.version) CLI..." -ForegroundColor Cyan
+    Write-Host "Downloading NodeCode $($manifest.version) CLI..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $asset.url -OutFile $temporary -UseBasicParsing
     $actual = (Get-FileHash -LiteralPath $temporary -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actual -ne $asset.sha256.ToLowerInvariant()) {
@@ -135,7 +135,7 @@ try {
     try {
       Move-Item -LiteralPath $executable -Destination $backup -Force
     } catch {
-      throw "Close every LarpCode window and terminal, then run this installer again."
+      throw "Close every NodeCode window and terminal, then run this installer again."
     }
     try {
       Move-Item -LiteralPath $temporary -Destination $executable -Force
@@ -160,11 +160,11 @@ Write-Host ""
 if ($Binary) {
   Write-Host "$localVersion (local build) installed." -ForegroundColor Green
 } else {
-  Write-Host "LarpCode $($manifest.version) CLI installed." -ForegroundColor Green
+  Write-Host "NodeCode $($manifest.version) CLI installed." -ForegroundColor Green
 }
 Write-Host "  $executable"
 Write-Host ""
 Write-Host "Open a new terminal, then run:"
-Write-Host "  larpcode --help"
+Write-Host "  nodecode --help"
 Write-Host ""
-Write-Host "The CLI checks this release feed for updates. Run 'larpcode upgrade' to install them."
+Write-Host "The CLI checks this release feed for updates. Run 'nodecode upgrade' to install them."

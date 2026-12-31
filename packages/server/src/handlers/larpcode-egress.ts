@@ -72,7 +72,7 @@ export const LarpcodeEgressLayer = HttpRouter.use((router) =>
           yield* bus.publish(LarpcodeEvent.EgressUpdated, { state: eventState(snapshot) })
         }
       }).pipe(
-        Effect.catchCause((cause) => Effect.logError("larpcode egress event publish failed", { cause })),
+        Effect.catchCause((cause) => Effect.logError("NodeCode egress event publish failed", { cause })),
       ),
     )
 

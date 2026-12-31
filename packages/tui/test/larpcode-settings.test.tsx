@@ -6,7 +6,7 @@ import { tmpdir } from "./fixture/fixture"
 const location = { directory, project: { id: "project", directory, canonical: directory } }
 const session = {
   id: "ses_larpcode",
-  title: "LarpCode session",
+  title: "NodeCode session",
   projectID: "project",
   location: { directory },
   agent: "build",
@@ -61,14 +61,14 @@ function payload(autoJb: boolean, selection: string, overrides: SettingsOverride
         name: "wireproxy",
         installed: false,
         detail: "wireproxy was not found (bundled, managed install, or PATH).",
-        hint: "LarpCode auto-installs pinned wireproxy 1.1.3 on setup.",
+        hint: "NodeCode auto-installs pinned wireproxy 1.1.3 on setup.",
       },
       {
         id: "usque",
         name: "usque",
         installed: false,
         detail: "usque was not found (bundled, managed install, or PATH).",
-        hint: "LarpCode auto-installs pinned usque 5.0.0 on setup.",
+        hint: "NodeCode auto-installs pinned usque 5.0.0 on setup.",
       },
       { id: "tor", name: "Tor", installed: true, path: "C:\\tor\\tor.exe", detail: "installed", hint: "Optional." },
       {
@@ -203,7 +203,7 @@ async function render(state: string, options: RenderOptions = {}) {
 }
 
 async function openMenu(setup: Awaited<ReturnType<typeof render>>["setup"]) {
-  await setup.waitForFrame((frame) => frame.includes("LarpCode session"))
+  await setup.waitForFrame((frame) => frame.includes("NodeCode session"))
   const marked = await setup.waitForFrame((frame) => frame.includes("⚙!"))
   const row = marked.split("\n").findIndex((line) => line.includes("⚙!"))
   const column = marked.split("\n")[row]!.indexOf("⚙!") + 1
@@ -211,7 +211,7 @@ async function openMenu(setup: Awaited<ReturnType<typeof render>>["setup"]) {
   await setup.waitForFrame((frame) => frame.includes("Dependencies missing"))
 }
 
-test("the LarpCode menu opens from the top-right control and toggles Auto JB", async () => {
+test("the NodeCode menu opens from the top-right control and toggles Auto JB", async () => {
   await using state = await tmpdir()
   const rendered = await render(state.path, {
     reset: {
@@ -228,7 +228,7 @@ test("the LarpCode menu opens from the top-right control and toggles Auto JB", a
   await using setup = rendered.setup
 
   await openMenu(setup)
-  const opened = await setup.waitForFrame((frame) => frame.includes("LarpCode settings"))
+  const opened = await setup.waitForFrame((frame) => frame.includes("NodeCode settings"))
   expect(opened).toContain("3 missing")
   expect(opened).toContain("Dependencies missing")
 
@@ -250,7 +250,7 @@ test("the LarpCode menu opens from the top-right control and toggles Auto JB", a
   await setup.waitForFrame((frame) => frame.split("\n").some((line) => /Auto JB\s+on$/.test(line.trimEnd())))
 
   setup.mockInput.pressEscape()
-  await setup.mockInput.typeText("/larpcode:settings")
+  await setup.mockInput.typeText("/nodecode:settings")
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Dependencies missing"))
 

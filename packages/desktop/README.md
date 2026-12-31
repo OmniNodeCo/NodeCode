@@ -1,6 +1,6 @@
-# LarpCode Desktop
+# NodeCode Desktop
 
-The LarpCode desktop app, built with Electron on top of OpenCode.
+The NodeCode desktop app, built with Electron on top of OpenCode.
 
 ## Development
 
@@ -54,7 +54,7 @@ default. `bun dev --download-server <version>` instead downloads that CLI versio
 
 ## Networking
 
-LarpCode routes its own traffic through app-scoped tunnels selected in
+NodeCode routes its own traffic through app-scoped tunnels selected in
 **Settings → Network** (Direct, WARP, or Tor). The server sidecar owns the
 single `wireproxy`/`tor` tunnel; the desktop main process never starts one. For
 WARP, main polls the sidecar's public egress state, reads the authenticated
@@ -67,11 +67,11 @@ stop, mode switch, or quit, main restores the session proxy it captured at
 startup. The updater and renderer use `session.defaultSession.fetch`, so they
 follow the session proxy too. Tor is enforced by the sidecar router for
 `opencode.ai` requests only; other apps and shell commands are unaffected.
-LarpCode does not set `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` for child
+NodeCode does not set `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` for child
 processes; Direct uses the normal connection. When the sidecar reports that
 WARP or Tor cannot start because `wireproxy`, `wgcf`, or Tor is missing, the
 desktop shows a native notification with the fix (`Settings → Network` setup or
-`larpcode egress setup`, or switch to Direct); the notice is deduplicated per
+`nodecode egress setup`, or switch to Direct); the notice is deduplicated per
 failure until the tunnel recovers. The server runs the 15-second tunnel
 watchdog, readiness checklist, route preview/probe, rotation history, and
 per-request log; see [`docs/network.md`](../../docs/network.md) for routing
@@ -114,7 +114,7 @@ and `SENTRY_*` environment removed), so it never touches the developer's app, pr
 ```bash
 # A returning user's launches of two packaged builds (pack each with OPENCODE_CHANNEL=beta or prod), or two installed
 # channels.
-strobe bench perf/startup.bench.ts --target desktop --base exe:<old>/LarpCode.exe --head exe:<new>/LarpCode.exe
+strobe bench perf/startup.bench.ts --target desktop --base exe:<old>/NodeCode.exe --head exe:<new>/NodeCode.exe
 strobe bench perf/startup.bench.ts --target desktop --base app:opencode --head app:opencode-beta
 
 # The first launch after an install.

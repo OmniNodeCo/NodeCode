@@ -66,7 +66,7 @@ export function DialogLarpcodeLog(props: { onBack: () => void }) {
       header={
         <DialogHeader
           title="Network log"
-          description={path() || "LarpCode network diagnostics"}
+          description={path() || "NodeCode network diagnostics"}
           onClose={props.onBack}
         />
       }

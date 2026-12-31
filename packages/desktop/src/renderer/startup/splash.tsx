@@ -1,5 +1,4 @@
 import { Splash } from "@opencode/ui/logo"
-import { Wordmark } from "@opencode/ui/wordmark"
 import type { Platform } from "@opencode/app/desktop"
 import { onCleanup, onMount, Show } from "solid-js"
 import "./splash.css"
@@ -78,12 +77,10 @@ export function LoadingSplash(props: {
       >
         <div class="relative size-full">
           <div class="absolute inset-x-0 top-[25.375%]">
-            <div class="mx-auto w-full max-w-[720px]">
-              <Wordmark
+            <div class="mx-auto flex w-full max-w-[720px] justify-center">
+              <Splash
                 outline
-                fade={false}
-                muted={false}
-                class="mx-auto block h-auto w-4/5 text-v2-icon-icon-faint opacity-50"
+                class="block h-[min(50vh,360px)] w-auto text-v2-icon-icon-faint opacity-50"
               />
             </div>
           </div>

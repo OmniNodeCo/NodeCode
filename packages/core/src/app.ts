@@ -20,10 +20,10 @@ export function make(input: Partial<Info> = {}): Info {
 }
 
 // opencode.ai only serves the free models to an official OpenCode client whose
-// User-Agent advertises version 1.18.0 or newer. LarpCode's own release version
+// User-Agent advertises version 1.18.0 or newer. NodeCode's own release version
 // (1.0.0) is older than that gate, so the wire UA reports the upstream protocol
 // version this tree implements instead of the product version. Keep this in
-// sync with the upstream version LarpCode is rebased onto.
+// sync with the upstream version NodeCode is rebased onto.
 const WIRE_VERSION = "2.3.0"
 const MIN_WIRE_MINOR = 18
 

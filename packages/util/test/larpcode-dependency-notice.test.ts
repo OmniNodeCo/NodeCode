@@ -76,8 +76,8 @@ describe("dependency failure notices", () => {
       names: ["wireproxy", "wgcf"],
       message: "Cloudflare WARP needs wireproxy and wgcf.",
     })
-    expect(warp?.hint).toContain("larpcode egress setup")
-    expect(warp?.hint).toContain("larpcode egress mode direct")
+    expect(warp?.hint).toContain("nodecode egress setup")
+    expect(warp?.hint).toContain("nodecode egress mode direct")
 
     const tor = dependencyFailureNotice(
       { mode: "tor", step: "dependency", error: "Tor binary was not found (bundled, managed, or PATH)" },

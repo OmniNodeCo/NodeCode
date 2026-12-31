@@ -54,7 +54,7 @@ function watchRenderer(sender: number, clear: () => void) {
   }
 }
 
-// LarpCode: dialogs are parented to the focused window. Without a parent Windows can open the
+// NodeCode: dialogs are parented to the focused window. Without a parent Windows can open the
 // picker behind the app, which looks like the button did nothing.
 function parentWindow() {
   const focused = BrowserWindow.getFocusedWindow()

@@ -1,4 +1,4 @@
-// LarpCode egress facade. The server-owned EgressService is the only tunnel
+// NodeCode egress facade. The server-owned EgressService is the only tunnel
 // owner; this module keeps the stable import path used by server handlers.
 export * as LarpcodeEgress from "./larpcode-egress.js"
 

@@ -900,7 +900,7 @@ describe("auto-rotate resume after rotation", () => {
       expect(event.decision).toEqual({ retry: false })
       expect(rotateCalls).toBe(1)
       expect(Date.now() - started).toBeLessThan(500)
-      expect(warnings.filter((line) => line.includes("[larpcode-auto-rotate]"))).toHaveLength(1)
+      expect(warnings.filter((line) => line.includes("[nodecode-auto-rotate]"))).toHaveLength(1)
       expect(warnings.some((line) => line.includes("no working address yet"))).toBe(false)
     } finally {
       console.warn = originalWarn

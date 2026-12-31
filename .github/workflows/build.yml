@@ -105,7 +105,7 @@ jobs:
           test -x "$binary"
           reported="$("$binary" --version)"
           echo "$reported"
-          test "$reported" = "larpcode v$LARPCODE_VERSION"
+          test "$reported" = "nodecode v$LARPCODE_VERSION"
           "$binary" --help > /dev/null
 
       - name: Upload CLI build
@@ -177,7 +177,7 @@ jobs:
       - name: Verify CLI versions
         shell: pwsh
         run: |
-          $expected = "larpcode v$env:LARPCODE_VERSION"
+          $expected = "nodecode v$env:LARPCODE_VERSION"
           $targets = @(
             "packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe",
             "packages/desktop/resources/opencode-cli.exe"
@@ -220,7 +220,7 @@ jobs:
           try {
             $entries = @($archive.Entries | ForEach-Object { $_.FullName -replace '\\', '/' })
             $required = @(
-              "NodeCode-Portable/LarpCode.vbs",
+              "NodeCode-Portable/NodeCode.vbs",
               "NodeCode-Portable/portable.flag",
               "NodeCode-Portable/electron/electron.exe",
               "NodeCode-Portable/desktop-pkg/out/main/index.js",
@@ -234,8 +234,8 @@ jobs:
             }
             $forbidden = $entries | Where-Object {
               $_ -like "NodeCode-Portable/shortcuts/*" -or
-              $_ -like "NodeCode-Portable/larpcode.cmd" -or
-              $_ -like "NodeCode-Portable/*/larpcode.cmd"
+              $_ -like "NodeCode-Portable/nodecode.cmd" -or
+              $_ -like "NodeCode-Portable/*/nodecode.cmd"
             }
             if ($forbidden) { throw "portable archive must not include CLI launchers: $($forbidden -join ', ')" }
           } finally {

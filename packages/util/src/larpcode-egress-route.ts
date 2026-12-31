@@ -1,13 +1,13 @@
 // Wrong-route detection for the app-scoped WARP tunnel.
 //
-// A LarpCode WARP tunnel can be healthy by its own trace probe while another
+// A NodeCode WARP tunnel can be healthy by its own trace probe while another
 // system-wide tunnel is still active. Cloudflare One / WARP in WARP mode is the
-// worst case: the normal route also reports `warp=on`, LarpCode's outer packets
+// worst case: the normal route also reports `warp=on`, NodeCode's outer packets
 // are nested inside the other WARP client, and requests exit on that client's
-// shared Cloudflare address instead of the LarpCode identity. The free usage
+// shared Cloudflare address instead of the NodeCode identity. The free usage
 // limit arrives as if rotation were broken.
 //
-// The direct trace below bypasses LarpCode's proxy (`proxy: false`) and uses the
+// The direct trace below bypasses NodeCode's proxy (`proxy: false`) and uses the
 // raw fetch so the app-scoped router cannot send it back through the tunnel.
 
 import os from "node:os"
@@ -65,7 +65,7 @@ function errorText(error: unknown): string {
   return message.length > 0 ? message : "unknown error"
 }
 
-/** Probe Cloudflare's trace through the normal system route, not LarpCode's tunnel. */
+/** Probe Cloudflare's trace through the normal system route, not NodeCode's tunnel. */
 export async function probeDirectTrace(
   timeoutMs = DIRECT_TRACE_TIMEOUT_MS,
   fetchImpl: typeof fetch = rawFetch(),
@@ -90,7 +90,7 @@ const TUNNEL_INTERFACE_PATTERN =
   /cloudflare|warp|wireguard|^wg\d|^tun\d|^utun|tailscale|mullvad|proton|nordlynx|anyconnect|globalprotect|openvpn|zerotier|^tap\d/i
 
 /**
- * Names of non-LarpCode tunnel/VPN interfaces visible on this machine. Best
+ * Names of non-NodeCode tunnel/VPN interfaces visible on this machine. Best
  * effort diagnostics only: the direct trace verdict is what fails the route.
  */
 export function systemTunnelInterfaces(): string[] {
@@ -124,19 +124,19 @@ function routeError(problem: Omit<WarpRouteProblem, "error" | "logLine">): strin
   if (problem.interfaces.length > 0) context.push(`Active tunnel interfaces: ${problem.interfaces.join(", ")}.`)
   if (problem.proxyEnv.length > 0) context.push(`Proxy environment set: ${problem.proxyEnv.join(", ")}.`)
   const suffix = context.length > 0 ? ` ${context.join(" ")}` : ""
-  const logHint = "The route check was written to the LarpCode diagnostics log (Settings › Network › Diagnostics or `larpcode egress logs`)."
+  const logHint = "The route check was written to the NodeCode diagnostics log (Settings › Network › Diagnostics or `nodecode egress logs`)."
   if (problem.kind === "warp-app") {
     return (
       `Another WARP client is active on this system: the normal route reports Cloudflare warp=on with exit IP ` +
-      `${problem.observedIp ?? "unknown"}, while LarpCode's own WARP tunnel exit is ${problem.expectedIp}. ` +
-      "LarpCode traffic is exiting through the Cloudflare One / WARP app's shared address instead of LarpCode's tunnel, so requests hit the free usage limit. " +
-      `Disconnect Cloudflare One / WARP (or turn off its WARP mode) and retry, or switch LarpCode to Direct.${suffix} ${logHint}`
+      `${problem.observedIp ?? "unknown"}, while NodeCode's own WARP tunnel exit is ${problem.expectedIp}. ` +
+      "NodeCode traffic is exiting through the Cloudflare One / WARP app's shared address instead of NodeCode's tunnel, so requests hit the free usage limit. " +
+      `Disconnect Cloudflare One / WARP (or turn off its WARP mode) and retry, or switch NodeCode to Direct.${suffix} ${logHint}`
     )
   }
   return (
-    `The normal system route and LarpCode's WARP tunnel report the same exit IP (${problem.observedIp ?? problem.expectedIp}), ` +
-    "so LarpCode traffic is not leaving through its own WARP tunnel. Another VPN, proxy, or Cloudflare WARP client is overriding the route. " +
-    `Disconnect the other VPN/proxy and retry, or switch LarpCode to Direct.${suffix} ${logHint}`
+    `The normal system route and NodeCode's WARP tunnel report the same exit IP (${problem.observedIp ?? problem.expectedIp}), ` +
+    "so NodeCode traffic is not leaving through its own WARP tunnel. Another VPN, proxy, or Cloudflare WARP client is overriding the route. " +
+    `Disconnect the other VPN/proxy and retry, or switch NodeCode to Direct.${suffix} ${logHint}`
   )
 }
 
@@ -144,9 +144,9 @@ function routeError(problem: Omit<WarpRouteProblem, "error" | "logLine">): strin
  * Pure verdict from the tunnel exit IP and the direct-route trace.
  *
  * - Direct route reports `warp=on`: another WARP client (Cloudflare One/WARP)
- *   owns the system route even though LarpCode's tunnel trace looks healthy.
- * - Direct route reports the same exit IP as LarpCode's tunnel: the tunnel is
- *   not adding a separate LarpCode exit (system VPN/proxy/interceptor).
+ *   owns the system route even though NodeCode's tunnel trace looks healthy.
+ * - Direct route reports the same exit IP as NodeCode's tunnel: the tunnel is
+ *   not adding a separate NodeCode exit (system VPN/proxy/interceptor).
  */
 export function detectWarpRouteProblem(
   expectedIp: string,
@@ -173,7 +173,7 @@ export function detectWarpRouteProblem(
   return { ...base, error: routeError(base), logLine }
 }
 
-/** Compare the LarpCode WARP tunnel exit with the normal system route and log any interference. */
+/** Compare the NodeCode WARP tunnel exit with the normal system route and log any interference. */
 export async function checkWarpRoute(expectedIp: string | undefined, options: WarpRouteCheckOptions = {}): Promise<WarpRouteCheck> {
   if (!expectedIp?.trim()) return { ok: true }
   const direct = await probeDirectTrace(

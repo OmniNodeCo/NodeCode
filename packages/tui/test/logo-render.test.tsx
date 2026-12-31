@@ -35,7 +35,7 @@ async function renderLogo(width: number) {
   }
 }
 
-test("renders the compact L at width 20", async () => {
+test("renders the compact N at width 20", async () => {
   const rows = await renderLogo(20)
   expect(rows.slice(0, 3)).toEqual(go.right.slice(1).map((row) => row.trimEnd()))
   expect(rows.join("\n")).toMatch(blockArt)
@@ -43,7 +43,7 @@ test("renders the compact L at width 20", async () => {
 })
 
 for (const width of [44, 80]) {
-  test(`renders LARPCODE with a one-column gap at width ${width}`, async () => {
+  test(`renders NODECODE with a one-column gap at width ${width}`, async () => {
     const rows = await renderLogo(width)
     const expected = logo.left.map((left, index) => `${left} ${logo.right[index]}`)
     expect(rows.slice(0, 4)).toEqual(expected.map((row) => row.trimEnd()))

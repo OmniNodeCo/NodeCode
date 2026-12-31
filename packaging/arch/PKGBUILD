@@ -1,11 +1,11 @@
-# Maintainer: LarpCode contributors
+# Maintainer: NodeCode contributors
 #
-# Native Arch Linux package for the LarpCode CLI (no desktop app).
+# Native Arch Linux package for the NodeCode CLI (no desktop app).
 #
 # This PKGBUILD builds the checkout it lives in:
 #
 #   git clone https://github.com/OmniNodeCo/NodeCode.git
-#   cd LarpCode/packaging/arch
+#   cd NodeCode/packaging/arch
 #   makepkg -si
 #
 # The CLI itself is built from the checkout (version read from its VERSION
@@ -14,17 +14,17 @@
 # package. To publish this on the AUR, replace the local-tree logic with a
 # release tarball source for the CLI itself.
 #
-# The installed /usr/bin/larpcode is pacman-managed. It is built without the
-# standalone-distribution marker, so `larpcode upgrade` will not try to
+# The installed /usr/bin/nodecode is pacman-managed. It is built without the
+# standalone-distribution marker, so `nodecode upgrade` will not try to
 # replace a root-owned file; update it with makepkg/pacman instead.
 
-pkgname=larpcode-cli
+pkgname=nodecode-cli
 # Resolved relative to this PKGBUILD so `makepkg --printsrcinfo` in a clone
 # reports the checkout's version. Falls back when the file is not present
 # (for example when only the PKGBUILD was copied somewhere else).
 pkgver=$(cat "$(dirname "${BASH_SOURCE[0]}")/../../VERSION" 2>/dev/null || echo 1.1.0)
 pkgrel=2
-pkgdesc="AI coding agent for the terminal (LarpCode CLI, no desktop app)"
+pkgdesc="AI coding agent for the terminal (NodeCode CLI, no desktop app)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/OmniNodeCo/NodeCode"
 license=('MIT')
@@ -32,11 +32,11 @@ depends=('glibc')
 makedepends=('bun')
 # Tor and curl-impersonate are bundled under /usr/lib/$pkgname/deps, like
 # the Windows desktop build bundles them. The WARP helpers (wireproxy and
-# wgcf) are downloaded and SHA-256-verified into the user's LarpCode data
+# wgcf) are downloaded and SHA-256-verified into the user's NodeCode data
 # directory on first use, or can be provided with LARPCODE_WIREPROXY_BIN and
 # LARPCODE_WGCF_BIN.
-provides=('larpcode')
-conflicts=('larpcode' 'larpcode-bin' 'larpcode-cli-bin')
+provides=('nodecode')
+conflicts=('nodecode' 'nodecode-bin' 'nodecode-cli-bin')
 # Bun-compiled executables embed their payload in the binary; stripping or
 # splitting debug symbols can corrupt that payload.
 options=('!strip' '!debug')
@@ -66,7 +66,7 @@ _repo_root() {
   local root
   root=$(cd "$startdir/../.." && pwd)
   if [[ ! -f $root/packages/cli/script/build.ts ]]; then
-    echo "PKGBUILD must be run from a LarpCode checkout (packaging/arch)." >&2
+    echo "PKGBUILD must be run from a NodeCode checkout (packaging/arch)." >&2
     return 1
   fi
   printf '%s' "$root"
@@ -101,8 +101,8 @@ check() {
   esac
 
   reported=$("$binary" --version)
-  if [[ $reported != "larpcode v$pkgver" ]]; then
-    echo "Built CLI reported '$reported', expected 'larpcode v$pkgver'." >&2
+  if [[ $reported != "nodecode v$pkgver" ]]; then
+    echo "Built CLI reported '$reported', expected 'nodecode v$pkgver'." >&2
     return 1
   fi
 
@@ -124,12 +124,12 @@ package() {
 
   # Real binary plus bundled deps under /usr/lib/$pkgname so the CLI finds
   # deps/tor and deps/impersonate next to its own executable, exactly like
-  # the Windows install layout. /usr/bin/larpcode is a tiny wrapper (a
+  # the Windows install layout. /usr/bin/nodecode is a tiny wrapper (a
   # symlink would resolve process.execPath to /usr/bin on some runtimes).
-  install -Dm755 "$binary" "$pkgdir/usr/lib/$pkgname/larpcode"
+  install -Dm755 "$binary" "$pkgdir/usr/lib/$pkgname/nodecode"
   install -d "$pkgdir/usr/bin"
-  printf '#!/bin/sh\nexec /usr/lib/%s/larpcode "$@"\n' "$pkgname" > "$pkgdir/usr/bin/larpcode"
-  chmod 755 "$pkgdir/usr/bin/larpcode"
+  printf '#!/bin/sh\nexec /usr/lib/%s/nodecode "$@"\n' "$pkgname" > "$pkgdir/usr/bin/nodecode"
+  chmod 755 "$pkgdir/usr/bin/nodecode"
 
   install -Dm755 "$srcdir/tor/tor" "$pkgdir/usr/lib/$pkgname/deps/tor/tor"
   install -Dm644 "$srcdir"/tor/lib*.so* -t "$pkgdir/usr/lib/$pkgname/deps/tor/"

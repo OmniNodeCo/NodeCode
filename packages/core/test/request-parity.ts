@@ -6,14 +6,14 @@ import { FetchHttpClient } from "effect/http"
 
 // Request-parity harness: drives the real core request path for one fixed
 // prompt/model through a local capture endpoint, once as stock OpenCode and
-// once as LarpCode Direct with Auto JB armed but skipped for a free model.
+// once as NodeCode Direct with Auto JB armed but skipped for a free model.
 // The two wire requests must agree in shape; only the documented identity
 // headers may differ, and they are checked explicitly rather than ignored.
 
 export const FIXTURE_PATH = path.resolve(import.meta.dir, "../../../script/fixtures/request-parity-stock.json")
 
 export const PARITY_PROMPT = "Reply with the single word: parity."
-export const PARITY_SYSTEM = "You are the LarpCode request-parity harness."
+export const PARITY_SYSTEM = "You are the NodeCode request-parity harness."
 export const PARITY_MODEL = { providerID: "opencode", id: "big-pickle" } as const
 export const PARITY_SESSION_ID = "ses_parity_fixed_session_id"
 export const PARITY_AUTO_JB_CONTENT = "Auto JB parity payload that must be skipped on free models."
@@ -45,7 +45,7 @@ export const TRANSPORT_HEADER_NAMES = [
 ] as const
 
 // Documented client identity/version headers: allowed to vary between stock
-// OpenCode and LarpCode, validated explicitly and never silently dropped.
+// OpenCode and NodeCode, validated explicitly and never silently dropped.
 export const IDENTITY_HEADER_NAMES = ["user-agent", "x-opencode-client"] as const
 
 const TRANSPORT_HEADERS = new Set<string>(TRANSPORT_HEADER_NAMES)
@@ -421,7 +421,7 @@ export async function runRequestParity(options: { fixturePath?: string } = {}): 
     }
 
     const stock = await runSide("stock")
-    // Reset the temp Auto JB state between sides so the LarpCode side starts clean.
+    // Reset the temp Auto JB state between sides so the NodeCode side starts clean.
     const larpcode = await runSide("larpcode")
 
     const stockNormalized = normalizeRequest(stock.requests[0] ?? emptyRequest())

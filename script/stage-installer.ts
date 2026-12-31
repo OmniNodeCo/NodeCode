@@ -6,7 +6,7 @@
 // Layout produced (matches installer/NodeCode-Setup.iss):
 //   installer/app/electron/electron.exe
 //   installer/app/desktop-pkg/{package.json,out,resources,node_modules}
-//   installer/app/shortcuts/{LarpCode.vbs,larpcode.cmd}
+//   installer/app/shortcuts/{NodeCode.vbs,nodecode.cmd}
 //   installer/deps/warp/{wireproxy.exe,wgcf.exe,usque.exe,LICENSE.wireproxy,LICENSE.wgcf,LICENSE.usque}
 //   installer/deps/tor/{tor.exe,geoip,geoip6,lyrebird.exe,conjure-client.exe,pt_config.json}
 //   installer/deps/impersonate/{curl-impersonate.exe,LICENSE}
@@ -109,7 +109,7 @@ await writeFile(
   JSON.stringify(
     {
       name: "larpcode-desktop",
-      productName: "LarpCode",
+      productName: "NodeCode",
       version,
       type: manifest.type ?? "module",
       main: "./out/main/index.js",
@@ -169,7 +169,7 @@ await cp(electronDir, path.join(stage, "electron"), { recursive: true })
 
 await cp("shortcuts", path.join(stage, "shortcuts"), { recursive: true })
 
-console.log(`staged LarpCode ${version} into installer/app`)
+console.log(`staged NodeCode ${version} into installer/app`)
 
 // Portable build: same GUI runtime and bundled deps as the installer, but a
 // self-contained extracted folder with no terminal launcher, no shortcuts
@@ -223,9 +223,9 @@ async function buildPortable() {
   // portable folder, skip protocol registration, and disable the Inno updater.
   await writeFile(path.join(portableApp, "portable.flag"), "")
   await writeFile(
-    path.join(portableApp, "LarpCode.vbs"),
+    path.join(portableApp, "NodeCode.vbs"),
     [
-      "' LarpCode portable launcher. portable.flag next to this script keeps",
+      "' NodeCode portable launcher. portable.flag next to this script keeps",
       "' all app data inside the data folder beside it.",
       "Option Explicit",
       "Dim shell, scriptDir, appRoot, electronExe, desktopPkg",
@@ -247,12 +247,12 @@ async function buildPortable() {
     "deps/warp/wireproxy.exe",
     "deps/impersonate/curl-impersonate.exe",
     "portable.flag",
-    "LarpCode.vbs",
+    "NodeCode.vbs",
   ]
   for (const file of required) {
     if (!(await exists(path.join(portableApp, file)))) throw new Error(`portable package is missing ${file}`)
   }
-  for (const forbidden of ["shortcuts", "larpcode.cmd"]) {
+  for (const forbidden of ["shortcuts", "nodecode.cmd"]) {
     if (await exists(path.join(portableApp, forbidden))) {
       throw new Error(`portable package must not include ${forbidden}`)
     }

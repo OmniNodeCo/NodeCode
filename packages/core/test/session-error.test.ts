@@ -87,7 +87,7 @@ describe("toSessionError", () => {
     expect(toSessionError(free)).toEqual({
       type: "provider.shared-pool-limit",
       message:
-        "Free pool for this model refused this request (shared anonymous pool). Not a local LarpCode cap. Switch model/provider or wait. Resets in 1h.",
+        "Free pool for this model refused this request (shared anonymous pool). Not a local NodeCode cap. Switch model/provider or wait. Resets in 1h.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -95,7 +95,7 @@ describe("toSessionError", () => {
     expect(toSessionError(free, { providerID: "opencode", modelID: "big-pickle" })).toMatchObject({
       type: "provider.shared-pool-limit",
       message:
-        "Free pool for opencode/big-pickle refused this request (shared anonymous pool). Not a local LarpCode cap. Switch model/provider or wait. Resets in 1h.",
+        "Free pool for opencode/big-pickle refused this request (shared anonymous pool). Not a local NodeCode cap. Switch model/provider or wait. Resets in 1h.",
     })
 
     const paid = fail(

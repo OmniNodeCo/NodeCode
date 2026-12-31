@@ -1,5 +1,5 @@
 // Parent-watchdog supervisor for wireproxy, usque, and tor. The server spawns
-// this hidden mode (larpcode --egress-supervisor=<base64 JSON>); it spawns the
+// this hidden mode (nodecode --egress-supervisor=<base64 JSON>); it spawns the
 // real child without `detached`, pipes its output into a capped log, writes a
 // PID record, and kills the child as soon as the server parent disappears.
 // Children never inherit ambient proxy environment variables.
@@ -114,7 +114,7 @@ export function commandMatchesLarpcode(record: PidRecord, marker: string): boole
 
 /**
  * Kill a stale child only when its command line proves it belongs to this
- * LarpCode owner directory/config. Never kills an unrelated wireproxy/tor.
+ * NodeCode owner directory/config. Never kills an unrelated wireproxy/tor.
  */
 export function cleanupStalePid(pidFile: string, marker = "opencode"): { killed: boolean; reason?: string } {
   const record = readPidRecord(pidFile)
@@ -135,7 +135,7 @@ export function cleanupStalePid(pidFile: string, marker = "opencode"): { killed:
     return { killed: false, reason: "already exited" }
   }
   if (!commandMatchesLarpcode(record, marker)) {
-    return { killed: false, reason: "pid does not belong to LarpCode" }
+    return { killed: false, reason: "pid does not belong to NodeCode" }
   }
   const killed = killPid(record.childPid, "SIGTERM")
   if (!killed) return { killed: false, reason: "could not signal stale child" }

@@ -51,7 +51,7 @@ function trimFilter(dir: string, config: Configuration) {
 test.each(channels)("channel identity for $channel", ({ channel, appId }) => {
   const config = load(channel)
   expect(config.appId).toBe(appId)
-  // LarpCode updates itself from its own public releases, never OpenCode's
+  // NodeCode updates itself from its own public releases, never OpenCode's
   // update service. The custom updater reads update.json; this generic feed is
   // only what electron-builder records for packaged metadata.
   expect(config.publish).toEqual({

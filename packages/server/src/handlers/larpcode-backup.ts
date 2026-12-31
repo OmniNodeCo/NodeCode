@@ -4,7 +4,7 @@ import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { Effect } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 
-// Passphrase-encrypted backup export/restore for LarpCode settings, Auto JB
+// Passphrase-encrypted backup export/restore for NodeCode settings, Auto JB
 // state, and local Auto JB drop-ins. The export is returned inline as JSON so
 // the desktop can download it and the CLI can write it to a file. Restore
 // applies the settings file, Auto JB file, and drop-ins, then re-applies the

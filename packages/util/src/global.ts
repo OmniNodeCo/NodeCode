@@ -60,7 +60,7 @@ export function make(input: Partial<Interface> = {}): Interface {
   }
 }
 
-// LarpCode-hardened mkdir. The vanilla `fs.promises.mkdir(dir, { recursive:
+// NodeCode-hardened mkdir. The vanilla `fs.promises.mkdir(dir, { recursive:
 // true })` tolerates an existing directory but still throws EEXIST when the
 // path exists as a FILE. We saw this in the wild as:
 //

@@ -25,7 +25,7 @@ const snapshot: Promise<WindowSnapshot> = ipcRenderer
   .invoke(WindowSnapshotChannel, storageSnapshotNames(bootstrap.id))
   .catch(() => ({ storage: {} }))
 
-// LarpCode narrow IPC surface for updates, theme persistence, and the desktop
+// NodeCode narrow IPC surface for updates, theme persistence, and the desktop
 // WARP proxy status. Each method is an explicit named function; no generic
 // `invoke(channel, ...)` pass-through. The renderer must not be able to call
 // arbitrary ipcMain channels from a hostile page.

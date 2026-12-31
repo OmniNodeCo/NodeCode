@@ -13,7 +13,7 @@ const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
 // The Electron 42 packaging update briefly installed Linux launchers/icons under
 // "opencode-desktop". Keep that hidden desktop entry around so existing GNOME/KDE
-// pins still resolve. LarpCode now uses its own app id, so this legacy entry only
+// pins still resolve. NodeCode now uses its own app id, so this legacy entry only
 // keeps an old upstream launcher hidden instead of breaking desktop integration.
 const legacyDesktopEntry = path.join(packageDir, "resources", "linux", "opencode-desktop.desktop")
 
@@ -213,7 +213,7 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "LarpCode",
+      name: "NodeCode",
       schemes: ["opencode"],
     },
     win: {
@@ -258,7 +258,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Dev",
+        productName: "NodeCode Dev",
         publish: {
           provider: "generic",
           url: "https://github.com/OmniNodeCo/NodeCode/releases/latest/download/",
@@ -276,8 +276,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Beta",
-        protocols: { name: "LarpCode Beta", schemes: ["opencode"] },
+        productName: "NodeCode Beta",
+        protocols: { name: "NodeCode Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
           url: "https://github.com/OmniNodeCo/NodeCode/releases/latest/download/",
@@ -295,8 +295,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode",
-        protocols: { name: "LarpCode", schemes: ["opencode"] },
+        productName: "NodeCode",
+        protocols: { name: "NodeCode", schemes: ["opencode"] },
         publish: {
           provider: "generic",
           url: "https://github.com/OmniNodeCo/NodeCode/releases/latest/download/",

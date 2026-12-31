@@ -94,7 +94,7 @@ test("--version prints the display version", async () => {
     log: (message: unknown) => void output.push(String(message)),
     error: () => {},
   })
-  const command = Command.make("larpcode").pipe(Command.withHandler(() => Effect.void))
+  const command = Command.make("nodecode").pipe(Command.withHandler(() => Effect.void))
   await Effect.runPromise(
     Command.runWith(command, { version: "1.0.2" })(["--version"]).pipe(
       Effect.provide(CliOutput.layer(CliOutput.defaultFormatter({ colors: false }))),
@@ -102,5 +102,5 @@ test("--version prints the display version", async () => {
       Effect.provide(NodeServices.layer),
     ),
   )
-  expect(output).toEqual(["larpcode v1.0.2"])
+  expect(output).toEqual(["nodecode v1.0.2"])
 })

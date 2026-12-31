@@ -647,14 +647,14 @@ function App() {
     if (!terminalTitleEnabled()) return
 
     if (route.data.type === "home") {
-      setTerminalTitle(renderer, "LarpCode")
+      setTerminalTitle(renderer, "NodeCode")
       return
     }
 
     if (route.data.type === "session") {
       const title = session?.title
       if (!title || isFallbackTitle(title)) {
-        setTerminalTitle(renderer, "LarpCode")
+        setTerminalTitle(renderer, "NodeCode")
         return
       }
 
@@ -1099,10 +1099,10 @@ function App() {
           ]
         : []),
       {
-        name: "larpcode.settings",
-        title: "LarpCode settings",
+        name: "nodecode.settings",
+        title: "NodeCode settings",
         suggested: true,
-        slash: { name: "larpcode:settings" },
+        slash: { name: "nodecode:settings" },
         run: () => {
           dialog.replace(() => <DialogLarpcodeSettings />)
         },
@@ -1131,7 +1131,7 @@ function App() {
         ? [
             {
               name: "opencode.update",
-              title: "Update LarpCode",
+              title: "Update NodeCode",
               slash: { name: "update" },
               run: () => updater.open?.("manual"),
               category: "System",

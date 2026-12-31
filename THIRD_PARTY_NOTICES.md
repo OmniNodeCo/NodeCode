@@ -1,12 +1,12 @@
 # Third-party notices
 
-LarpCode is an independent community project built on OpenCode and olliEcode.
+NodeCode is an independent community project built on OpenCode and olliEcode.
 It also downloads or bundles third-party binaries and talks to third-party
 services. This file lists those components and where to find their terms.
 
 ## OpenCode (MIT)
 
-LarpCode is a community fork of [OpenCode](https://github.com/anomalyco/opencode). Credit for the original custom
+NodeCode is a community fork of [OpenCode](https://github.com/anomalyco/opencode). Credit for the original custom
 features and ideas goes to the olliEcode authors. OpenCode, olliEcode, and this
 repository's source code are available under the MIT License.
 
@@ -38,7 +38,7 @@ The repository's own license text is in [LICENSE](./LICENSE).
 
 ## wireproxy v1.1.3 (ISC)
 
-LarpCode's app-scoped WARP mode uses [wireproxy](https://github.com/windtf/wireproxy)
+NodeCode's app-scoped WARP mode uses [wireproxy](https://github.com/windtf/wireproxy)
 (userspace WireGuard client with local HTTP CONNECT and SOCKS5 listeners).
 wireproxy is either bundled by a package or downloaded from the pinned
 v1.1.3 release and verified by SHA-256 before use.
@@ -61,7 +61,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## wgcf v2.3.1 (MIT)
 
-LarpCode's app-scoped WARP mode uses [wgcf](https://github.com/ViRb3/wgcf) to
+NodeCode's app-scoped WARP mode uses [wgcf](https://github.com/ViRb3/wgcf) to
 register a Cloudflare WARP identity and generate its WireGuard profile. wgcf is
 either bundled by a package or downloaded from the pinned v2.3.1 release and
 verified by SHA-256 before use.
@@ -90,12 +90,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Kilo Free gateway (LarpCode Free)
+## Kilo Free gateway (NodeCode Free)
 
-LarpCode Free is a built-in keyless provider that sends requests to Kilo's
+NodeCode Free is a built-in keyless provider that sends requests to Kilo's
 public gateway at `https://api.kilo.ai/api/gateway` using the
-`kilo-auto/free` route. LarpCode does not operate this service; Kilo controls
-availability, limits, and data handling. Prompts sent through LarpCode Free may
+`kilo-auto/free` route. NodeCode does not operate this service; Kilo controls
+availability, limits, and data handling. Prompts sent through NodeCode Free may
 be logged by Kilo and used to improve their services, and the provider is not
 suitable for production or sensitive data work.
 

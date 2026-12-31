@@ -24,20 +24,20 @@ describe("acp session lifecycle over the wire", () => {
         sessionCapabilities: { additionalDirectories: {}, close: {}, delete: {}, fork: {}, list: {}, resume: {} },
         _meta: { "opencode/child-session-updates": true },
       },
-      agentInfo: { name: "LarpCode" },
+      agentInfo: { name: "NodeCode" },
       _meta: { steering: { supported: true } },
     })
     expect(plain.authMethods).toEqual([
-      { id: "opencode-login", name: "Login with LarpCode", description: "Run `larpcode auth login` in the terminal" },
+      { id: "opencode-login", name: "Login with NodeCode", description: "Run `nodecode auth login` in the terminal" },
     ])
     expect(terminal.authMethods?.[0]?._meta).toEqual({
-      "terminal-auth": { command: "larpcode", args: ["auth", "login"], label: "LarpCode Login" },
+      "terminal-auth": { command: "nodecode", args: ["auth", "login"], label: "NodeCode Login" },
     })
     expect(standard.authMethods).toEqual([
       {
         id: "opencode-login",
-        name: "Login with LarpCode",
-        description: "Run `larpcode auth login` in the terminal",
+        name: "Login with NodeCode",
+        description: "Run `nodecode auth login` in the terminal",
         type: "terminal",
         args: ["--login"],
       },

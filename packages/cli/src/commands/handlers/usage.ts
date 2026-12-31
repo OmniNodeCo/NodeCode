@@ -70,7 +70,7 @@ function renderUsage(
   options: { days: number; color: boolean },
 ) {
   const title = limits?.workspace.name ?? limits?.workspace.id ?? "no limits"
-  const lines = [`${style("larpcode usage", `1;${primary}`, options.color)} ${style(`· ${title}`, "2", options.color)}`]
+  const lines = [`${style("nodecode usage", `1;${primary}`, options.color)} ${style(`· ${title}`, "2", options.color)}`]
 
   if (limits?.go) {
     lines.push(
@@ -91,7 +91,7 @@ function renderUsage(
     lines.push(
       "",
       `  ${style("no Go allowance or budgets on this workspace", "2", options.color)}`,
-      `  ${style("free models use opencode.ai's shared pool; the LarpCode provider's Kilo Free model is a separate no-key option", "2", options.color)}`,
+      `  ${style("free models use opencode.ai's shared pool; the NodeCode provider's Kilo Free model is a separate no-key option", "2", options.color)}`,
     )
   }
 
@@ -109,7 +109,7 @@ function renderUsage(
     })
     lines.push(
       `  model    ${model}`,
-      `  pool     ${poolKindLabel(refusal.pool)} (not a local LarpCode cap)`,
+      `  pool     ${poolKindLabel(refusal.pool)} (not a local NodeCode cap)`,
       `  refused  ${refusedAt}${refusal.status === undefined ? "" : ` · HTTP ${refusal.status}`}`,
       `  reset    ${refusal.resetAt === undefined ? "no reset hint from provider" : resetText(refusal.resetAt)}`,
       `  tunnel   ${refusal.egress ?? "unknown"}`,

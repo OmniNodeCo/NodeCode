@@ -344,7 +344,7 @@ describe("egress diagnostics", () => {
       requestLog: [],
       ipUsage: [],
     })
-    expect(report).toContain("LarpCode debug report ")
+    expect(report).toContain("NodeCode debug report ")
     expect(report).toContain("## app")
     expect(report).toContain('"version": "1.1.0"')
     expect(report).toContain("## dependencies")

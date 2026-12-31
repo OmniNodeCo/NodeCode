@@ -4,7 +4,7 @@
 // Nothing runs unless LARPCODE_EGRESS_SMOKE=1. It resolves the helpers for the
 // selected egress mode, executes each binary's version/help probe, and reports
 // JSON so release checks can archive the result. Optional stages:
-//   LARPCODE_EGRESS_SMOKE_CLI=1     run `larpcode doctor --json` and `egress status --json`
+//   LARPCODE_EGRESS_SMOKE_CLI=1     run `nodecode doctor --json` and `egress status --json`
 //   LARPCODE_EGRESS_SMOKE_LIVE=1    also run `egress test` (prints the tunnel exit IP)
 //   LARPCODE_EGRESS_SMOKE_ROTATE=1  also run `egress rotate` (changes the tunnel identity)
 import { spawnSync } from "node:child_process"
@@ -82,7 +82,7 @@ const runCli = (args: string[]) => {
   })
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim()
   cliChecks.push({
-    command: `larpcode ${args.join(" ")}`,
+    command: `nodecode ${args.join(" ")}`,
     ok: result.error === undefined && result.status === 0,
     exitCode: result.status,
     output: output.slice(-2000),

@@ -118,7 +118,7 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
       // Pass the same state root so the child writes where this process probes.
       env: environment,
       // A fixed port makes a second contender fail to bind and back off; port 0 never collides, so two
-      // services could boot against the same database. local/dev (LarpCode) gets its own port and
+      // services could boot against the same database. local/dev (NodeCode) gets its own port and
       // state root so the upstream OpenCode desktop can run at the same time.
       command: [
         ...setup.cli.command,
@@ -166,7 +166,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   const cli = yield* desktopCli.resolve
   const version = serviceVersion({ channel: CHANNEL, isolated, mode, version: cli.version })
 
-  // Every LarpCode build keeps its own registration, separate from an installed
+  // Every NodeCode build keeps its own registration, separate from an installed
   // OpenCode. configureApplication sets these roots; the fallback covers callers
   // that build this service without running the entry module.
   //
@@ -186,7 +186,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
 
   // A fixed port makes a second contender fail to bind and back off; port 0
   // never collides, so two services could boot against the same database.
-  // LarpCode uses its own port so an installed OpenCode can run at the same
+  // NodeCode uses its own port so an installed OpenCode can run at the same
   // time. Isolated development still gets its separate fixed port below.
   const port = isolated ? undefined : yield* Effect.promise(chooseServicePort)
 

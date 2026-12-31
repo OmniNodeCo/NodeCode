@@ -18,10 +18,10 @@ function mount(element: () => ReturnType<typeof Wordmark>) {
   }
 }
 
-describe("LarpCode wordmark geometry", () => {
-  test("exports eight letters at the shared centres with LARP and CODE fills", () => {
+describe("NodeCode wordmark geometry", () => {
+  test("exports eight letters at the shared centres with NODE and CODE fills", () => {
     expect(MARK).toEqual({ width: 234, height: 42, letterWidth: 24, letterHeight: 30, gap: 6 })
-    expect(LETTERS.map((letter) => letter.letter)).toEqual(["L", "A", "R", "P", "C", "O", "D", "E"])
+    expect(LETTERS.map((letter) => letter.letter)).toEqual(["N", "O", "D", "E", "C", "O", "D", "E"])
     expect(LETTERS.map((letter) => letter.cx)).toEqual([12, 42, 72, 102, 132, 162, 192, 222])
     expect(LETTERS.map((letter) => letter.fill)).toEqual([
       "var(--icon-base)",
@@ -34,14 +34,18 @@ describe("LarpCode wordmark geometry", () => {
       "var(--icon-strong-base)",
     ])
     expect(LETTERS.every((letter) => letter.weak.length > 0 && letter.stem.length > 0)).toBe(true)
-    // The D matches OpenCode's `d`: square 6px strokes and the right-side ascender.
+    // The D keeps OpenCode's square 6px strokes and the right-side ascender in both halves.
     expect(LETTERS.find((letter) => letter.letter === "D")).toMatchObject({
+      weak: "M78 30H66V18H78V30Z",
+      stem: "M78 12H66V30H78V12ZM84 36H60V6H78V0H84V36Z",
+    })
+    expect(LETTERS.findLast((letter) => letter.letter === "D")).toMatchObject({
       weak: "M198 30H186V18H198V30Z",
       stem: "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z",
     })
   })
 
-  test("static components render the eight-letter wordmark and the block L mark", () => {
+  test("static components render the eight-letter wordmark and the block N mark", () => {
     const wordmark = mount(() => <Wordmark muted={false} fade={false} />)
     try {
       const paths = [...wordmark.host.querySelectorAll("path[data-letter]")]
@@ -67,8 +71,8 @@ describe("LarpCode wordmark geometry", () => {
     const mark = mount(() => <Mark />)
     try {
       expect(mark.host.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 16 20")
-      expect(mark.host.querySelector('[data-slot="logo-mark-l"]')?.getAttribute("d")).toBe(
-        "M0 0H6V14H0ZM0 14H16V20H0Z",
+      expect(mark.host.querySelector('[data-slot="logo-mark-n"]')?.getAttribute("d")).toBe(
+        "M0 20V0H4L12 13V0H16V20H12L4 7V20Z",
       )
       expect(mark.host.innerHTML).toMatchSnapshot()
     } finally {
@@ -78,8 +82,8 @@ describe("LarpCode wordmark geometry", () => {
     const splash = mount(() => <Splash />)
     try {
       expect(splash.host.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 80 100")
-      expect(splash.host.querySelector('[data-slot="logo-splash-l"]')?.getAttribute("d")).toBe(
-        "M0 0H24V76H0ZM0 76H80V100H0Z",
+      expect(splash.host.querySelector('[data-slot="logo-splash-n"]')?.getAttribute("d")).toBe(
+        "M0 100V0H20L60 65V0H80V100H60L20 35V100Z",
       )
       expect(splash.host.innerHTML).toMatchSnapshot()
     } finally {

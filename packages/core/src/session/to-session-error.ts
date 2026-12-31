@@ -34,7 +34,7 @@ export interface SessionErrorContext {
   readonly modelID?: string
 }
 
-const SHARED_POOL_MESSAGE_NOT_LOCAL = "Not a local LarpCode cap. Switch model/provider or wait."
+const SHARED_POOL_MESSAGE_NOT_LOCAL = "Not a local NodeCode cap. Switch model/provider or wait."
 const PAYLOAD_TOO_LARGE_MESSAGE =
   "Request too large (HTTP 413): The provider rejected this before the model saw it. Remove large images or attachments, shorten the prompt, or compact the session and retry. Some providers report an exceeded context window as 413."
 const KILO_FREE_BUSY_MESSAGE = "Kilo Free is busy. Try again or choose another provider."

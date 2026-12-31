@@ -26,7 +26,7 @@ describe("desktop egress dependency notices", () => {
       error: "Missing WARP dependency: wireproxy=missing wgcf=missing",
     })
     expect(both?.message).toBe("Cloudflare WARP cannot start because wireproxy and wgcf are missing.")
-    expect(both?.hint).toContain("larpcode egress setup")
+    expect(both?.hint).toContain("nodecode egress setup")
     expect(both?.hint).toContain("Settings → Network")
 
     const one = dependencyFailureNotice({
@@ -47,7 +47,7 @@ describe("desktop egress dependency notices", () => {
     })
     expect(masque?.message).toBe("Cloudflare WARP cannot start because usque is missing.")
     expect(masque?.hint).toContain("switch the WARP protocol to WireGuard")
-    expect(masque?.hint).toContain("larpcode egress setup")
+    expect(masque?.hint).toContain("nodecode egress setup")
   })
 
   test("returns undefined for unrelated failures", () => {

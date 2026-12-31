@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Upstream sync tracking for LarpCode.
+ * Upstream sync tracking for NodeCode.
  *
- * LarpCode is a fork of OpenCode (https://github.com/anomalyco/opencode) whose
+ * NodeCode is a fork of OpenCode (https://github.com/anomalyco/opencode) whose
  * history was squashed, so there is no stored link to an upstream commit. This
  * script records and checks that link:
  *
@@ -189,7 +189,7 @@ export function recordState(
 }
 
 function printHelp() {
-  console.log(`LarpCode upstream sync tracking
+  console.log(`NodeCode upstream sync tracking
 
 Usage:
   bun script/upstream-sync.ts status [--offline] [--json]
@@ -207,7 +207,7 @@ can be overridden with LARPCODE_UPSTREAM_URL / LARPCODE_UPSTREAM_BRANCH.`)
 
 function summaryLines(state: UpstreamState, extra: { changed?: boolean; commitsBehind?: number; error?: string } = {}) {
   const lines = [
-    "LarpCode upstream sync",
+    "NodeCode upstream sync",
     `  upstream    ${state.upstream}`,
     `  branch      ${state.branch}`,
     `  synced      ${state.syncedCommit ?? "not recorded"}`,

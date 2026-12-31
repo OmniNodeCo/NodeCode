@@ -9,7 +9,7 @@ import * as path from "node:path"
 import { Location } from "../location.js"
 import { LarpcodeAbliterated } from "../larpcode-abliterated.js"
 
-// LarpCode auto-agents: re-reads AGENTS.md from the active workspace on every
+// NodeCode auto-agents: re-reads AGENTS.md from the active workspace on every
 // model request and appends it to the system prompt. Belt-and-braces on top of
 // the existing ConfigInstructionPlugin → InstructionDiscovery pipeline.
 //
@@ -117,7 +117,7 @@ export const Plugin = define({
           // catalog/local set available. Nothing reaches the model in that
           // state, so say so in the log instead of looking silently broken.
           yield* Effect.logWarning(
-            "larpcode auto jb is enabled but the active instruction set is empty; nothing was injected",
+            "NodeCode auto jb is enabled but the active instruction set is empty; nothing was injected",
           )
           return
         }
@@ -127,7 +127,7 @@ export const Plugin = define({
         const content = active.content
         stripSystem(event.system)
         yield* Effect.logInfo(
-          `larpcode abliterated profile appended: ${
+          `NodeCode abliterated profile appended: ${
             custom || !profile ? "custom" : `${profile.id} (${profile.name})`
           } (${content.length} chars, model ${model.providerID}/${model.modelID})`,
         )
@@ -149,7 +149,7 @@ export const Plugin = define({
         // silently either: a swallowed throw here reads exactly like
         // "Auto JB does not work" with no trace anywhere.
         Effect.catchCause((cause) =>
-          Effect.logWarning(`larpcode auto-agents injection failed: ${String(cause).slice(0, 512)}`),
+          Effect.logWarning(`NodeCode auto-agents injection failed: ${String(cause).slice(0, 512)}`),
         ),
       )
 

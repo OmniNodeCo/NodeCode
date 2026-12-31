@@ -54,7 +54,7 @@ export const preferApplicationEnvironment = Effect.gen(function* () {
       OPENCODE_EXPERIMENTAL_FILEWATCHER: "true",
       OPENCODE_CLIENT: "desktop",
     })
-    // A shell can export its own XDG roots. LarpCode's isolation wins.
+    // A shell can export its own XDG roots. NodeCode's isolation wins.
     if (xdgRoot !== undefined) applyXdgRoots(xdgRoot)
   })
 })

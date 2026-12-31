@@ -169,7 +169,7 @@ jobs:
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
           target_commitish: ${{ needs.prepare.outputs.sha }}
-          name: LarpCode ${{ needs.prepare.outputs.version }}
+          name: NodeCode ${{ needs.prepare.outputs.version }}
           draft: false
           prerelease: false
           generate_release_notes: true
@@ -177,14 +177,14 @@ jobs:
           files: |
             dist/release/NodeCode-Setup.exe
             dist/release/NodeCode-Portable.zip
-            dist/release/larpcode.exe
-            dist/release/larpcode-linux-x64
-            dist/release/larpcode-linux-arm64
-            dist/release/larpcode-darwin-x64
-            dist/release/larpcode-darwin-arm64
+            dist/release/nodecode.exe
+            dist/release/nodecode-linux-x64
+            dist/release/nodecode-linux-arm64
+            dist/release/nodecode-darwin-x64
+            dist/release/nodecode-darwin-arm64
             dist/release/install-cli.ps1
             dist/release/install-cli.sh
             dist/release/cli.json
-            dist/release/LarpCode-${{ needs.prepare.outputs.version }}-source.zip
+            dist/release/NodeCode-${{ needs.prepare.outputs.version }}-source.zip
             dist/release/update.json
             dist/release/SHA256SUMS

@@ -1,6 +1,6 @@
 # Vendored upstream: OpenCode
 
-LarpCode is a fork of [OpenCode](https://github.com/anomalyco/opencode) (MIT). This repository
+NodeCode is a fork of [OpenCode](https://github.com/anomalyco/opencode) (MIT). This repository
 carries the OpenCode monorepo directly rather than a submodule or subtree, and the fork's history
 was squashed, so there is no stored git link to an upstream commit. `.upstream-sync.json` records
 the last known upstream base commit and the latest commit seen; this table mirrors that state so a
@@ -53,9 +53,9 @@ A `git clone --filter=blob:none https://github.com/anomalyco/opencode.git` keeps
 without downloading every blob. The newest upstream commit whose anchor hashes all match is the
 lower bound of the vendor window; the next commit that changes an anchor gives the upper bound.
 
-## LarpCode-owned paths
+## NodeCode-owned paths
 
-Changes in these paths are LarpCode's own and should never be replaced by an upstream sync. A
+Changes in these paths are NodeCode's own and should never be replaced by an upstream sync. A
 sync should merge upstream changes around them and re-wire them if upstream moves the code they
 plug into:
 
@@ -72,10 +72,10 @@ plug into:
 ## Sync checklist
 
 1. Run `bun script/upstream-sync.ts check` and review the upstream delta against the recorded base.
-2. Merge upstream changes, resolving around the LarpCode-owned paths above. Do not overwrite
-   LarpCode branding, the `larpcode` provider, Auto JB, egress, or the wordmark/icons.
+2. Merge upstream changes, resolving around the NodeCode-owned paths above. Do not overwrite
+   NodeCode branding, the `larpcode` provider, Auto JB, egress, or the wordmark/icons.
 3. Re-run package-local typechecks and tests (see `README.md`), plus the search gates for removed
-   LarpCode concepts.
+   NodeCode concepts.
 4. If `VERSION` or dependencies changed upstream, keep `VERSION` as the display source of truth and
    re-check `packages/script/src/index.ts`.
 5. Run `bun script/upstream-sync.ts record <merged-upstream-sha>` and commit the updated

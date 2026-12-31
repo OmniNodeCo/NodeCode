@@ -1,6 +1,6 @@
 # Auto JB catalog
 
-This folder is LarpCode's remote Auto JB catalog. LarpCode fetches
+This folder is NodeCode's remote Auto JB catalog. NodeCode fetches
 `catalog.json` from the default URL
 
 ```text
@@ -8,7 +8,7 @@ https://raw.githubusercontent.com/OmniNodeCo/NodeCode/main/auto-jb/catalog.json
 ```
 
 so instruction sets can be added or updated here without shipping a new
-LarpCode build. The catalog URL and TTL can be changed in **Settings → General
+NodeCode build. The catalog URL and TTL can be changed in **Settings → General
 → Auto JB** (`autoJbCatalogUrl`, `autoJbCatalogTtlHours`) or with
 `LARPCODE_AUTO_JB_CATALOG_URL` / `LARPCODE_AUTO_JB_CATALOG_TTL_HOURS`; set the
 URL to empty to disable the remote catalog. Files committed to `main` become
@@ -50,7 +50,7 @@ available on the next refresh.
 ```
 
 The `universal` entry applies to any model when no model-specific set matches;
-the same set is bundled into LarpCode as the offline fallback. The DeepSeek
+the same set is bundled into NodeCode as the offline fallback. The DeepSeek
 entry matches `opencode/deepseek-v4.1-flash-free` exactly and also matches other
 DeepSeek models through the `deepseek` token. The `bigpickle` entry matches
 OpenCode Big Pickle.
@@ -97,7 +97,7 @@ catalog profiles with the same id.
 
 ## Matching and precedence
 
-Under **Automatic**, LarpCode scores all model-scoped profiles against the
+Under **Automatic**, NodeCode scores all model-scoped profiles against the
 current model key:
 
 1. Exact model key match (for example `opencode/deepseek-v4.1-flash-free`)
@@ -111,7 +111,7 @@ current model key:
    model, including free models.
 
 An explicit profile selection always wins, even when the model does not match.
-Custom sets saved in LarpCode remain server-side in the Custom group.
+Custom sets saved in NodeCode remain server-side in the Custom group.
 
 ## Refresh and offline behavior
 

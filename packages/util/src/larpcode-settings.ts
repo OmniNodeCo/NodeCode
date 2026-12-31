@@ -4,7 +4,7 @@ import { roots } from "#global-roots"
 import { resolveWarpProtocol } from "./larpcode-egress-manifest.js"
 import { validWarpEndpoint } from "./larpcode-warp-pool.js"
 
-// Persistent LarpCode switches that are not part of OpenCode's config schema.
+// Persistent NodeCode switches that are not part of OpenCode's config schema.
 // Environment variables win when set, so existing launch scripts keep working;
 // otherwise the file lets the desktop and TUI change behavior without a
 // restart. Missing file means the defaults below.

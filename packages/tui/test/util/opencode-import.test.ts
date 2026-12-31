@@ -506,7 +506,7 @@ describe("OpenCode import reader", () => {
     expect(created).toEqual([])
   })
 
-  test("never reads a database inside LarpCode's own data root", async () => {
+  test("never reads a database inside NodeCode's own data root", async () => {
     await using state = await tmpdir()
     const file = path.join(state.path, "larpcode", "opencode.db")
     writeOpenCodeDatabase(file, false)

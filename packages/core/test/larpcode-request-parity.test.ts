@@ -12,7 +12,7 @@ import {
   type StockFixture,
 } from "./request-parity"
 
-test("stock OpenCode and LarpCode Direct send one identical request shape", async () => {
+test("stock OpenCode and NodeCode Direct send one identical request shape", async () => {
   const fixture = JSON.parse(fs.readFileSync(FIXTURE_PATH, "utf8")) as StockFixture
   const report = await runRequestParity()
 

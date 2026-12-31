@@ -120,32 +120,32 @@ type State = {
   saving: boolean
 }
 
-// The TUI talks to the engine over HTTP for LarpCode-only state that is not in
+// The TUI talks to the engine over HTTP for NodeCode-only state that is not in
 // OpenCode's config schema. Reads are cached in this provider; every write
 // returns the refreshed payload so the menu and the top-right warning marker
 // update without a second round trip.
 export const { use: useLarpcode, provider: LarpcodeProvider } = createSimpleContext({
-  name: "Larpcode",
+  name: "NodeCode",
   init: () => {
     const client = useClient()
     const [store, setStore] = createStore<State>({ status: "idle", saving: false })
 
     async function call<T>(path: string, init?: RequestInit) {
       const base = client.url
-      if (!base) throw new Error("The LarpCode server endpoint is unavailable")
+      if (!base) throw new Error("The NodeCode server endpoint is unavailable")
       const headers = new Headers(client.headers)
       if (init?.body !== undefined) headers.set("content-type", "application/json")
       new Headers(init?.headers).forEach((value, key) => headers.set(key, value))
       const response = await fetch(new URL(path, base), { ...init, headers })
       const body = (await response.json().catch(() => undefined)) as ({ ok?: boolean; error?: string } & T) | undefined
       if (!response.ok || !body || body.ok === false)
-        throw new Error(body?.error ?? `LarpCode server returned ${response.status}`)
+        throw new Error(body?.error ?? `NodeCode server returned ${response.status}`)
       return body
     }
 
     const refresh = async () => {
       if (!client.url) {
-        setStore({ status: "error", error: "The LarpCode server endpoint is unavailable" })
+        setStore({ status: "error", error: "The NodeCode server endpoint is unavailable" })
         return
       }
       if (!store.data) setStore("status", "loading")
@@ -162,7 +162,7 @@ export const { use: useLarpcode, provider: LarpcodeProvider } = createSimpleCont
     }
 
     async function mutate<T>(work: () => Promise<T>) {
-      if (store.saving) throw new Error("A LarpCode setting is already being saved")
+      if (store.saving) throw new Error("A NodeCode setting is already being saved")
       setStore("saving", true)
       try {
         return await work()
@@ -284,7 +284,7 @@ export const { use: useLarpcode, provider: LarpcodeProvider } = createSimpleCont
       status: () => store.status,
       error: () => store.error,
       saving: () => store.saving,
-      /** Number of optional LarpCode helpers that are not installed. */
+      /** Number of optional NodeCode helpers that are not installed. */
       missing: () => store.data?.missing ?? 0,
       refresh,
       update,

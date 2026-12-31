@@ -121,7 +121,7 @@ async function waitForLastRotation() {
   throw new Error("timed out waiting for rotation attempt")
 }
 
-describe("LarpCode auto-rotate plugin", () => {
+describe("NodeCode auto-rotate plugin", () => {
   test("registers the response hook", async () => {
     expect(handler()).toBeDefined()
   })

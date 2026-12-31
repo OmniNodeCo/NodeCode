@@ -25,7 +25,7 @@ import { Database } from "../database/database.js"
 import { SessionExecution } from "../session/execution.js"
 import { clearLocalLimitState } from "../larpcode-limit-state.js"
 
-// LarpCode auto-rotate on opencode.ai free-pool refusal.
+// NodeCode auto-rotate on opencode.ai free-pool refusal.
 //
 // On a 429 or 403 from opencode.ai whose body carries `FreeUsageLimitError`,
 // this plugin marks the current exit IP as burned and rotates the configured
@@ -65,7 +65,7 @@ import { clearLocalLimitState } from "../larpcode-limit-state.js"
 //
 // Toggles (persisted in larpcode-settings.json, environment wins):
 //   autoRotate=false  disable (default ON).
-//   egress=warp|tor  choose app-scoped Cloudflare WARP (all LarpCode traffic
+//   egress=warp|tor  choose app-scoped Cloudflare WARP (all NodeCode traffic
 //     except loopback/private/LAN/NO_PROXY hosts) or Tor (only opencode.ai
 //     traffic). Default is direct.
 //   resumeAfterRotation=false  rotate but let the refused request fail.
@@ -764,7 +764,7 @@ async function deleteProbeSession(ctx: ProbeContext, sessionID: string, gen: num
     if (removed.ok || isNotFound(removed.error)) return
   }
   if (gen === state.generation)
-    console.warn(`[larpcode-auto-rotate] probe session ${sessionID} was not deleted; cleanup will retry`)
+    console.warn(`[nodecode-auto-rotate] probe session ${sessionID} was not deleted; cleanup will retry`)
 }
 
 function recordProbeSpent(ip: string, backAt: number | undefined): { drop: boolean } {
@@ -910,7 +910,7 @@ async function probeOnce(ctx: ProbeContext, model: Model.Ref, gen: number, ip: s
       ctx.session.update({ sessionID: Session.ID.make(sessionID!), archived: true }),
     )
     if (!archived.ok) {
-      console.warn(`[larpcode-auto-rotate] could not archive probe session ${sessionID}: ${errorText(archived.error)}`)
+      console.warn(`[nodecode-auto-rotate] could not archive probe session ${sessionID}: ${errorText(archived.error)}`)
     }
     if (gen !== state.generation) return { state: "stopped" }
   }
@@ -1108,16 +1108,16 @@ async function safeRotate(mode: RotationMode): Promise<RotationOutcome> {
     } else if (outcome.status === "failed" && outcome.retryAfterMs !== undefined) {
       // WARP registration backoff (Cloudflare 429): stop the round instead of
       // burning the budget on immediate backoff failures; the live tunnel stays up.
-      console.warn(`[larpcode-auto-rotate] ${outcome.mode} rotation paused: ${outcome.error ?? "backoff"}`)
+      console.warn(`[nodecode-auto-rotate] ${outcome.mode} rotation paused: ${outcome.error ?? "backoff"}`)
     } else if (outcome.status === "failed" && (outcome.step === "same-ip" || outcome.step === "burned")) {
       // No fresh /64 is available right now; pause instead of spinning.
-      console.warn(`[larpcode-auto-rotate] ${outcome.mode} rotation paused: ${outcome.error ?? outcome.step}`)
+      console.warn(`[nodecode-auto-rotate] ${outcome.mode} rotation paused: ${outcome.error ?? outcome.step}`)
     } else if (outcome.status === "failed") {
-      console.warn(`[larpcode-auto-rotate] ${outcome.mode} ${outcome.status}: ${JSON.stringify(outcome)}`)
+      console.warn(`[nodecode-auto-rotate] ${outcome.mode} ${outcome.status}: ${JSON.stringify(outcome)}`)
     }
     return outcome
   } catch (error) {
-    console.warn(`[larpcode-auto-rotate] rotation threw: ${String(error)}`)
+    console.warn(`[nodecode-auto-rotate] rotation threw: ${String(error)}`)
     return fallbackFailure(mode, error)
   }
 }
@@ -1574,7 +1574,7 @@ async function runController(ctx: ProbeContext, gen: number): Promise<void> {
         break
       }
       if (decision.pause) {
-        console.warn("[larpcode-auto-rotate] auto-rotate paused: 10 rotations in a row, it tries again in 3 minutes")
+        console.warn("[nodecode-auto-rotate] auto-rotate paused: 10 rotations in a row, it tries again in 3 minutes")
       }
       if (decision.retryMs === undefined) return
       const waitMs = Math.max(timing.minRetryMs, Math.ceil(decision.retryMs))
@@ -1638,7 +1638,7 @@ async function runController(ctx: ProbeContext, gen: number): Promise<void> {
     const retry = !result.rateLimited && !result.paused && shouldRetryRotation(result, hasPending(), state.retries)
     if (retry) {
       state.retries += 1
-      console.warn("[larpcode-auto-rotate] no working address yet; waiting chats stay paused, trying again in 3 minutes")
+      console.warn("[nodecode-auto-rotate] no working address yet; waiting chats stay paused, trying again in 3 minutes")
       state.retryWaiting = true
       let waited: "done" | "empty" | "cancelled"
       try {
@@ -1663,7 +1663,7 @@ function ensureController(ctx: ProbeContext): void {
   const gen = state.generation
   const run = runController(ctx, gen)
     .catch((error: unknown) => {
-      console.warn(`[larpcode-auto-rotate] controller failed: ${String(error)}`)
+      console.warn(`[nodecode-auto-rotate] controller failed: ${String(error)}`)
       if (gen !== state.generation) return
       // Never leave chats waiting on a controller that is gone: release them
       // so their retry hooks fall through to the original provider error.
@@ -1806,7 +1806,7 @@ function scheduleAutoReset(
   autoState.running = true
   const gen = autoState.generation
   void runAutoResetLoop(ctx, services, gen).catch((error: unknown) => {
-    console.warn(`[larpcode-auto-rotate] auto reset wave failed: ${String(error)}`)
+    console.warn(`[nodecode-auto-rotate] auto reset wave failed: ${String(error)}`)
   })
 }
 
@@ -1964,7 +1964,7 @@ async function runAutoResetPass(
   } catch (error) {
     // A failed local reset or rotation must not strand the sessions that hit
     // the limit: log it and still send "continue" so they can retry.
-    console.warn(`[larpcode-auto-rotate] auto reset failed: ${String(error)}`)
+    console.warn(`[nodecode-auto-rotate] auto reset failed: ${String(error)}`)
   }
   if (gen !== autoState.generation) return
 
@@ -1995,7 +1995,7 @@ async function runAutoResetPass(
       await Effect.runPromise(ctx.session.prompt({ sessionID: Session.ID.make(sessionID), text: AUTO_PROMPT_TEXT }))
     } catch (error) {
       // One chat refusing the prompt must not stop the rest of the wave.
-      console.warn(`[larpcode-auto-rotate] auto reset prompt failed for ${sessionID}: ${String(error)}`)
+      console.warn(`[nodecode-auto-rotate] auto reset prompt failed for ${sessionID}: ${String(error)}`)
     }
   }
 }

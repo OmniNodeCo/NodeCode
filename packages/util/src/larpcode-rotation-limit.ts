@@ -1,4 +1,4 @@
-// Shared LarpCode egress rotation cap. The rolling hour cap persists in the
+// Shared NodeCode egress rotation cap. The rolling hour cap persists in the
 // user data directory and is locked so a restart or second server instance
 // cannot reset it.
 

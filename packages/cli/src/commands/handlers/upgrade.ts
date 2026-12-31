@@ -23,14 +23,14 @@ export default Runtime.handler(
       if (!method)
         return yield* Effect.fail(
           (yield* updater.managed(Option.getOrUndefined(input.target))) ??
-            new Error("Could not detect the installation method. Pass --method to choose how to upgrade LarpCode."),
+            new Error("Could not detect the installation method. Pass --method to choose how to upgrade NodeCode."),
         )
 
       log.info(`Using method: ${method}`)
       const target = Option.getOrUndefined(input.target) ?? (yield* updater.latest(method))
       const version = target.trim().replace(/^v/, "")
       if (version === OPENCODE_VERSION) {
-        log.warn(`LarpCode upgrade skipped: ${version} is already installed`)
+        log.warn(`NodeCode upgrade skipped: ${version} is already installed`)
         outro("Done")
         return
       }

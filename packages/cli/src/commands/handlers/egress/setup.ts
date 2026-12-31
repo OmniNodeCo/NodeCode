@@ -13,7 +13,7 @@ const handler = Effect.fn("cli.egress.setup")(function* () {
   const mode = settings.egress
   const protocol = settings.warpProtocol
   if (mode === "direct") {
-    return yield* Effect.fail(new Error("Select Cloudflare WARP or Tor first: larpcode egress mode warp|tor"))
+    return yield* Effect.fail(new Error("Select Cloudflare WARP or Tor first: nodecode egress mode warp|tor"))
   }
   const target = yield* discover()
 
@@ -41,7 +41,7 @@ const handler = Effect.fn("cli.egress.setup")(function* () {
       [
         "",
         "Dependencies ready.",
-        "Start LarpCode or run `larpcode serve` to start the tunnel; the server proves readiness before requests use it.",
+        "Start NodeCode or run `nodecode serve` to start the tunnel; the server proves readiness before requests use it.",
       ].join(EOL),
     )
     return

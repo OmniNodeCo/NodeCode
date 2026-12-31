@@ -129,28 +129,28 @@ test("global --server and --standalone flags parse in any position for server-co
 
   const url = "http://127.0.0.1:43210"
   const serverCases: ReadonlyArray<readonly [ReadonlyArray<string>, string]> = [
-    [["--server", url, "session", "list"], "larpcode session list"],
-    [["session", "--server", url, "list"], "larpcode session list"],
-    [["session", "list", "--server", url], "larpcode session list"],
-    [["session", "--server", url, "delete", "ses_123"], "larpcode session delete"],
-    [["--server", url, "plugin", "list"], "larpcode plugin list"],
-    [["plugin", "--server", url, "list"], "larpcode plugin list"],
-    [["plugin", "list", "--server", url], "larpcode plugin list"],
-    [["plugin", "--server", url, "check"], "larpcode plugin check"],
-    [["plugin", "--server", url, "update"], "larpcode plugin update"],
-    [["--server", url, "mcp", "list"], "larpcode mcp list"],
-    [["mcp", "--server", url, "list"], "larpcode mcp list"],
-    [["mcp", "list", "--server", url], "larpcode mcp list"],
-    [["mcp", "--server", url, "auth", "linear"], "larpcode mcp auth"],
-    [["mcp", "--server", url, "logout", "linear"], "larpcode mcp logout"],
-    [["auth", "--server", url, "list"], "larpcode auth list"],
-    [["debug", "--server", url, "config"], "larpcode debug config"],
-    [["debug", "--server", url, "agents"], "larpcode debug agents"],
-    [["debug", "--server", url, "heap-dump"], "larpcode debug heap-dump"],
-    [["--server", url, "models"], "larpcode models"],
-    [["models", "--server", url], "larpcode models"],
-    [["--server", url, "run", "hello"], "larpcode run"],
-    [["run", "hello", "--server", url], "larpcode run"],
+    [["--server", url, "session", "list"], "nodecode session list"],
+    [["session", "--server", url, "list"], "nodecode session list"],
+    [["session", "list", "--server", url], "nodecode session list"],
+    [["session", "--server", url, "delete", "ses_123"], "nodecode session delete"],
+    [["--server", url, "plugin", "list"], "nodecode plugin list"],
+    [["plugin", "--server", url, "list"], "nodecode plugin list"],
+    [["plugin", "list", "--server", url], "nodecode plugin list"],
+    [["plugin", "--server", url, "check"], "nodecode plugin check"],
+    [["plugin", "--server", url, "update"], "nodecode plugin update"],
+    [["--server", url, "mcp", "list"], "nodecode mcp list"],
+    [["mcp", "--server", url, "list"], "nodecode mcp list"],
+    [["mcp", "list", "--server", url], "nodecode mcp list"],
+    [["mcp", "--server", url, "auth", "linear"], "nodecode mcp auth"],
+    [["mcp", "--server", url, "logout", "linear"], "nodecode mcp logout"],
+    [["auth", "--server", url, "list"], "nodecode auth list"],
+    [["debug", "--server", url, "config"], "nodecode debug config"],
+    [["debug", "--server", url, "agents"], "nodecode debug agents"],
+    [["debug", "--server", url, "heap-dump"], "nodecode debug heap-dump"],
+    [["--server", url, "models"], "nodecode models"],
+    [["models", "--server", url], "nodecode models"],
+    [["--server", url, "run", "hello"], "nodecode run"],
+    [["run", "hello", "--server", url], "nodecode run"],
   ]
 
   for (const [args, expectedPath] of serverCases) {
@@ -161,7 +161,7 @@ test("global --server and --standalone flags parse in any position for server-co
 
   captured.length = 0
   await runArgs(["session", "--standalone", "list"])
-  expect(captured).toEqual([{ path: "larpcode session list", server: undefined, standalone: true }])
+  expect(captured).toEqual([{ path: "nodecode session list", server: undefined, standalone: true }])
 
   await expect(runArgs(["plugin", "add", "some-plugin", "--server", url])).rejects.toThrow()
   await expect(runArgs(["plugin", "remove", "some-plugin", "--server", url])).rejects.toThrow()

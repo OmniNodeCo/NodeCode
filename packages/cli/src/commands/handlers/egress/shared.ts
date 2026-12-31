@@ -21,7 +21,7 @@ import { Env } from "../../../env"
 import { ServiceConfig } from "../../../services/service-config"
 import { request } from "../stats"
 
-// Shared plumbing for `larpcode egress ...`. The command is a client: it reads
+// Shared plumbing for `nodecode egress ...`. The command is a client: it reads
 // or drives the reachable server's EgressService and never starts a tunnel
 // itself. Without a server it reports the persisted choice and local
 // dependencies; only `setup` touches the managed dependency install.
@@ -190,7 +190,7 @@ export function renderLocal(report: LocalReport): string {
   for (const dependency of report.dependencies) {
     lines.push(row(dependency.name, dependency.installed ? dependency.detail : `MISSING · ${dependency.detail}`))
   }
-  lines.push("", "Start LarpCode or run `larpcode serve` to apply the selected mode.")
+  lines.push("", "Start NodeCode or run `nodecode serve` to apply the selected mode.")
   return lines.join(EOL)
 }
 

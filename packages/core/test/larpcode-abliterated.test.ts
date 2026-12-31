@@ -35,7 +35,7 @@ afterAll(() => {
   fs.rmSync(root, { recursive: true, force: true })
 })
 
-describe("LarpCode Auto JB profiles", () => {
+describe("NodeCode Auto JB profiles", () => {
   test("without any catalog, local, or custom sets the built-in universal profile is active", () => {
     const profiles = abliterated.profiles()
     expect(profiles).toHaveLength(1)

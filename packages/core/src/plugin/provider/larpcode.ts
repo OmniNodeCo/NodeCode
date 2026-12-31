@@ -7,7 +7,7 @@ const providerID = Provider.ID.make("larpcode")
 const BASE_URL = "https://api.kilo.ai/api/gateway"
 const PACKAGE = "@opencode/ai/providers/openai-compatible"
 
-// The LarpCode provider is keyless and backed by Kilo's `kilo-auto/free`
+// The NodeCode provider is keyless and backed by Kilo's `kilo-auto/free`
 // gateway route. It is never auto-selected.
 export const LarpcodePlugin = define({
   id: "opencode.provider.larpcode",
@@ -16,11 +16,11 @@ export const LarpcodePlugin = define({
       providers.add({
         info: {
           id: providerID,
-          name: "LarpCode",
+          name: "NodeCode",
           activation: "enabled",
           package: PACKAGE,
           settings: { baseURL: BASE_URL, apiKey: false },
-          headers: { "X-Title": "LarpCode" },
+          headers: { "X-Title": "NodeCode" },
         },
         models: [
           {

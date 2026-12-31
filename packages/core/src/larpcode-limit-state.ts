@@ -1,4 +1,4 @@
-// Shared cleanup for local OpenCode / LarpCode limit markers.
+// Shared cleanup for local OpenCode / NodeCode limit markers.
 //
 // opencode.ai's free pool refusals can be cached locally (kv.json, the SQLite
 // `kv` table, and the desktop draft store's state table). Rotating the exit IP
@@ -98,7 +98,7 @@ function fallbackHomes(): { data: string[]; state: string[]; config: string[] } 
     state.push(join(home, ".local", "state"))
     config.push(join(home, ".config"))
   }
-  // LarpCode desktop/standalone fallback on Windows: <APPDATA>/<app>/xdg.
+  // NodeCode desktop/standalone fallback on Windows: <APPDATA>/<app>/xdg.
   const appData = process.env.APPDATA ? resolve(process.env.APPDATA) : home ? join(home, "AppData", "Roaming") : undefined
   if (appData) {
     for (const appID of ["ai.larpcode.desktop", "ai.larpcode.desktop.dev", "ai.larpcode.desktop.beta"]) {

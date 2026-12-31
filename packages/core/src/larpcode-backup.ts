@@ -6,7 +6,7 @@ import path from "node:path"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import * as LarpcodeAbliterated from "./larpcode-abliterated.js"
 
-// Passphrase-encrypted backup of LarpCode's portable state: the LarpCode
+// Passphrase-encrypted backup of NodeCode's portable state: the NodeCode
 // settings file, the Auto JB file (switch, selected profile, custom override,
 // custom sets), and local Auto JB drop-in files.
 //
@@ -256,7 +256,7 @@ export function createBackup(rawPassphrase: unknown, now = new Date()): BackupSu
   const content = JSON.stringify(file)
   const stamp = now.toISOString().slice(0, 10)
   return {
-    filename: `larpcode-backup-${stamp}${BACKUP_EXTENSION}`,
+    filename: `nodecode-backup-${stamp}${BACKUP_EXTENSION}`,
     content,
     bytes: Buffer.byteLength(content, "utf8"),
     created: now.toISOString(),
@@ -278,10 +278,10 @@ export function createBackup(rawPassphrase: unknown, now = new Date()): BackupSu
 }
 
 function decodeBase64(value: unknown, expectedLength?: number): Buffer {
-  if (typeof value !== "string" || value.length === 0) throw new BackupError("That is not a LarpCode backup file", 400)
+  if (typeof value !== "string" || value.length === 0) throw new BackupError("That is not a NodeCode backup file", 400)
   const decoded = Buffer.from(value, "base64")
   if (expectedLength !== undefined && decoded.length !== expectedLength) {
-    throw new BackupError("That is not a LarpCode backup file", 400)
+    throw new BackupError("That is not a NodeCode backup file", 400)
   }
   return decoded
 }
@@ -295,7 +295,7 @@ export function openBackup(raw: unknown, rawPassphrase: unknown): BackupPayload 
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object")
     file = parsed as Record<string, unknown>
   } catch {
-    throw new BackupError("That is not a LarpCode backup file", 400)
+    throw new BackupError("That is not a NodeCode backup file", 400)
   }
   if (
     file.format !== BACKUP_FORMAT ||
@@ -305,7 +305,7 @@ export function openBackup(raw: unknown, rawPassphrase: unknown): BackupPayload 
     Array.isArray(file.kdf) ||
     typeof file.data !== "string"
   ) {
-    throw new BackupError("That is not a LarpCode backup file", 400)
+    throw new BackupError("That is not a NodeCode backup file", 400)
   }
   const kdf = file.kdf as Record<string, unknown>
   const params = { N: Number(kdf.N), r: Number(kdf.r), p: Number(kdf.p) }
@@ -340,12 +340,12 @@ export function openBackup(raw: unknown, rawPassphrase: unknown): BackupPayload 
     (parsed as Record<string, unknown>).kind !== "larpcode-backup-payload" ||
     (parsed as Record<string, unknown>).version !== 1
   ) {
-    throw new BackupError("The backup does not hold usable LarpCode settings", 400)
+    throw new BackupError("The backup does not hold usable NodeCode settings", 400)
   }
   const value = parsed as Record<string, unknown>
   const settingsRaw = value.settings
   if (!settingsRaw || typeof settingsRaw !== "object" || Array.isArray(settingsRaw)) {
-    throw new BackupError("The backup does not hold usable LarpCode settings", 400)
+    throw new BackupError("The backup does not hold usable NodeCode settings", 400)
   }
   const settings = pickSettings(settingsRaw as Record<string, unknown>)
   if (typeof (settingsRaw as Record<string, unknown>).autoJbCatalogUrl === "string") {
@@ -354,11 +354,11 @@ export function openBackup(raw: unknown, rawPassphrase: unknown): BackupPayload 
       try {
         const parsedUrl = new URL(url)
         if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
-          throw new BackupError("The backup does not hold usable LarpCode settings", 400)
+          throw new BackupError("The backup does not hold usable NodeCode settings", 400)
         }
       } catch (cause) {
         if (cause instanceof BackupError) throw cause
-        throw new BackupError("The backup does not hold usable LarpCode settings", 400)
+        throw new BackupError("The backup does not hold usable NodeCode settings", 400)
       }
     }
   }
@@ -410,7 +410,7 @@ export function openBackup(raw: unknown, rawPassphrase: unknown): BackupPayload 
 }
 
 /**
- * Replace LarpCode's settings, Auto JB state, and local drop-ins with the
+ * Replace NodeCode's settings, Auto JB state, and local drop-ins with the
  * backup's. Copies the current files to `*.before-restore-<timestamp>` first
  * so a restore can be undone by hand. Returns the names of those copies.
  */

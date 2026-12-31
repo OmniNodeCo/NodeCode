@@ -492,7 +492,7 @@ export function probeTorExit(
         tls.write(
           "GET /api/ip HTTP/1.1\r\n" +
             "Host: check.torproject.org\r\n" +
-            "User-Agent: LarpCode-tor-probe\r\n" +
+            "User-Agent: NodeCode-tor-probe\r\n" +
             "Accept: application/json\r\n" +
             "Connection: close\r\n\r\n",
         )

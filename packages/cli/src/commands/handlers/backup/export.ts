@@ -46,11 +46,11 @@ const handler = Effect.fn("cli.backup.export")(function* (input: Runtime.Input<t
     return yield* Effect.fail(new Error(body.error ?? `Backup export failed (HTTP ${response.status})`))
   }
   const requested = Option.getOrUndefined(input.file)
-  const target = requested ?? body.filename ?? "larpcode-backup.lcbak"
+  const target = requested ?? body.filename ?? "nodecode-backup.lcbak"
   const resolved = path.resolve(process.cwd(), target)
   writeFileSync(resolved, body.content, { encoding: "utf8", mode: 0o600 })
   const lines = [
-    "LarpCode backup exported",
+    "NodeCode backup exported",
     `  file        ${resolved}`,
     `  bytes       ${body.bytes ?? body.content.length}`,
     `  created     ${body.created ?? "-"}`,

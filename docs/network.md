@@ -1,20 +1,20 @@
 # Network routes (app-scoped WARP and Tor)
 
-LarpCode can route its own HTTP(S) traffic through a tunnel that belongs to
-LarpCode. Nothing here changes system network settings, installs a TUN device,
+NodeCode can route its own HTTP(S) traffic through a tunnel that belongs to
+NodeCode. Nothing here changes system network settings, installs a TUN device,
 requires admin rights, or captures other applications. Your browser, games,
 shell, and other tools keep using your normal connection.
 
 The route is chosen in **Settings → Network** or with
-`larpcode egress mode direct|warp|tor`. **WARP** is the default; **Direct** means
+`nodecode egress mode direct|warp|tor`. **WARP** is the default; **Direct** means
 “use your normal connection”.
 
 ## Ownership
 
-- **The server owns the tunnel.** The LarpCode server/sidecar's
+- **The server owns the tunnel.** The NodeCode server/sidecar's
   `EgressService` is the only component that starts, stops, tests, and rotates
   `usque`/`wireproxy` (WARP) or `tor` (Tor). It runs them under a hidden supervisor
-  process (`larpcode --egress-supervisor=<base64url JSON>`) that watches the
+  process (`nodecode --egress-supervisor=<base64url JSON>`) that watches the
   parent and kills the child when the server disappears. No detached tunnel
   daemons are left behind. Tunnel sidecars (`usque`, `wgcf`, `wireproxy`, `tor`)
   and the supervisor run with every `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`,
@@ -36,12 +36,12 @@ The route is chosen in **Settings → Network** or with
   the session proxy too. Desktop main never starts a tunnel, and it does not
   install the session proxy for Tor (Tor is enforced by the sidecar's router
   for `opencode.ai` requests).
-- **CLI and TUI are clients.** `larpcode egress ...` discovers a reachable
+- **CLI and TUI are clients.** `nodecode egress ...` discovers a reachable
   server and calls its `/_larpcode/egress*` endpoints. Without a running
   server, `status` reports the saved mode and local dependencies, `mode` saves
   the choice to `larpcode-settings.json`, and `setup` installs missing
   dependencies. They never start a tunnel themselves.
-- **Shared router.** Every LarpCode request — the model/provider path, the
+- **Shared router.** Every NodeCode request — the model/provider path, the
   server's fetch wrapper, curl-impersonate, and clients applying the server
   descriptor — makes its route decision in
   `packages/util/src/larpcode-egress-router.ts`. Hostnames are matched before
@@ -89,7 +89,7 @@ Transport details:
 ## Tor bridges
 
 Tor bridges are unlisted entry points to the Tor network used when your ISP or
-network blocks direct Tor connections or fingerprints Tor traffic. LarpCode
+network blocks direct Tor connections or fingerprints Tor traffic. NodeCode
 supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
 `meek_lite`/`meek`, `webtunnel`, and `conjure`.
 
@@ -105,7 +105,7 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   from the settings route and a non-zero exit from the CLI.
 - **Pluggable transports:** Tor 16 Expert Bundles ship `lyrebird` (which
   implements obfs4, snowflake, meek_lite, and webtunnel) and `conjure-client`.
-  LarpCode resolves each transport binary in this order:
+  NodeCode resolves each transport binary in this order:
   1. `LARPCODE_OBFS4PROXY_BIN`, `LARPCODE_SNOWFLAKE_CLIENT_BIN`,
      `LARPCODE_MEEK_CLIENT_BIN`, `LARPCODE_WEBTUNNEL_CLIENT_BIN`, or
      `LARPCODE_CONJURE_CLIENT_BIN` when it names an existing file;
@@ -123,7 +123,7 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   install lock) and extracts only that binary into its managed directory. A
   failed PT install returns step `install-lyrebird` or `install-conjure-client`.
 - **Scope:** bridges apply only to the Tor mode and only affect Tor's path to
-  the Tor network. Routing of LarpCode traffic is unchanged - under Tor only
+  the Tor network. Routing of NodeCode traffic is unchanged - under Tor only
   `opencode.ai` and `*.opencode.ai` go through the SOCKS listener, everything
   else stays direct. Direct and WARP ignore `torBridges`.
 - **Config generation:** `renderTorrc` adds `UseBridges 1`, one
@@ -145,7 +145,7 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   draft lines to `POST /_larpcode/egress/bridges/test` and displays the result
   or error (including any Tor `logTail`). Saving changed bridges while Tor is
   selected and active restarts Tor; re-saving identical lines does not.
-- **CLI:** see `larpcode egress bridges list|add|remove|import|test` below. The
+- **CLI:** see `nodecode egress bridges list|add|remove|import|test` below. The
   commands use a reachable server when one is running and otherwise read/write
   local settings and resolve local Tor/PT binaries.
 
@@ -155,7 +155,7 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   `LARPCODE_WARP_UPSTREAM_PROXY`): optional `http:`, `https:`, `socks5:`, or
   `socks5h:` URL with a hostname. It is passed only to the registration helpers
   (`usque register` and `wgcf register`) as `HTTPS_PROXY`/`https_proxy` after
-  ambient proxy variables are stripped. Tunnel sidecars and normal LarpCode
+  ambient proxy variables are stripped. Tunnel sidecars and normal NodeCode
   requests never receive it, so the tunnel itself is not chained through the
   proxy. Leave empty to use no upstream proxy.
 - **Custom endpoints** (`warpEndpoints` in `larpcode-settings.json`, or
@@ -169,9 +169,9 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   against another endpoint.
 - **Settings/UI/CLI:** **Settings → Network → WARP route** edits both fields;
   `POST /_larpcode/settings` validates them (400 on bad URL/entry) and restarts
-  an active WARP tunnel when either changes. `larpcode settings` prints both
+  an active WARP tunnel when either changes. `nodecode settings` prints both
   rows (proxy credentials redacted) and the environment rows.
-- **Wrong-route detection:** when LarpCode's WARP tunnel is active, LarpCode
+- **Wrong-route detection:** when NodeCode's WARP tunnel is active, NodeCode
   also probes `https://www.cloudflare.com/cdn-cgi/trace` directly (bypassing its
   own proxy). If the direct route reports `warp=on` (another Cloudflare One /
   WARP client is capturing the socket), or the direct exit IP equals the tunnel
@@ -180,9 +180,9 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
   the conflicting interfaces and proxy variables. The diagnostic log gets a
   `[route] wrong-exit ...` line. A direct probe that cannot reach Cloudflare is
   treated as unverifiable and logged as `[route] direct probe unavailable`. The
-  watchdog runs this check at most once every 60 seconds. `larpcode doctor`
+  watchdog runs this check at most once every 60 seconds. `nodecode doctor`
   reports a route failure from the egress probe with the same guidance, and
-  `larpcode egress logs` shows the `[route] wrong-exit ...` line.
+  `nodecode egress logs` shows the `[route] wrong-exit ...` line.
 
 ## Stream and tool watchdogs
 
@@ -207,7 +207,7 @@ supports bridge lines with pluggable transports: `obfs4`, `snowflake`,
 ## Direct parity and the shared free pool
 
 Direct is selectable in **Settings → Network** and is meant to be
-indistinguishable from stock OpenCode on the wire. No LarpCode layer adds probes, retries, or extra `opencode.ai`
+indistinguishable from stock OpenCode on the wire. No NodeCode layer adds probes, retries, or extra `opencode.ai`
 requests in Direct:
 
 - **No proxy path.** The shared router returns the direct route without a
@@ -224,7 +224,7 @@ requests in Direct:
 - **Same request shape.** The parity harness drives the real core request path
   (`SessionModelRequest.primary` -> `LLMClient.generate`) for one fixed prompt
   and model on both sides and captures the final wire requests. Stock and
-  LarpCode Direct must match in method, path, query, body, system messages, and
+  NodeCode Direct must match in method, path, query, body, system messages, and
   semantic headers, and each side must send exactly one request with zero
   background requests and no non-loopback violations.
 - **Documented identity headers.** Only `user-agent` and `x-opencode-client`
@@ -252,15 +252,15 @@ requests in Direct:
   `request-parity` job of `.github/workflows/arch-cli.yml`.
 
 **Shared free pool.** Free anonymous-pool models from `opencode.ai` share one
-quota bucket between stock OpenCode and LarpCode Direct. A refusal from that
-pool is pool/provider state, not a LarpCode cap or a sign that LarpCode sent an
-extra request. LarpCode reports it as `provider.shared-pool-limit` (legacy
+quota bucket between stock OpenCode and NodeCode Direct. A refusal from that
+pool is pool/provider state, not a NodeCode cap or a sign that NodeCode sent an
+extra request. NodeCode reports it as `provider.shared-pool-limit` (legacy
 `provider.free-limit` remains accepted by the UI and auto-rotate), naming the
 provider/model and the pool kind (`shared anonymous pool`, `account pool`, or
-`Kilo Free`) plus any reset hint. `larpcode usage` prints the last recorded
+`Kilo Free`) plus any reset hint. `nodecode usage` prints the last recorded
 refusal with model/provider, pool type, reset hint, tunnel mode, and message
 (`usage/last-refusal.json` under the app data directory, no response body).
-LarpCode does not silently retry or fall back to another
+NodeCode does not silently retry or fall back to another
 provider; the refusal is shown with any reset time, and in Direct the desktop
 free-limit message adds "Shared free pool with stock OpenCode"
 (`ui.sessionTurn.freeLimit.sharedPool`). Usage-limit rows offer user-clicked
@@ -268,11 +268,11 @@ recovery actions only: **Switch model** (opens the model picker), **Retry once**
 (resends the refused prompt with the current model), **Reset & rotate** (shown
 only in WARP or Tor mode), and **Copy debug report** (copies the redacted
 diagnostics report). There is no `fallbackModel`/`askOnPoolLimit` setting and
-no automatic retry or model switch. The **LarpCode** provider's **Kilo
+no automatic retry or model switch. The **NodeCode** provider's **Kilo
 Free** model is a separate built-in provider and is only used when selected.
 
 **Auto JB on free models.** Injected instructions add tokens to every request
-on a pool whose quota is shared (`opencode`/`larpcode`, explicit model `free`
+on a pool whose quota is shared (`opencode`/`nodecode`, explicit model `free`
 flag, or zero input cost), but Auto JB applies to free models by default just
 like other models and reports the estimated overhead (`Math.ceil(chars / 4)`) in
 the desktop and TUI settings. Users can turn it off for free models with the
@@ -286,7 +286,7 @@ absent the default is on and backup summaries/restores are unchanged.
 ## Readiness proofs
 
 A tunnel is only `ready` after it is actually proven to carry traffic from
-LarpCode's chosen exit, not merely after a process starts.
+NodeCode's chosen exit, not merely after a process starts.
 
 - **WARP (MASQUE, default)** (`packages/util/src/larpcode-masque.ts`):
   1. `usque register --accept-tos --config <dir>/usque-config.json` creates an
@@ -313,7 +313,7 @@ LarpCode's chosen exit, not merely after a process starts.
      (`LARPCODE_WARP_ENDPOINTS` overrides the list); legacy `CheckAlive` /
      `CheckAliveInterval` health-ping keys are stripped. A successful profile
      is cached as `wgcf-profile.last-good.conf`; if registration is rate
-     limited (HTTP 429), LarpCode records a 15-minute backoff in
+     limited (HTTP 429), NodeCode records a 15-minute backoff in
      `registration-backoff.json` and reuses the last good profile when one is
      available. The same cross-process `register.lock` serialises this
      registration with MASQUE registration.
@@ -356,7 +356,7 @@ Phases are `off`, `starting`, `ready`, `active`, `rotating`, `failed`, and
 
 ## State directories, ports, and credentials
 
-LarpCode's data directory is:
+NodeCode's data directory is:
 
 ```text
 <XDG_DATA_HOME or ~/.local/share>/opencode/larpcode
@@ -488,7 +488,7 @@ unchanged. Outcomes use the same `rotated` / `same_ip` / `unverified` /
   rotation permission switch inside auto reset. On a legacy trigger — when
   `opencode.ai` returns 429 or 403 with a known quota body (`FreeUsageLimit`,
   `BudgetLimit`, `GoUsageLimit`, `usage limit`, `limit reached`) and the
-  selected mode is WARP or Tor — LarpCode burns the current exit IP, rotates in
+  selected mode is WARP or Tor — NodeCode burns the current exit IP, rotates in
   the background, and records the outcome. Hitting the hourly cap lets the
   refusal pass through and records a rate-limited rotation entry.
 - **Resume after rotation** (`resumeAfterRotation: true` by default;
@@ -590,7 +590,7 @@ Resolution order for every dependency is:
    `script/fetch-installer-deps.ts --target=<target>`. On Windows arm64, where
    neither `usque` nor `wireproxy` has a release, saving `masque` resolves to
    WireGuard automatically when a WireGuard build is available; otherwise
-   LarpCode suggests Tor or Direct.
+   NodeCode suggests Tor or Direct.
 3. Managed user data: `<data>/deps/<id>/<version>/<binary>` with a
    `manifest.json` recording `id`, `version`, `sha256`, and the extracted
    `binarySha256`. A mismatched marker or tampered binary is ignored and
@@ -610,7 +610,7 @@ in its `pluggable_transports/` folder; then `deps/tor` and
 the PT binaries beside `tor`; the standalone managed PT entries let a missing
 transport be downloaded on its own from the pinned Tor Expert Bundle URL/SHA.
 
-When a missing dependency has a pinned asset, LarpCode downloads it over HTTPS,
+When a missing dependency has a pinned asset, NodeCode downloads it over HTTPS,
 verifies its SHA-256, extracts tar.gz and zip archives safely in-process
 (rejecting absolute paths, traversal, links, devices, and duplicate entries),
 and installs it atomically under the managed user data directory with no admin
@@ -629,35 +629,35 @@ Protocol-specific dependencies are installed on demand: `usque` for MASQUE,
 ## CLI, server API, and desktop IPC
 
 ```text
-larpcode egress status [--json]   # selected mode, live state, exit IP, dependencies
-larpcode egress mode <direct|warp|tor> [--protocol masque|wireguard]
-larpcode egress setup             # install missing deps; start the selected tunnel
-larpcode egress test              # probe the selected tunnel and report exit IP
-larpcode egress rotate            # rotate exit identity (cap applies)
-larpcode egress stop              # stop tunnel; mode stays saved and fails closed
-larpcode egress bridges list     # list saved Tor bridge lines
-larpcode egress bridges add <bridge...>   # add one or more Tor bridge lines
-larpcode egress bridges remove <index|all> # remove a bridge by 1-based index, or all
-larpcode egress bridges import <file>     # replace saved bridges with lines from a file
-larpcode egress bridges test     # validate bridge lines, PT binaries, and the generated torrc
-larpcode egress logs [--tail N] [--json] [--copy]  # persistent network diagnostics log
-larpcode egress report [--out <file>] [--include-bridges] [--copy]  # redacted debug report
-larpcode backup export [file]     # encrypted backup of settings, Auto JB sets, and local drop-ins
-larpcode backup restore <file>    # restore an encrypted backup and re-apply the saved egress mode
-larpcode doctor [--json] [--report] [--copy]  # server, data dir, database, deps, bridges, endpoints, log, tunnel, probe
+nodecode egress status [--json]   # selected mode, live state, exit IP, dependencies
+nodecode egress mode <direct|warp|tor> [--protocol masque|wireguard]
+nodecode egress setup             # install missing deps; start the selected tunnel
+nodecode egress test              # probe the selected tunnel and report exit IP
+nodecode egress rotate            # rotate exit identity (cap applies)
+nodecode egress stop              # stop tunnel; mode stays saved and fails closed
+nodecode egress bridges list     # list saved Tor bridge lines
+nodecode egress bridges add <bridge...>   # add one or more Tor bridge lines
+nodecode egress bridges remove <index|all> # remove a bridge by 1-based index, or all
+nodecode egress bridges import <file>     # replace saved bridges with lines from a file
+nodecode egress bridges test     # validate bridge lines, PT binaries, and the generated torrc
+nodecode egress logs [--tail N] [--json] [--copy]  # persistent network diagnostics log
+nodecode egress report [--out <file>] [--include-bridges] [--copy]  # redacted debug report
+nodecode backup export [file]     # encrypted backup of settings, Auto JB sets, and local drop-ins
+nodecode backup restore <file>    # restore an encrypted backup and re-apply the saved egress mode
+nodecode doctor [--json] [--report] [--copy]  # server, data dir, database, deps, bridges, endpoints, log, tunnel, probe
 ```
 
-`larpcode doctor --report` prints the doctor checks followed by the same
-redacted debug report as `larpcode egress report`; `--json` returns the checks
+`nodecode doctor --report` prints the doctor checks followed by the same
+redacted debug report as `nodecode egress report`; `--json` returns the checks
 and the report together, and `--copy` copies the report to the clipboard. The
 plain doctor output includes Tor bridge transport readiness, custom WARP
 endpoints or the default Anycast pool count, WARP upstream proxy state, and
-the most recent diagnostics log line with an error. In the TUI, **LarpCode
+the most recent diagnostics log line with an error. In the TUI, **NodeCode
 settings → Diagnostics** offers **Network log** (scrollable, copy with `c`) and
 **Copy debug report**; the desktop Network page has the same log viewer and
 copy action.
 
-`larpcode egress mode` writes `larpcode-settings.json` when no server is
+`nodecode egress mode` writes `larpcode-settings.json` when no server is
 running, or posts the change to a running server (which applies it
 immediately). `--protocol` applies to `warp` mode, persists `warpProtocol`
 (default `masque`; `wireguard` remains selectable for rollback), and restarts
@@ -697,7 +697,7 @@ the typed IPC channels `larpcode:egress-proxy` /
 `larpcode:egress-proxy-retry`. Proxy credentials are never sent to the
 renderer.
 
-Settings are read from `larpcode-settings.json` in the LarpCode data directory
+Settings are read from `larpcode-settings.json` in the NodeCode data directory
 with environment overrides: `LARPCODE_EGRESS`, legacy `LARPCODE_FORCE_TOR`
 (`true` → Tor, `false` → WARP), `LARPCODE_WARP_PROTOCOL` (`masque` by
 default, or `wireguard`), `LARPCODE_AUTO_ROTATE`,
@@ -707,17 +707,17 @@ default, or `wireguard`), `LARPCODE_AUTO_ROTATE`,
 `LARPCODE_WARP_ENDPOINTS`. The UI uses the exact copy:
 
 - Direct: “No tunnel. Uses your normal connection.”
-- WARP: “All LarpCode requests use WARP. Other apps are not affected. Stops
-  when LarpCode closes.”
-- Tor: "Only opencode.ai requests use Tor. Other LarpCode traffic is direct."
+- WARP: “All NodeCode requests use WARP. Other apps are not affected. Stops
+  when NodeCode closes.”
+- Tor: "Only opencode.ai requests use Tor. Other NodeCode traffic is direct."
 
 The **WARP protocol** selector defaults to MASQUE and keeps WireGuard available
 for rollback. If MASQUE exit IPs start getting limited, the UI and service
 errors tell you to try switching the WARP protocol to WireGuard. The switch is
-explicit; LarpCode never silently falls back between protocols or to Tor.
+explicit; NodeCode never silently falls back between protocols or to Tor.
 
-Encrypted backups (`larpcode backup export|restore` or **Settings → Backup**)
-include LarpCode settings, Auto JB sets, and local drop-in files. They never
+Encrypted backups (`nodecode backup export|restore` or **Settings → Backup**)
+include NodeCode settings, Auto JB sets, and local drop-in files. They never
 include tunnel identities, proxy credentials, egress history, burned IPs, or
 logs.
 
@@ -726,14 +726,14 @@ logs.
 ### Why an older install still showed my ISP IP
 
 Older builds only asked the system `warp-cli` daemon whether WARP was
-connected; they never created a proxy for LarpCode's own requests. Requests
+connected; they never created a proxy for NodeCode's own requests. Requests
 that were not `opencode.ai` under Tor went out on the normal socket, so a
 system WARP client in proxy/DNS-only mode — or any stopped client — left
-LarpCode on your ISP IP. Current builds own a userspace tunnel and route
-LarpCode traffic through it explicitly. The desktop session proxy applies to
+NodeCode on your ISP IP. Current builds own a userspace tunnel and route
+NodeCode traffic through it explicitly. The desktop session proxy applies to
 Electron's own requests (including the updater), while the sidecar router
 applies to model/provider requests. Other apps and shell commands are never
-routed by LarpCode.
+routed by NodeCode.
 
 ### Checking what happened
 
@@ -763,14 +763,14 @@ routed by LarpCode.
   host=... path=... request_id=... content_length=... body_bytes=...
   model=... classification=... server=... cf_ray=...`) to the same log; it
   bypasses `LARPCODE_DIAG`. Request bodies and prompts are never logged.
-- `larpcode egress status` shows the live phase, exit IP, last rotation, last
-  routed request, installing dependency, and last error. `larpcode egress test`
-  re-proves the active tunnel. `larpcode doctor` checks the server, data
+- `nodecode egress status` shows the live phase, exit IP, last rotation, last
+  routed request, installing dependency, and last error. `nodecode egress test`
+  re-proves the active tunnel. `nodecode doctor` checks the server, data
   directory, database, dependencies, user proxy environment, saved mode,
   Tor bridge transports and PT binaries, custom WARP endpoints, the WARP
   upstream proxy, the latest diagnostics log errors, stale/live tunnel PIDs,
   live tunnel state, and (when ready) runs a probe. Use
-  `larpcode doctor --report [--copy]` or **Settings → Network → Diagnostics**
+  `nodecode doctor --report [--copy]` or **Settings → Network → Diagnostics**
   to attach the redacted report to a bug report.
 - **Real-binary smoke** - `LARPCODE_EGRESS_SMOKE=1 bun script/egress-smoke.ts`
   resolves the helpers for the selected mode, runs each binary once, and prints
@@ -802,13 +802,13 @@ helper/tunnel rows are manual.
 - **MASQUE exit IPs start getting limited** - free-limit tracking is per
   canonical IPv6 `/64`, and MASQUE registration can land on an identity that
   is already burned. Open **Settings → Network**, switch **WARP protocol** to
-  **WireGuard**, or run `larpcode egress mode warp --protocol wireguard`.
-  LarpCode never falls back to Tor automatically; an explicit switch to Tor or
+  **WireGuard**, or run `nodecode egress mode warp --protocol wireguard`.
+  NodeCode never falls back to Tor automatically; an explicit switch to Tor or
   Direct remains available.
 - **"WARP/Tor is not ready"** - open **Settings → Network** or run
-  `larpcode egress setup`; inspect `larpcode egress status` for the failing
+  `nodecode egress setup`; inspect `nodecode egress status` for the failing
   step (`dependency`, `register`, `generate`, `config-test`, `start`, `ready`,
-  `trace`, `bootstrap`, `proof`). Use `larpcode egress test` after the server
+  `trace`, `bootstrap`, `proof`). Use `nodecode egress test` after the server
   is up, or switch to Direct.
 - **`WARP is not ready: trace: trace probe timed out`** — the tunnel process
   started but could not complete Cloudflare's readiness trace within the
@@ -824,11 +824,11 @@ helper/tunnel rows are manual.
   `LARPCODE_USQUE_BIN` / `LARPCODE_WIREPROXY_BIN` / `LARPCODE_WGCF_BIN` /
   `LARPCODE_TOR_BIN`.
 - **`same_ip` after rotation** — Cloudflare WARP can assign the same exit IP
-  to a new registration, and Tor can pick the same circuit; LarpCode reports
+  to a new registration, and Tor can pick the same circuit; NodeCode reports
   `same_ip` instead of pretending the IP changed, burns the old IP for the
   history view, and records the attempt. Try again later (subject to the hourly
   cap), or use Tor/Direct.
-- **WARP registration is rate limited (HTTP 429)** - LarpCode backs off for 15
+- **WARP registration is rate limited (HTTP 429)** - NodeCode backs off for 15
   minutes (`registration-backoff.json`) and reuses the cached
   `usque-config.last-good.json` (MASQUE) or `wgcf-profile.last-good.conf`
   (WireGuard) when available; if no cached profile exists, setup reports the
@@ -846,7 +846,7 @@ helper/tunnel rows are manual.
 - **Tunnel failed with step `watchdog`** — the 15-second health check could no
   longer prove the tunnel. Requests fail closed; open **Settings → Network**,
   run setup/test, or switch to Direct.
-- **Tunnel failed with step `route` (`wrong-exit`)** — LarpCode's WARP tunnel is
+- **Tunnel failed with step `route` (`wrong-exit`)** — NodeCode's WARP tunnel is
   up, but the normal route is owned by something else: another Cloudflare One /
   WARP client (`kind=warp-app`, direct trace reports `warp=on`) or another
   VPN/proxy exercising the same exit IP (`kind=same-exit`). The error names the
@@ -862,12 +862,12 @@ helper/tunnel rows are manual.
 - **Hourly cap reached** — the error includes the used/limit counts and the
   retry-after minutes. The cap is persisted in
   `<data>/egress/rotations.json` and shared across restarts.
-- **Stale tunnel processes** - `larpcode doctor` reports live/stale PIDs. The
-  next server start removes stale LarpCode-owned tunnel PIDs only after
-  verifying the child command line matches the LarpCode config path; it never
+- **Stale tunnel processes** - `nodecode doctor` reports live/stale PIDs. The
+  next server start removes stale NodeCode-owned tunnel PIDs only after
+  verifying the child command line matches the NodeCode config path; it never
   kills unrelated `usque`, `wireproxy`, or `tor` processes.
 - **Tor fails with step `bridges` or `config`** - run
-  `larpcode egress bridges test` (or **Test with bridges** in **Settings >
+  `nodecode egress bridges test` (or **Test with bridges** in **Settings >
   Network**). Step `bridges` means a bridge line is malformed (400
   `invalid torBridges`) or a pluggable-transport binary could not be found for
   a transport in use; check that `lyrebird`/`lyrebird.exe` (or

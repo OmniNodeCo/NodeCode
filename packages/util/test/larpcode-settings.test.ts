@@ -53,7 +53,7 @@ function readSettings(): Record<string, unknown> {
   return JSON.parse(fs.readFileSync(settingsPath, "utf8")) as Record<string, unknown>
 }
 
-describe("LarpCode settings", () => {
+describe("NodeCode settings", () => {
   test("defaults to WARP, auto-rotate on, and a 30/hour cap", () => {
     expect(settings.filePath()).toBe(settingsPath)
     expect(settings.resolved()).toEqual({

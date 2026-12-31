@@ -21,23 +21,23 @@ type StandaloneInstall = {
 
 // The standalone installer owns one directory. Only treat this process as an
 // installed standalone CLI when it runs from that exact location; a downloaded
-// `larpcode.exe` in Downloads must never delete its own folder.
+// `nodecode.exe` in Downloads must never delete its own folder.
 function standaloneInstall(home: string): StandaloneInstall | undefined {
   if (process.platform !== "win32") return undefined
   const local = process.env.LOCALAPPDATA || path.join(home, "AppData", "Local")
-  const root = path.resolve(local, "Programs", "LarpCode CLI")
+  const root = path.resolve(local, "Programs", "NodeCode CLI")
   const executable = path.resolve(process.execPath)
   const bin = path.dirname(executable)
-  if (path.basename(executable).toLowerCase() !== "larpcode.exe") return undefined
+  if (path.basename(executable).toLowerCase() !== "nodecode.exe") return undefined
   if (bin.toLowerCase() !== path.resolve(root, "bin").toLowerCase()) return undefined
-  const shim = path.join(home, ".local", "bin", "larpcode.cmd")
+  const shim = path.join(home, ".local", "bin", "nodecode.cmd")
   return { root, bin, shim: isLarpcodeShim(shim) ? shim : undefined }
 }
 
 function isLarpcodeShim(file: string) {
   try {
     const content = readFileSync(file, "utf8")
-    return /larpcode\.exe/i.test(content) && /(?:larpcode cli|%localappdata%)/i.test(content)
+    return /nodecode\.exe/i.test(content) && /(?:nodecode cli|%localappdata%)/i.test(content)
   } catch {
     return false
   }
@@ -89,7 +89,7 @@ function scheduleStandaloneRemoval(install: StandaloneInstall) {
 export default Runtime.handler(
   Commands.commands.uninstall,
   Effect.fn("cli.uninstall")(function* (input) {
-    intro("Uninstall LarpCode")
+    intro("Uninstall NodeCode")
     const fs = yield* FileSystem.FileSystem
     const global = yield* Global.Service
     const updater = yield* Updater.Service
@@ -105,7 +105,7 @@ export default Runtime.handler(
     const standalone = method === "standalone" ? standaloneInstall(global.home) : undefined
 
     log.info(`Installation method: ${method ?? "unknown"}`)
-    log.message("The following global files will be removed (shared by LarpCode versions and channels):")
+    log.message("The following global files will be removed (shared by NodeCode versions and channels):")
     if (yield* fs.exists(global.cache)) log.info(`  Cache: ${global.cache}`)
     services.forEach((name) =>
       log.info(`  Stop background service and persistent terminals: ${path.join(global.state, name)}`),
@@ -152,7 +152,7 @@ export default Runtime.handler(
       )
     }
 
-    // Links that keep an older LarpCode replaceable may still run; move them so the cache can go.
+    // Links that keep an older NodeCode replaceable may still run; move them so the cache can go.
     if (process.platform === "win32") yield* RetainedImage.relocate(global.cache, global.tmp)
     const errors: string[] = []
     progress.start("Removing Cache...")
@@ -208,7 +208,7 @@ export default Runtime.handler(
         log.info("The CLI, its PATH entry, and its command shim will be removed when this process exits.")
       } else {
         errors.push(`CLI removal: ${removalError}`)
-        log.message("Close every LarpCode window, then remove the CLI manually:")
+        log.message("Close every NodeCode window, then remove the CLI manually:")
         log.info(`  Remove-Item -LiteralPath ${psQuote(standalone.root)} -Recurse -Force`)
         log.info(`  Remove-Item -LiteralPath ${psQuote(standalone.bin)} -Force`)
       }

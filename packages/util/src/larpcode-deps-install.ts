@@ -1,4 +1,4 @@
-// Runtime auto-install for LarpCode's app-scoped egress dependencies.
+// Runtime auto-install for NodeCode's app-scoped egress dependencies.
 // Downloads pinned GitHub/Tor archive assets over HTTPS, verifies SHA256,
 // extracts tar.gz safely without external tools, and installs atomically under
 // <data>/opencode/larpcode/deps/<id>/<version>/ without admin rights.
@@ -413,7 +413,7 @@ async function downloadFrom(asset: EgressAsset, url: string, options: InstallOpt
     const response = await fetcher(url, {
       signal: controller.signal,
       redirect: "follow",
-      headers: { "user-agent": "LarpCode" },
+      headers: { "user-agent": "NodeCode" },
     })
     if (!response.ok) throw new Error(`download failed with HTTP ${response.status}`)
     const bytes = Buffer.from(await response.arrayBuffer())

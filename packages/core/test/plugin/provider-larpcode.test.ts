@@ -56,14 +56,14 @@ describe("LarpcodePlugin", () => {
       const provider = yield* providers.get(providerID)
       expect(provider).toMatchObject({
         id: providerID,
-        name: "LarpCode",
+        name: "NodeCode",
         activation: "enabled",
         package: "@opencode/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.kilo.ai/api/gateway", apiKey: false },
-        headers: { "X-Title": "LarpCode" },
+        headers: { "X-Title": "NodeCode" },
       })
       expect(provider?.settings?.apiKey).toBe(false)
-      expect(provider?.headers).toEqual({ "X-Title": "LarpCode" })
+      expect(provider?.headers).toEqual({ "X-Title": "NodeCode" })
       expect(provider?.headers).not.toHaveProperty("Authorization")
       expect(provider?.headers).not.toHaveProperty("HTTP-Referer")
 
@@ -120,7 +120,7 @@ describe("LarpcodePlugin", () => {
 
       yield* addKilo()
 
-      expect((yield* providers.get(providerID))?.headers).toEqual({ "X-Title": "LarpCode" })
+      expect((yield* providers.get(providerID))?.headers).toEqual({ "X-Title": "NodeCode" })
       expect((yield* providers.get(providerID))?.headers).not.toHaveProperty("HTTP-Referer")
       expect((yield* providers.get(Provider.ID.make("custom-kilo")))?.headers).toEqual({
         Existing: "value",
@@ -142,7 +142,7 @@ describe("LarpcodePlugin", () => {
           info: decode({
             providers: {
               larpcode: {
-                name: "Custom LarpCode",
+                name: "Custom NodeCode",
                 settings: { baseURL: "https://example.test/v1", timeout: 1000 },
                 headers: { "X-Extra": "1" },
                 models: {
@@ -159,14 +159,14 @@ describe("LarpcodePlugin", () => {
       ])
 
       const provider = yield* providers.get(providerID)
-      expect(provider?.name).toBe("Custom LarpCode")
+      expect(provider?.name).toBe("Custom NodeCode")
       expect(provider?.activation).toBe("enabled")
       expect(provider?.settings).toEqual({
         baseURL: "https://example.test/v1",
         apiKey: false,
         timeout: 1000,
       })
-      expect(provider?.headers).toEqual({ "X-Title": "LarpCode", "X-Extra": "1" })
+      expect(provider?.headers).toEqual({ "X-Title": "NodeCode", "X-Extra": "1" })
 
       const model = yield* models.get(providerID, modelID)
       expect(model?.name).toBe("Custom Free")

@@ -60,7 +60,7 @@ staged `impersonate` binary and `LICENSE` into `deps/impersonate` beside
 `bin/opencode`; distribution builds (`LARPCODE_CLI_DISTRIBUTION=1`) require the
 matching target to be staged first. Tor, curl-impersonate, and the WARP helpers
 (wireproxy/wgcf/usque) are launched on demand by the sidecar and stop with
-LarpCode; wireproxy and usque run entirely in userspace and need no
+NodeCode; wireproxy and usque run entirely in userspace and need no
 system-wide WARP service or admin rights. curl-impersonate is used for
 `opencode.ai` requests when present,
 subject to the shared env → bundled → managed → PATH lookup order.

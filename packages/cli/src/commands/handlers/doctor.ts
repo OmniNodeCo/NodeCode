@@ -60,7 +60,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
       name: "Server",
       status: "fail",
       detail: errorMessage(server.failure),
-      hint: "Start LarpCode, or run `larpcode serve` and retry.",
+      hint: "Start NodeCode, or run `nodecode serve` and retry.",
       critical: true,
     })
   } else {
@@ -116,7 +116,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
     detail: dependencies.proxy.value ?? "No HTTPS_PROXY set.",
     hint: dependencies.proxy.configured
       ? undefined
-      : "The egress mode chooses WARP/Tor inside LarpCode; a user proxy env applies only to Direct and to tunnel setup downloads.",
+      : "The egress mode chooses WARP/Tor inside NodeCode; a user proxy env applies only to Direct and to tunnel setup downloads.",
   })
 
   const settings = LarpcodeSettings.resolved()
@@ -148,7 +148,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
       }`,
       hint:
         missing.length > 0
-          ? "Set LARPCODE_<TRANSPORT>_BIN or run `larpcode egress setup` in Tor mode to install the missing pluggable transport."
+          ? "Set LARPCODE_<TRANSPORT>_BIN or run `nodecode egress setup` in Tor mode to install the missing pluggable transport."
           : undefined,
     })
   }
@@ -207,7 +207,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
       detail: `${live} live · ${stale} stale${unowned > 0 ? ` · ${unowned} unverified owner` : ""}`,
       hint:
         stale > 0 || unowned > 0
-          ? "The next server start removes stale LarpCode tunnel PIDs after verifying their command line."
+          ? "The next server start removes stale NodeCode tunnel PIDs after verifying their command line."
           : undefined,
     })
   }
@@ -259,7 +259,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
             ? undefined
             : dependencyNotice
               ? `${dependencyNotice.message} ${dependencyNotice.hint}`
-              : "Open Settings → Network, or run `larpcode egress status` / `larpcode egress setup`.",
+              : "Open Settings → Network, or run `nodecode egress status` / `nodecode egress setup`.",
       })
 
       if (needsTunnel && ready) {
@@ -274,7 +274,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
             name: "Egress probe",
             status: "fail",
             detail: `Probe failed: ${errorMessage(probe.failure)}`,
-            hint: "Run `larpcode egress test` after the server is reachable.",
+            hint: "Run `nodecode egress test` after the server is reachable.",
           })
         } else {
           const body = probe.success.body
@@ -290,8 +290,8 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
             hint: ok
               ? undefined
               : routeFailure
-                ? "LarpCode traffic is not using its own WARP exit. Disconnect the other WARP/VPN client (or proxy), then run `larpcode egress test`; the route line is in `larpcode egress logs`."
-                : "Run `larpcode egress test` and read the step/error above.",
+                ? "NodeCode traffic is not using its own WARP exit. Disconnect the other WARP/VPN client (or proxy), then run `nodecode egress test`; the route line is in `nodecode egress logs`."
+                : "Run `nodecode egress test` and read the step/error above.",
           })
         }
       }
@@ -313,7 +313,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
   })
 
   checks.push({
-    name: "LarpCode CLI",
+    name: "NodeCode CLI",
     status: "ok",
     detail: `${process.execPath} · v${OPENCODE_VERSION}`,
   })
@@ -366,7 +366,7 @@ export default Runtime.handler(Commands.commands.doctor, (input) =>
 )
 
 function render(checks: ReadonlyArray<Check>) {
-  const lines = ["LARPCODE DOCTOR", "", ...checks.map(renderCheck)]
+  const lines = ["NODECODE DOCTOR", "", ...checks.map(renderCheck)]
   const warnings = checks.filter((check) => check.status === "warn" || check.status === "fail")
   if (warnings.length > 0) {
     lines.push("", "WARNINGS")
@@ -435,7 +435,7 @@ function findOpenCodeDatabases(exclude: string) {
     try {
       for (const name of readdirSync(directory)) if (databaseName.test(name)) addFile(path.join(directory, name))
     } catch {
-      // An unreadable OpenCode profile is not a LarpCode failure.
+      // An unreadable OpenCode profile is not a NodeCode failure.
     }
   }
 

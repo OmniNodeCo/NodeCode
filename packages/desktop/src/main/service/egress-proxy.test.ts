@@ -555,7 +555,7 @@ describe("desktop egress proxy driver", () => {
       shown: true,
     })
     expect(notifications[0]!.body).toContain("wireproxy and wgcf")
-    expect(notifications[0]!.body).toContain("larpcode egress setup")
+    expect(notifications[0]!.body).toContain("nodecode egress setup")
 
     // Repeated polls of the same failure do not spam the user.
     triggerPoll()

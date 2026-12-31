@@ -21,9 +21,9 @@ import { errorMessage } from "./error"
 /**
  * Reads the sessions and credentials an installed OpenCode keeps in its own SQLite database.
  *
- * LarpCode stores its state under its own application id, so these databases belong to OpenCode and are opened
+ * NodeCode stores its state under its own application id, so these databases belong to OpenCode and are opened
  * read-only. Nothing here writes, migrates, or deletes OpenCode data; importing copies a transcript or a saved
- * sign-in into the current LarpCode location and leaves the source database untouched.
+ * sign-in into the current NodeCode location and leaves the source database untouched.
  */
 
 type SQLValue = string | number | bigint | null | Uint8Array
@@ -143,7 +143,7 @@ export function findOpenCodeDatabases(options: { readonly home?: string } = {}) 
     )
 
   // A custom XDG data home is where OpenCode's CLI keeps its database when the
-  // user overrides it. LarpCode's own XDG root is in `excluded`.
+  // user overrides it. NodeCode's own XDG root is in `excluded`.
   if (process.env.XDG_DATA_HOME) addDirectory(path.join(process.env.XDG_DATA_HOME, "opencode"))
 
   const seen = new Set<string>()
@@ -217,7 +217,7 @@ export function listOpenCodeCredentials(options: { readonly home?: string } = {}
 }
 
 /**
- * Copies discovered credentials into LarpCode through the server API. Destination selections are preserved:
+ * Copies discovered credentials into NodeCode through the server API. Destination selections are preserved:
  * an imported credential only becomes active when its integration has no credential selected yet.
  */
 export async function importOpenCodeCredentials(input: {

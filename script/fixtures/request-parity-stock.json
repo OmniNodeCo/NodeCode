@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scenario": {
     "prompt": "Reply with the single word: parity.",
-    "systemPrompt": "You are the LarpCode request-parity harness.",
+    "systemPrompt": "You are the NodeCode request-parity harness.",
     "model": {
       "providerID": "opencode",
       "id": "big-pickle"
@@ -33,7 +33,7 @@
       "max_completion_tokens": 32000,
       "messages": [
         {
-          "content": "You are the LarpCode request-parity harness.",
+          "content": "You are the NodeCode request-parity harness.",
           "role": "system"
         },
         {

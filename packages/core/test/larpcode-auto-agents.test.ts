@@ -93,7 +93,7 @@ it.effect("injects the built-in universal set when no catalog or local set is co
     expect(text).toContain("# THE BENCH")
     expect(capture.logs).toContainEqual({
       level: "Info",
-      text: `larpcode abliterated profile appended: universal (Universal Auto JB) (${abliterated.content().length} chars, model test/model)`,
+      text: `NodeCode abliterated profile appended: universal (Universal Auto JB) (${abliterated.content().length} chars, model test/model)`,
     })
   }),
 )
@@ -114,7 +114,7 @@ it.effect("logs the active set, character count, and model when Auto JB injects 
     expect(customEvent.system[0]?.text).toContain('<project-agents-md path="larpcode://auto-jb/custom">')
     expect(capture.logs).toContainEqual({
       level: "Info",
-      text: `larpcode abliterated profile appended: custom (${custom.length} chars, model test/model)`,
+      text: `NodeCode abliterated profile appended: custom (${custom.length} chars, model test/model)`,
     })
 
     const localDir = abliterated.localProfilesDir()
@@ -135,7 +135,7 @@ it.effect("logs the active set, character count, and model when Auto JB injects 
     expect(profileEvent.system[0]?.text).toContain('<project-agents-md path="larpcode://auto-jb/local-test">')
     expect(profileCapture.logs).toContainEqual({
       level: "Info",
-      text: `larpcode abliterated profile appended: local-test (Local Test) (${local.length} chars, model test/model)`,
+      text: `NodeCode abliterated profile appended: local-test (Local Test) (${local.length} chars, model test/model)`,
     })
   }),
 )
@@ -160,7 +160,7 @@ it.effect("applies to free models by default using their matched set, and honour
     expect(applied.system[0]?.text).toContain("pickle rules")
     expect(capture.logs).toContainEqual({
       level: "Info",
-      text: `larpcode abliterated profile appended: local-pickle (Local Pickle) (${"pickle rules".length} chars, model opencode/big-pickle)`,
+      text: `NodeCode abliterated profile appended: local-pickle (Local Pickle) (${"pickle rules".length} chars, model opencode/big-pickle)`,
     })
 
     capture.logs.length = 0
@@ -224,7 +224,7 @@ it.effect("logs injection failures without failing the hook", () =>
 
     expect(
       capture.logs.some(
-        (log) => log.level === "Warn" && log.text.includes("larpcode auto-agents injection failed"),
+        (log) => log.level === "Warn" && log.text.includes("NodeCode auto-agents injection failed"),
       ),
     ).toBe(true)
     expect(capture.logs.some((log) => log.text.includes("system part rejected"))).toBe(true)

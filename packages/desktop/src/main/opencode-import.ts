@@ -21,9 +21,9 @@ import type {
 /**
  * Reads the sessions and sign-ins an installed OpenCode keeps in its own SQLite database.
  *
- * LarpCode stores its state under its own application id, so these databases
+ * NodeCode stores its state under its own application id, so these databases
  * belong to OpenCode and are opened read-only. Importing copies a transcript or
- * a credential into LarpCode through the server API and never writes, migrates,
+ * a credential into NodeCode through the server API and never writes, migrates,
  * or deletes OpenCode data.
  */
 
@@ -132,7 +132,7 @@ export function findOpenCodeDatabases(options: { readonly home?: string } = {}) 
     )
 
   // A custom XDG data home is where OpenCode's CLI keeps its database when the
-  // user overrides it. LarpCode's own XDG root is in `excluded`.
+  // user overrides it. NodeCode's own XDG root is in `excluded`.
   if (process.env.XDG_DATA_HOME) addDirectory(path.join(process.env.XDG_DATA_HOME, "opencode"))
 
   const seen = new Set<string>()

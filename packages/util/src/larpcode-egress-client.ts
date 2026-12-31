@@ -1,5 +1,5 @@
 // Client-side egress helper for CLI commands and desktop main. It reads the
-// authenticated loopback descriptor from a reachable LarpCode server and
+// authenticated loopback descriptor from a reachable NodeCode server and
 // replaces only the in-memory router snapshot (credentials never logged or
 // persisted). It never starts a tunnel or child process. When the server or
 // tunnel is unavailable while WARP/Tor is selected, external hosts fail closed;
@@ -43,7 +43,7 @@ function failClosed(reason: string, mode?: EgressMode): RefreshResult {
       mode: selected,
       phase: "failed",
       step: "Server unavailable",
-      error: `${label} is not ready: ${reason}. Start LarpCode or switch to Direct.`,
+      error: `${label} is not ready: ${reason}. Start NodeCode or switch to Direct.`,
       retryable: true,
     },
     false,

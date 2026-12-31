@@ -110,7 +110,7 @@
       "bin": {
         "opencode": "./bin/opencode.cjs",
         "opencode2": "./bin/opencode2.cjs",
-        "larpcode": "./bin/larpcode.cjs",
+        "nodecode": "./bin/nodecode.cjs",
       },
       "dependencies": {
         "@agentclientprotocol/sdk": "1.6.0",

@@ -307,7 +307,7 @@ const layer = Layer.effect(
         const model = requested && value.byProvider.get(requested.providerID)?.get(requested.modelID)
         if (model?.enabled) return model
         const usable = value.available.filter(supportsText)
-        // The LarpCode provider's Kilo Free model is enabled by default but never
+        // The NodeCode provider's Kilo Free model is enabled by default but never
         // chosen implicitly while another provider has a usable model. An explicit
         // default above wins.
         return usable.find((item) => item.providerID !== LARPCODE) ?? usable[0]
@@ -350,7 +350,7 @@ function preferFree(models: Info[]) {
     (id) => models.find((model) => model.providerID === Provider.ID.opencode && model.id === id) ?? [],
   )
   const rest = models.filter((model) => !picks.includes(model))
-  // The LarpCode provider is never an implicit default while any OpenCode model is usable.
+  // The NodeCode provider is never an implicit default while any OpenCode model is usable.
   return [
     ...picks,
     ...rest.filter((model) => model.providerID === Provider.ID.opencode),

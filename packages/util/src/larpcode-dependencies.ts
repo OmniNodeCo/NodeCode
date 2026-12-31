@@ -17,7 +17,7 @@ import type { WarpProtocol } from "./larpcode-settings.js"
 import { installDependency, installedAsset, type InstallOptions } from "./larpcode-deps-install.js"
 import { larpcodeDataDir } from "./larpcode-egress-state.js"
 
-// Shared dependency probes. The CLI doctor, the server-side LarpCode
+// Shared dependency probes. The CLI doctor, the server-side NodeCode
 // settings/egress endpoints, and the TUI settings dialog all read this so
 // detection order and wording stay identical:
 // env override -> bundled -> managed user data -> PATH.
@@ -428,7 +428,7 @@ function dependencyReport(
         name,
         installed: false,
         detail: `${envName} points to ${resolved.envValue ?? ""}, which does not exist (explicit override fails closed).`,
-        hint: `Fix or unset ${envName}; LarpCode does not fall back to another binary while it is set.`,
+        hint: `Fix or unset ${envName}; NodeCode does not fall back to another binary while it is set.`,
       }
     }
     return {
@@ -437,7 +437,7 @@ function dependencyReport(
       installed: false,
       detail: missingDetail,
       hint:
-        `${missingDetail} LarpCode auto-installs pinned ${name} ${pinnedVersion(id)} on setup; ` +
+        `${missingDetail} NodeCode auto-installs pinned ${name} ${pinnedVersion(id)} on setup; ` +
         `you can also set ${envName}${id === "impersonate" ? ' (or "" / 0 / none to disable)' : ""} or install it manually.`,
     }
   }
@@ -475,7 +475,7 @@ export function inspect(): Report {
   const tor = dependencyReport(
     "tor",
     "Tor",
-    "Tor routing uses the bundled Tor Expert Bundle and stops with LarpCode.",
+    "Tor routing uses the bundled Tor Expert Bundle and stops with NodeCode.",
     "Tor was not found (bundled, managed install, or PATH).",
   )
   const impersonate = dependencyReport(
@@ -614,7 +614,7 @@ export function dependencyFailureNotice(
         ? `${modeLabel} needs ${joinNames(names)}.`
         : `Required network dependencies: ${joinNames(names)}.`
   const pronoun = names.length === 1 ? "it" : names.length > 1 ? "them" : "the missing dependencies"
-  const hint = `Run \`larpcode egress setup\` to install ${pronoun}, or switch to Direct with \`larpcode egress mode direct\`.`
+  const hint = `Run \`nodecode egress setup\` to install ${pronoun}, or switch to Direct with \`nodecode egress mode direct\`.`
   return {
     mode,
     ...(input.step ? { step: input.step } : {}),

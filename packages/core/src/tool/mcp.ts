@@ -27,7 +27,7 @@ export const name = (server: string, tool: string) =>
 /**
  * Whether this server's tools are reached through Code Mode.
  *
- * LarpCode escape hatch: set `LARPCODE_MCP_DIRECT=1` to expose every MCP tool
+ * NodeCode escape hatch: set `LARPCODE_MCP_DIRECT=1` to expose every MCP tool
  * directly (no Code Mode wrapper) when a server misbehaves under codemode.
  * A config-level `codemode: true` still wins, so opting in per server works.
  */

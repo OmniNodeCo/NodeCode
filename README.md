@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="packages/desktop/icons/prod/icon.png" alt="LarpCode icon" width="128" height="128">
+<img src="packages/desktop/icons/prod/icon.png" alt="NodeCode icon" width="128" height="128">
 
-# LarpCode
+# NodeCode
 
 **Unlimited free AI coding, on your own machine.**
 Desktop app for Windows. CLI for Windows, Linux (including native Arch Linux), and macOS.
@@ -18,20 +18,20 @@ Desktop app for Windows. CLI for Windows, Linux (including native Arch Linux), a
 
 </div>
 
-LarpCode is an open-source AI coding app and a community fork of
+NodeCode is an open-source AI coding app and a community fork of
 [OpenCode](https://github.com/anomalyco/opencode), with a redesigned interface
 and extra tools for working with AI models. No paid edition, no activation
 key, no app-side message cap: connect **OpenCode Console** or **OpenCode**,
 connect your own provider, or use a local model and start coding.
 
 > [!NOTE]
-> 🔒 **Local by default.** LarpCode runs on your own machine. Your files and
+> 🔒 **Local by default.** NodeCode runs on your own machine. Your files and
 > prompts stay local, except for the requests you choose to send to an AI
 > provider.
 
 ## 📥 Download
 
-LarpCode comes in two shapes. Choose one:
+NodeCode comes in two shapes. Choose one:
 
 | Platform             | Desktop app | CLI | How to install                                                                                          |
 | -------------------- | :---------: | :-: | ------------------------------------------------------------------------------------------------------- |
@@ -41,30 +41,30 @@ LarpCode comes in two shapes. Choose one:
 | 🍎 macOS Intel / ARM |      —      | ✅  | One-line `install-cli.sh` (Intel and Apple Silicon)                                                     |
 
 - **Desktop app (Windows, recommended)**: the full graphical app plus the
-  `larpcode` terminal command.
+  `nodecode` terminal command.
 - **Portable desktop app (Windows, GUI only)**: extract
-  `NodeCode-Portable.zip` and run `LarpCode.vbs`. It needs no installer and
+  `NodeCode-Portable.zip` and run `NodeCode.vbs`. It needs no installer and
   adds no CLI command, shortcuts, or `PATH` entry; data stays in its `data`
   folder.
-- **CLI only (Windows, Linux, and macOS)**: the terminal UI and `larpcode`
+- **CLI only (Windows, Linux, and macOS)**: the terminal UI and `nodecode`
   command, without the desktop app.
 
-Both use the same LarpCode sessions, settings, and providers.
+Both use the same NodeCode sessions, settings, and providers.
 
 ### 🪟 Desktop app (Windows)
 
 1. Open the [Releases page](https://github.com/OmniNodeCo/NodeCode/releases).
 2. Download the latest `NodeCode-Setup.exe` to install, or `NodeCode-Portable.zip`
    for the portable GUI-only build.
-3. Installer: run it and launch **LarpCode** from the Start Menu or desktop.
-   Portable: extract the zip anywhere and run `LarpCode.vbs`.
+3. Installer: run it and launch **NodeCode** from the Start Menu or desktop.
+   Portable: extract the zip anywhere and run `NodeCode.vbs`.
 
-The installer also adds the bundled `larpcode` command to your user `PATH`, so
+The installer also adds the bundled `nodecode` command to your user `PATH`, so
 you can open a terminal and start the TUI in any folder.
 
 The portable build has no CLI launcher, does not add shortcuts or change `PATH`,
 and keeps sessions, settings, caches, and the internal sidecar under its own
-`data` folder next to `LarpCode.vbs`. To update it, download the newer zip and
+`data` folder next to `NodeCode.vbs`. To update it, download the newer zip and
 extract it over the folder (keep the `data` folder); the in-app installer
 updater is disabled in portable mode.
 
@@ -85,32 +85,32 @@ curl -fsSL https://github.com/OmniNodeCo/NodeCode/releases/latest/download/insta
 ```
 
 The script detects Linux or macOS and your architecture, then downloads the
-matching `larpcode-linux-x64`, `larpcode-linux-arm64`, `larpcode-darwin-x64`
-(Intel), or `larpcode-darwin-arm64` (Apple Silicon) from the official Releases
+matching `nodecode-linux-x64`, `nodecode-linux-arm64`, `nodecode-darwin-x64`
+(Intel), or `nodecode-darwin-arm64` (Apple Silicon) from the official Releases
 page, verifies its SHA-256 checksum against `cli.json`, and installs it to
-`~/.local/bin/larpcode`. Make sure `~/.local/bin` is on your `PATH`, then run
-`larpcode --help` or just `larpcode` to start the TUI in the current folder.
+`~/.local/bin/nodecode`. Make sure `~/.local/bin` is on your `PATH`, then run
+`nodecode --help` or just `nodecode` to start the TUI in the current folder.
 The Linux binaries are glibc builds for x86_64 and aarch64, which cover Arch
 Linux, Arch Linux ARM, and most other distributions; musl-based systems and
 32-bit ARM are not supported yet. The macOS binaries are not notarized; if you
 downloaded one manually in a browser, clear the quarantine flag with
-`xattr -d com.apple.quarantine larpcode` (the `install-cli.sh` installer uses
+`xattr -d com.apple.quarantine nodecode` (the `install-cli.sh` installer uses
 `curl` and does not set it).
 
 On Arch you can instead build a native pacman package from a checkout:
 
 ```bash
 git clone https://github.com/OmniNodeCo/NodeCode.git
-cd LarpCode/packaging/arch
+cd NodeCode/packaging/arch
 makepkg -si
 ```
 
 > [!TIP]
-> 🏹 **Arch users:** the PKGBUILD installs `/usr/bin/larpcode` as a native
+> 🏹 **Arch users:** the PKGBUILD installs `/usr/bin/nodecode` as a native
 > pacman package, so updates come from pacman/`makepkg`, not
-> `larpcode upgrade`. Tor and curl-impersonate are bundled inside the
+> `nodecode upgrade`. Tor and curl-impersonate are bundled inside the
 > package (like the Windows desktop build); the WARP helpers (`wireproxy` and
-> `wgcf`) are downloaded and SHA-256-verified into your LarpCode user data on
+> `wgcf`) are downloaded and SHA-256-verified into your NodeCode user data on
 > first use, or you can point at existing binaries with
 > `LARPCODE_WIREPROXY_BIN` and `LARPCODE_WGCF_BIN`. The standalone
 > `install-cli.sh` binary does not bundle them and uses managed or system
@@ -138,13 +138,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/O
 
 The script:
 
-1. Downloads the latest `larpcode.exe` from the official Releases page.
+1. Downloads the latest `nodecode.exe` from the official Releases page.
 2. Verifies its SHA-256 checksum against `cli.json`.
-3. Installs it to `%LOCALAPPDATA%\Programs\LarpCode CLI\bin`.
+3. Installs it to `%LOCALAPPDATA%\Programs\NodeCode CLI\bin`.
 4. Adds that folder to your user `PATH`.
 
-Open a new terminal afterward, then run `larpcode --help` or just `larpcode` to
-start the TUI in the current folder. You can also download `larpcode.exe`
+Open a new terminal afterward, then run `nodecode --help` or just `nodecode` to
+start the TUI in the current folder. You can also download `nodecode.exe`
 manually from the Releases page and put it in any folder that is already on
 your `PATH`.
 
@@ -163,12 +163,12 @@ $install = irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/i
 
 ## 🔄 Updates
 
-- **Desktop app** — checks the public LarpCode release feed and offers updates
+- **Desktop app** — checks the public NodeCode release feed and offers updates
   inside the app. Your sessions and settings are kept.
-- **CLI only** — `larpcode upgrade` checks the same release feed, downloads the
-  matching binary for your platform (`larpcode.exe` on Windows,
-  `larpcode-linux-x64` / `larpcode-linux-arm64` on Linux,
-  `larpcode-darwin-x64` / `larpcode-darwin-arm64` on macOS), verifies its
+- **CLI only** — `nodecode upgrade` checks the same release feed, downloads the
+  matching binary for your platform (`nodecode.exe` on Windows,
+  `nodecode-linux-x64` / `nodecode-linux-arm64` on Linux,
+  `nodecode-darwin-x64` / `nodecode-darwin-arm64` on macOS), verifies its
   checksum, and replaces the CLI.
   Open a new terminal afterward. A CLI installed from the Arch package is
   updated with pacman instead.
@@ -176,18 +176,18 @@ $install = irm https://github.com/OmniNodeCo/NodeCode/releases/latest/download/i
   bundled CLI does not replace itself.
 
 The first update check happens automatically. Open `/update` in the TUI or run
-`larpcode upgrade` to check manually.
+`nodecode upgrade` to check manually.
 
 ## 🚀 First launch
 
-LarpCode is built for unlimited OpenCode. Open **Settings** and connect:
+NodeCode is built for unlimited OpenCode. Open **Settings** and connect:
 
 - **OpenCode Console** — sign in with your OpenCode Console account.
 - **OpenCode** — use the built-in OpenCode provider and its models.
 - **Another provider** — OpenAI, Anthropic, Google, or a local model; your API
   keys stay local.
 
-You can also try the **LarpCode** provider's **Kilo Free** model (no account
+You can also try the **NodeCode** provider's **Kilo Free** model (no account
 needed). Prompts sent there may be logged by Kilo and used to improve their
 services, so avoid production or sensitive data work
 ([Kilo's terms](https://kilo.ai/terms),
@@ -195,39 +195,39 @@ services, so avoid production or sensitive data work
 
 ## 🌐 Network routes
 
-LarpCode can route its own HTTP(S) requests through an app-scoped tunnel. The
-tunnel belongs to LarpCode, not your system: it never changes system network
+NodeCode can route its own HTTP(S) requests through an app-scoped tunnel. The
+tunnel belongs to NodeCode, not your system: it never changes system network
 settings or routes, and other apps (browsers, games, shells) keep using your
 normal connection. Choose the route in **Settings → Network** or with
-`larpcode egress mode direct|warp|tor`.
+`nodecode egress mode direct|warp|tor`.
 
-| Route      | What LarpCode sends through it                                                                                       |
+| Route      | What NodeCode sends through it                                                                                       |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- |
 | **Direct** | Nothing. Uses your normal connection.                                                                                 |
-| **WARP**   | All LarpCode requests use WARP, except loopback, private/LAN hosts, and `NO_PROXY` entries. Other apps are unaffected. This is the default. |
-| **Tor**    | Only `opencode.ai` and `*.opencode.ai` requests use Tor. Other LarpCode traffic is direct.                           |
+| **WARP**   | All NodeCode requests use WARP, except loopback, private/LAN hosts, and `NO_PROXY` entries. Other apps are unaffected. This is the default. |
+| **Tor**    | Only `opencode.ai` and `*.opencode.ai` requests use Tor. Other NodeCode traffic is direct.                           |
 
 - **WARP** runs an app-owned userspace WireGuard tunnel using `wireproxy` and
-  `wgcf`. If the helpers are missing, LarpCode downloads the pinned releases,
+  `wgcf`. If the helpers are missing, NodeCode downloads the pinned releases,
   verifies their SHA-256 checksums, and installs them under its user data
-  directory without admin rights. LarpCode proves the tunnel with wireproxy's
+  directory without admin rights. NodeCode proves the tunnel with wireproxy's
   `/readyz` endpoint and a Cloudflare trace that reports `warp=on` and an exit
   IP before requests use it. If the tunnel is not ready, requests fail closed
   instead of silently falling back to your normal connection. The tunnel stops
-  when LarpCode closes.
+  when NodeCode closes.
 - **Tor** runs an app-owned Tor process with random loopback ports and cookie
   authentication, and proves readiness with `IsTor: true`. Only `opencode.ai`
-  requests use it, and it stops when LarpCode closes. If your network blocks
+  requests use it, and it stops when NodeCode closes. If your network blocks
   Tor, add bridge lines (obfs4, snowflake, meek_lite, webtunnel, or conjure) in
   **Settings > Network > Tor** or with
-  `larpcode egress bridges add|import <line|file>`; LarpCode resolves the
+  `nodecode egress bridges add|import <line|file>`; NodeCode resolves the
   matching pluggable-transport binary (`lyrebird`/`conjure-client`) and runs
   `tor --verify-config` before starting Tor. Bridges apply only to Tor mode and
   never change which hosts are routed through it. See
   [docs/network.md](./docs/network.md#tor-bridges) for bridge management,
   environment overrides, and troubleshooting.
 - **Rotation:** with WARP or Tor selected, **Reset & rotate** in the titlebar or
-  `larpcode egress rotate` rotates the exit identity and reports the IP before
+  `nodecode egress rotate` rotates the exit identity and reports the IP before
   and after, including honest `same_ip` or failure results. Resetting usage
   from the TUI also rotates the selected tunnel without clearing sessions.
   When `opencode.ai`
@@ -255,10 +255,10 @@ normal connection. Choose the route in **Settings → Network** or with
   `LARPCODE_WARP_ENDPOINTS`); the proxy is used for registration only. **Settings
   → Network** includes a readiness checklist, a route preview for any URL, and a
   target probe that goes through the selected route. If another Cloudflare One /
-  WARP client or VPN is capturing the route while LarpCode's WARP is active,
+  WARP client or VPN is capturing the route while NodeCode's WARP is active,
   setup, test, and the watchdog fail closed with an actionable wrong-route error
   (step `route`) instead of letting requests hit the free usage limit on the
-  wrong exit; `larpcode doctor` repeats that guidance when its egress probe sees
+  wrong exit; `nodecode doctor` repeats that guidance when its egress probe sees
   the route failure. Stream first-byte/idle timeouts and the local tool-wait
   timeout are configurable (`streamFirstByteTimeoutMs`, `streamIdleTimeoutMs`,
   `toolWaitTimeoutMs`, or `LARPCODE_*_TIMEOUT_MS`) and time out to
@@ -267,9 +267,9 @@ normal connection. Choose the route in **Settings → Network** or with
 - **Status:** the titlebar indicator shows the active route and exit IP; hover
   it for phase, step, exit IP, and any error, or click it to open
   **Settings → Network**. In the TUI, use the network status item,
-  **LarpCode settings → Diagnostics** for the network log / **Copy debug
-  report**, or `larpcode egress status` / `larpcode doctor [--report]`.
-- **Direct parity:** in Direct mode LarpCode sends the same request shape as
+  **NodeCode settings → Diagnostics** for the network log / **Copy debug
+  report**, or `nodecode egress status` / `nodecode doctor [--report]`.
+- **Direct parity:** in Direct mode NodeCode sends the same request shape as
   stock OpenCode to `opencode.ai` - same method, path, body, system messages,
   and semantic headers - with no hidden retries, probes, or extra
   `opencode.ai` calls. The only headers that may differ are the documented
@@ -279,7 +279,7 @@ normal connection. Choose the route in **Settings → Network** or with
   explicitly opt in to Auto JB on free models (see below). The checked-in
   request-parity harness (`bun script/request-parity.ts`, snapshot at
   `script/fixtures/request-parity-stock.json`) runs in CI and compares the
-  real core request path for stock OpenCode and LarpCode Direct, including an
+  real core request path for stock OpenCode and NodeCode Direct, including an
   armed Auto JB that is skipped on the free model.
 
 See [docs/network.md](./docs/network.md) for the architecture, state
@@ -288,17 +288,17 @@ request-parity details.
 
 ## 💻 Command line
 
-Every install puts `larpcode` on your `PATH` (the Arch package installs it to
+Every install puts `nodecode` on your `PATH` (the Arch package installs it to
 `/usr/bin`), so the command works in any terminal. Open a new terminal after
 installing, then pass a folder to start there or use any CLI flag:
 
 ```bash
-larpcode ~/path/to/project
-larpcode --help
+nodecode ~/path/to/project
+nodecode --help
 ```
 
-`larpcode` with no arguments opens the TUI in the current directory. In the TUI,
-open the `larpcode` control at the top right or run `/larpcode:settings` to
+`nodecode` with no arguments opens the TUI in the current directory. In the TUI,
+open the `NodeCode` control at the top right or run `/nodecode:settings` to
 toggle Auto JB, auto-rotate, and the network route (Direct, WARP, or Tor),
 reset usage, and see missing helpers.
 
@@ -306,36 +306,36 @@ Useful commands:
 
 | Command             | What it does                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
-| `larpcode`          | Open the TUI in the current folder                                                                |
-| `larpcode usage`    | Limits, reset times, last shared-pool refusal, and local activity graphs                          |
-| `larpcode reset`    | Clear local usage counters (`--deep` also clears sessions)                                        |
-| `larpcode settings` | LarpCode switches, Auto JB, dependencies, and paths                                               |
-| `larpcode doctor`   | Check server, database, egress helpers, bridges, endpoints, diagnostics log, tunnel state, and probe (`--report [--copy]` builds a redacted bug report) |
-| `larpcode egress`   | Inspect or control the app-scoped tunnel (`status`, `mode`, `setup`, `test`, `rotate`, `stop`)     |
-| `larpcode backup`   | Export or restore an encrypted backup of settings, Auto JB sets, and local drop-ins (`export`, `restore`) |
-| `larpcode upgrade`  | Update the standalone CLI from the release feed                                                   |
+| `nodecode`          | Open the TUI in the current folder                                                                |
+| `nodecode usage`    | Limits, reset times, last shared-pool refusal, and local activity graphs                          |
+| `nodecode reset`    | Clear local usage counters (`--deep` also clears sessions)                                        |
+| `nodecode settings` | NodeCode switches, Auto JB, dependencies, and paths                                               |
+| `nodecode doctor`   | Check server, database, egress helpers, bridges, endpoints, diagnostics log, tunnel state, and probe (`--report [--copy]` builds a redacted bug report) |
+| `nodecode egress`   | Inspect or control the app-scoped tunnel (`status`, `mode`, `setup`, `test`, `rotate`, `stop`)     |
+| `nodecode backup`   | Export or restore an encrypted backup of settings, Auto JB sets, and local drop-ins (`export`, `restore`) |
+| `nodecode upgrade`  | Update the standalone CLI from the release feed                                                   |
 
 Free models from opencode.ai use its shared anonymous pool, the same quota
-bucket stock OpenCode draws from. In Direct mode LarpCode uses the same network
+bucket stock OpenCode draws from. In Direct mode NodeCode uses the same network
 path and sends the same request shape as stock OpenCode; if that pool refuses a
-request, the refusal is the shared pool's state, not a LarpCode cap or a hidden
-LarpCode request. It is surfaced as `provider.shared-pool-limit` with the
-provider/model, pool kind, and reset hint; `larpcode usage` prints the last
+request, the refusal is the shared pool's state, not a NodeCode cap or a hidden
+NodeCode request. It is surfaced as `provider.shared-pool-limit` with the
+provider/model, pool kind, and reset hint; `nodecode usage` prints the last
 recorded refusal. The desktop free-limit message in Direct mode shows
-"Shared free pool with stock OpenCode". LarpCode does not silently fall back to
+"Shared free pool with stock OpenCode". NodeCode does not silently fall back to
 another provider; choose a different model yourself. Usage-limit rows offer
 user-clicked actions only — **Switch model**, **Retry once** (same model),
 **Reset & rotate** (WARP or Tor mode), and **Copy debug report** — with no
-automatic retry or `fallbackModel`/`askOnPoolLimit` policy. The **LarpCode**
+automatic retry or `fallbackModel`/`askOnPoolLimit` policy. The **NodeCode**
 provider's **Kilo Free** model is a separate built-in option backed by Kilo and
 is only used when you select it.
 
-`larpcode doctor` and `larpcode settings` report optional helpers that are not
+`nodecode doctor` and `nodecode settings` report optional helpers that are not
 installed, including the WARP helpers (`wireproxy`, `wgcf`), Tor, and
 curl-impersonate. Missing WARP/Tor helpers are downloaded automatically when
 you select a tunnel; the warnings are not fatal errors. When setup, rotation, or
 a restore fails because a required helper is missing, both the CLI and the
-desktop app show a dependency notice with the fix (`larpcode egress setup`, or
+desktop app show a dependency notice with the fix (`nodecode egress setup`, or
 switch to Direct).
 
 **Auto JB catalog:** model-specific Auto JB sets are fetched from
@@ -352,7 +352,7 @@ example `opencode/deepseek-v4.1-flash-free`) wins; if none matches, a universal
 set from the remote catalog, local drop-ins, or custom sets is used, then the
 bundled universal set (`Universal Auto JB`) as a final fallback for every model.
 Explicit selections are always honored. The bundled universal set ships with
-LarpCode and works offline; local drop-ins and custom sets appear when you add
+NodeCode and works offline; local drop-ins and custom sets appear when you add
 them.
 
 **Auto JB on free models:** Auto JB is on by default for free anonymous-pool
@@ -367,37 +367,37 @@ the environment override is `LARPCODE_AUTO_JB_FREE_MODELS`
 (`1/true/yes/on` or `0/false/no/off`); leaving it unset defaults to on and
 leaves backup summaries/restores unchanged.
 
-**Backup and restore:** `larpcode backup export [file] --passphrase ...` (or
+**Backup and restore:** `nodecode backup export [file] --passphrase ...` (or
 **Settings → Backup**) writes an AES-256-GCM encrypted `.lcbak` file containing
-LarpCode settings, Auto JB sets, and local drop-in files; `larpcode backup
+NodeCode settings, Auto JB sets, and local drop-in files; `nodecode backup
 restore <file>` restores it and keeps `.before-restore-*` copies of the replaced
 files. Tunnel identities, proxy credentials, egress history, and logs are never
 included.
 
 - Desktop install: the launcher is
-  `%LOCALAPPDATA%\Programs\LarpCode\shortcuts\larpcode.cmd`, and the **LarpCode
+  `%LOCALAPPDATA%\Programs\NodeCode\shortcuts\nodecode.cmd`, and the **NodeCode
   CLI** Start Menu shortcut runs the same thing.
 - CLI-only install: the executable is
-  `%LOCALAPPDATA%\Programs\LarpCode CLI\bin\larpcode.exe` on Windows,
-  `~/.local/bin/larpcode` on Linux and macOS, and `/usr/bin/larpcode` for the
+  `%LOCALAPPDATA%\Programs\NodeCode CLI\bin\nodecode.exe` on Windows,
+  `~/.local/bin/nodecode` on Linux and macOS, and `/usr/bin/nodecode` for the
   Arch package.
 
 The desktop app, the Start Menu shortcut, and the CLI-only install share
-LarpCode's own config, sessions, and cache. They do not read or overwrite the
+NodeCode's own config, sessions, and cache. They do not read or overwrite the
 data of an OpenCode installation on the same machine.
 
 ## 🧰 Features
 
 |     | Feature                      | What you get                                                                                                                                       |
 | :-: | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ♾️  | **Unlimited free AI coding** | No paid edition, activation key, or app-side message cap. Connect OpenCode Console or OpenCode, use the LarpCode provider's Kilo Free model without an account, or connect your own provider. |
+| ♾️  | **Unlimited free AI coding** | No paid edition, activation key, or app-side message cap. Connect OpenCode Console or OpenCode, use the NodeCode provider's Kilo Free model without an account, or connect your own provider. |
 | 🔓  | **Auto JB**                  | Model-aware instruction profiles, remote catalog refresh on every server start, local drop-in sets, and your own custom sets, applied to every model request instead of the workspace `AGENTS.md`. |
-| 💾  | **Encrypted backup**         | Export and restore LarpCode settings, Auto JB sets, and local drop-ins as an encrypted `.lcbak` file, with pre-restore copies. |
-| 🧩  | **Full OpenCode experience** | Sessions, tools, plugins, projects, and the local agent runtime, with a LarpCode interface.                                                        |
+| 💾  | **Encrypted backup**         | Export and restore NodeCode settings, Auto JB sets, and local drop-ins as an encrypted `.lcbak` file, with pre-restore copies. |
+| 🧩  | **Full OpenCode experience** | Sessions, tools, plugins, projects, and the local agent runtime, with a NodeCode interface.                                                        |
 | 🪟  | **Windows desktop app**      | A normal installer, a GUI-only portable zip, Start Menu shortcuts, and an in-app updater (installer only).                                         |
 | 🐧  | **Native Linux / Arch CLI**  | Standalone glibc binary, checksum-verified installer, and a pacman package for Arch. macOS Intel and Apple Silicon CLI builds are published too.    |
 | 🔄  | **Fresh reset**              | Backs up local sessions, clears local usage data, rotates the local client identity, and can rotate your network egress when WARP or Tor is selected. |
-| 🧅  | **Network options**          | App-scoped WARP (all LarpCode traffic, the default), Direct, or Tor (only opencode.ai). Other apps are unaffected.                                     |
+| 🧅  | **Network options**          | App-scoped WARP (all NodeCode traffic, the default), Direct, or Tor (only opencode.ai). Other apps are unaffected.                                     |
 | 📊  | **Usage dashboard**          | Local token and cost estimates, plus counter resets when you want a clean slate.                                                                   |
 
 ## 🔨 Build from source
@@ -429,14 +429,14 @@ configured, and marks Linux binaries executable. Standalone CLI build outputs
 copy the staged `impersonate` binary and `LICENSE` into `deps/impersonate`
 beside `bin/opencode`; distribution builds (`LARPCODE_CLI_DISTRIBUTION=1`)
 require the matching target to be staged first. Missing pinned binaries are
-still downloaded and SHA-256-verified into LarpCode's user data directory at
+still downloaded and SHA-256-verified into NodeCode's user data directory at
 runtime (for example on Windows arm64, which has no wireproxy release, or when
 a package is built without them), unless you point at existing binaries with
 `LARPCODE_WIREPROXY_BIN` / `LARPCODE_WGCF_BIN` / `LARPCODE_TOR_BIN` /
 `LARPCODE_CURL_IMPERSONATE`.
 
 The version comes from the `VERSION` file at the repository root, which is the
-single display source of truth for `larpcode --version`, the TUI footer, the
+single display source of truth for `nodecode --version`, the TUI footer, the
 desktop About view, and release artifacts. Preview build metadata (`0.0.0-*`)
 is never shown as a version; release builds fail if `VERSION` is missing or
 invalid. A release tag must be `v` plus that version (for example `VERSION` =
@@ -489,30 +489,30 @@ Questions, bug reports and feature requests are welcome.
 
 ## ⚖️ Legal notice and disclaimer
 
-LarpCode is an independent community project. It is **not affiliated with,
+NodeCode is an independent community project. It is **not affiliated with,
 endorsed by, or sponsored by** OpenCode, Anomaly, GitHub, or any AI
 model provider. All product names, logos, and trademarks belong to their
 respective owners.
 
-LarpCode is provided **"as is"**, without warranty of any kind, express or
+NodeCode is provided **"as is"**, without warranty of any kind, express or
 implied, including merchantability, fitness for a particular purpose, and
-non-infringement. You use LarpCode at your own risk. To the maximum extent
+non-infringement. You use NodeCode at your own risk. To the maximum extent
 permitted by applicable law, the maintainers and contributors are not liable
 for any direct, indirect, incidental, special, consequential, or punitive
 damages, including data loss, lost profits, account suspension, service
 termination, or any other harm arising from the use of or inability to use
-LarpCode.
+NodeCode.
 
-By downloading or using LarpCode, you agree to this notice. If you do not
-agree, do not use LarpCode.
+By downloading or using NodeCode, you agree to this notice. If you do not
+agree, do not use NodeCode.
 
-You are responsible for how you use LarpCode. That includes following the terms
+You are responsible for how you use NodeCode. That includes following the terms
 of service of any AI provider or other service you connect, respecting
 copyright and other rights, and complying with the laws that apply to you.
-LarpCode does not include or grant access to any AI account, API key, or paid
-service. The **LarpCode** provider's **Kilo Free** model sends prompts to Kilo's
+NodeCode does not include or grant access to any AI account, API key, or paid
+service. The **NodeCode** provider's **Kilo Free** model sends prompts to Kilo's
 public free gateway under Kilo's terms of service and privacy policy;
-availability and limits are controlled by Kilo, not LarpCode. Third-party
+availability and limits are controlled by Kilo, not NodeCode. Third-party
 software and service notices are listed in
 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
@@ -533,7 +533,7 @@ issue tracker or Discord so we can resolve it.
 
 ## 🙏 Credits
 
-LarpCode is based on **olliEcode**, which is itself built on OpenCode. Credit
+NodeCode is based on **olliEcode**, which is itself built on OpenCode. Credit
 for the original custom features and ideas goes to the olliEcode authors.
 
 - OpenCode: <https://github.com/anomalyco/opencode>
@@ -546,7 +546,7 @@ Third-party components and service notices are listed in
 
 <div align="center">
 
-**LarpCode** · Windows desktop 🪟 · Linux, Arch & macOS CLI 🐧🏹 · MIT licensed
+**NodeCode** · Windows desktop 🪟 · Linux, Arch & macOS CLI 🐧🏹 · MIT licensed
 
 [📥 Download](#-download) · [💬 Discord](https://discord.gg/CXXxz68BR5) · [🐛 Issues](https://github.com/OmniNodeCo/NodeCode/issues)
 

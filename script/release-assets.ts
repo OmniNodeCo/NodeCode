@@ -17,12 +17,12 @@
 // Output: dist/release/
 //   NodeCode-Setup.exe
 //   NodeCode-Portable.zip
-//   larpcode.exe
-//   larpcode-linux-x64, larpcode-linux-arm64
-//   larpcode-darwin-x64, larpcode-darwin-arm64 (when the macOS CLIs were built)
+//   nodecode.exe
+//   nodecode-linux-x64, nodecode-linux-arm64
+//   nodecode-darwin-x64, nodecode-darwin-arm64 (when the macOS CLIs were built)
 //   install-cli.ps1
 //   install-cli.sh
-//   LarpCode-<version>-source.zip
+//   NodeCode-<version>-source.zip
 //   update.json
 //   cli.json
 //   SHA256SUMS
@@ -54,32 +54,32 @@ const installer = "installer/dist/NodeCode-Setup.exe"
 const portable = "installer/dist/NodeCode-Portable.zip"
 const cli = "packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe"
 // Keyed by `${process.platform}-${process.arch}`, which is what the
-// standalone updater looks up, so `larpcode upgrade` works on Linux and macOS
+// standalone updater looks up, so `nodecode upgrade` works on Linux and macOS
 // with no client change.
 const unixClis = [
   {
     key: "linux-x64",
     os: "linux",
     source: "packages/cli/dist-cli-linux/cli-linux-x64-baseline/bin/opencode",
-    name: "larpcode-linux-x64",
+    name: "nodecode-linux-x64",
   },
   {
     key: "linux-arm64",
     os: "linux",
     source: "packages/cli/dist-cli-linux/cli-linux-arm64/bin/opencode",
-    name: "larpcode-linux-arm64",
+    name: "nodecode-linux-arm64",
   },
   {
     key: "darwin-x64",
     os: "darwin",
     source: "packages/cli/dist-cli-darwin/cli-darwin-x64-baseline/bin/opencode",
-    name: "larpcode-darwin-x64",
+    name: "nodecode-darwin-x64",
   },
   {
     key: "darwin-arm64",
     os: "darwin",
     source: "packages/cli/dist-cli-darwin/cli-darwin-arm64/bin/opencode",
-    name: "larpcode-darwin-arm64",
+    name: "nodecode-darwin-arm64",
   },
 ] as const
 const requireLinuxClis = process.env.LARPCODE_REQUIRE_LINUX_CLI === "1"
@@ -89,8 +89,8 @@ const unixInstallScript = "script/install-cli.sh"
 const release = path.join(root, "dist", "release")
 const installerName = "NodeCode-Setup.exe"
 const portableName = "NodeCode-Portable.zip"
-const cliName = "larpcode.exe"
-const sourceName = `LarpCode-${version}-source.zip`
+const cliName = "nodecode.exe"
+const sourceName = `NodeCode-${version}-source.zip`
 
 async function exists(target: string) {
   try {
@@ -142,11 +142,11 @@ for (const unixCli of unixClis) {
 if (process.platform === "win32") {
   const probe = Bun.spawnSync([path.resolve(cli), "--version"])
   if (probe.exitCode !== 0) {
-    throw new Error(`larpcode.exe --version failed: ${probe.stderr.toString().trim() || `exit ${probe.exitCode}`}`)
+    throw new Error(`nodecode.exe --version failed: ${probe.stderr.toString().trim() || `exit ${probe.exitCode}`}`)
   }
   const reported = probe.stdout.toString().trim()
-  if (reported !== `larpcode v${version}`) {
-    throw new Error(`larpcode.exe --version reported ${JSON.stringify(reported)}, expected "larpcode v${version}"`)
+  if (reported !== `nodecode v${version}`) {
+    throw new Error(`nodecode.exe --version reported ${JSON.stringify(reported)}, expected "nodecode v${version}"`)
   }
 }
 
@@ -164,7 +164,7 @@ await Bun.write(
   path.join(release, "install-cli.sh"),
   (await readFile(unixInstallScript, "utf8")).replaceAll("\r\n", "\n"),
 )
-await $`git archive --format=zip --prefix=LarpCode-${version}/ -o ${path.join(release, sourceName)} HEAD`
+await $`git archive --format=zip --prefix=NodeCode-${version}/ -o ${path.join(release, sourceName)} HEAD`
 
 const installerSha = await sha256(path.join(release, installerName))
 const cliSha = await sha256(path.join(release, cliName))
@@ -239,7 +239,7 @@ for (const unixCli of includedUnixClis) {
 const shippedInstallScript = await readFile(path.join(release, "install-cli.sh"), "utf8")
 if (shippedInstallScript.includes("\r")) throw new Error("install-cli.sh must ship with LF line endings")
 
-console.log(`release assets for LarpCode ${version} (${tag}):`)
+console.log(`release assets for NodeCode ${version} (${tag}):`)
 for (const line of sums) {
   const [hash, name] = line.split("  ")
   const size = (await stat(path.join(release, name!))).size

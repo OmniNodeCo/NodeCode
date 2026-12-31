@@ -44,7 +44,7 @@ describe("global roots", () => {
     })
   })
 
-  test.skipIf(process.platform !== "win32")("standalone Windows CLI uses LarpCode's own roots", () => {
+  test.skipIf(process.platform !== "win32")("standalone Windows CLI uses NodeCode's own roots", () => {
     const appData = path.join(os.tmpdir(), "larpcode-xdg-appdata")
     const root = path.join(appData, "ai.larpcode.desktop", "xdg")
 

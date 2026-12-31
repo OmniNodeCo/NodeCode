@@ -48,7 +48,7 @@ const handler = Effect.fn("cli.egress.bridges.test")(function* () {
   }
   write(`Tor binary: ${tor}`)
   write(
-    `Saved ${source.bridges.length} bridge(s); start LarpCode (or use the desktop Network settings) to run tor --verify-config against the generated torrc.`,
+    `Saved ${source.bridges.length} bridge(s); start NodeCode (or use the desktop Network settings) to run tor --verify-config against the generated torrc.`,
   )
 })
 

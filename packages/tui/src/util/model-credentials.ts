@@ -1,4 +1,4 @@
-/** Models that cost nothing need no account: opencode's free pool and the keyless LarpCode provider. */
+/** Models that cost nothing need no account: opencode's free pool and the keyless NodeCode provider. */
 export function isFreeModel(
   model: { providerID?: string; cost?: ReadonlyArray<{ input: number }> } | undefined,
 ) {

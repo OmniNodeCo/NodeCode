@@ -249,25 +249,24 @@ const STYLES = `
   @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 `
 
-// LarpCode wordmark — same path geometry as packages/ui/src/components/logo.tsx (Logo).
-const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 42" fill="none" aria-label="LarpCode" role="img">
-        <path d="M21 30H9V18H21V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M21 12H9V30H21V12ZM27 36H3V6H27V36Z" fill="var(--oc-icon-base)" />
-        <path d="M45 30H39V24H45V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M33 6H39V30H45V36H33V6Z" fill="var(--oc-icon-base)" />
-        <path d="M63 30H57V24H63V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M51 6H57V30H63V36H51V6Z" fill="var(--oc-icon-base)" />
-        <path d="M72 6H78V12H72V6ZM72 15H78V36H72V15Z" fill="var(--oc-icon-base)" />
-        <path d="M111 24V30H93V24H111Z" fill="var(--oc-icon-weak)" />
-        <path d="M111 24H93V30H111V36H87V6H111V24ZM93 18H105V12H93V18Z" fill="var(--oc-icon-base)" />
-        <path d="M141 30H123V18H141V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M141 12H123V30H141V36H117V6H141V12Z" fill="var(--oc-icon-strong)" />
-        <path d="M165 30H153V18H165V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M165 12H153V30H165V12ZM171 36H147V6H171V36Z" fill="var(--oc-icon-strong)" />
-        <path d="M195 30H183V18H195V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M195 12H183V30H195V12ZM201 36H177V6H195V0H201V36Z" fill="var(--oc-icon-strong)" />
-        <path d="M231 24V30H213V24H231Z" fill="var(--oc-icon-weak)" />
-        <path d="M213 12V18H225V12H213ZM231 24H213V30H231V36H207V6H231V24Z" fill="var(--oc-icon-strong)" />
+// NodeCode wordmark — same path geometry as packages/ui/src/components/logo.tsx (Logo).
+const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 42" fill="none" aria-label="NodeCode" role="img">
+        <path d="M6 21H12V27H6Z" fill="var(--oc-icon-weak)" />
+        <path d="M0 6H6V36H0ZM18 6H24V36H18ZM6 6H12V12H6ZM9 12H15V18H9ZM12 18H18V24H12ZM15 24H21V30H15Z" fill="var(--oc-icon-base)" />
+        <path d="M36 18H48V30H36Z" fill="var(--oc-icon-weak)" />
+        <path d="M30 6H54V12H30ZM30 12H36V36H30ZM48 12H54V36H48ZM36 30H48V36H36Z" fill="var(--oc-icon-base)" />
+        <path d="M78 30H66V18H78V30Z" fill="var(--oc-icon-weak)" />
+        <path d="M78 12H66V30H78V12ZM84 36H60V6H78V0H84V36Z" fill="var(--oc-icon-base)" />
+        <path d="M96 15H108V18H96Z" fill="var(--oc-icon-weak)" />
+        <path d="M90 6H114V12H90ZM90 12H96V36H90ZM96 18H108V24H96ZM96 30H114V36H96Z" fill="var(--oc-icon-base)" />
+        <path d="M126 27H138V30H126Z" fill="var(--oc-icon-weak)" />
+        <path d="M120 6H144V12H120ZM120 12H126V36H120ZM126 30H144V36H126Z" fill="var(--oc-icon-strong)" />
+        <path d="M156 18H168V30H156Z" fill="var(--oc-icon-weak)" />
+        <path d="M150 6H174V12H150ZM150 12H156V36H150ZM168 12H174V36H168ZM156 30H168V36H156Z" fill="var(--oc-icon-strong)" />
+        <path d="M198 30H186V18H198V30Z" fill="var(--oc-icon-weak)" />
+        <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" fill="var(--oc-icon-strong)" />
+        <path d="M216 15H228V18H216Z" fill="var(--oc-icon-weak)" />
+        <path d="M210 6H234V12H210ZM210 12H216V36H210ZM216 18H228V24H216ZM216 30H234V36H216Z" fill="var(--oc-icon-strong)" />
       </svg>`
 
 const ICON_CHECK = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.4 2.4 4.6-5.4" /></svg>`

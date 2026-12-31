@@ -9,8 +9,8 @@ import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 // Remote + local Auto JB catalog.
 //
 // The catalog lets a repository own model-specific Auto JB instruction sets
-// without shipping a new LarpCode build: `catalog.json` lists profiles and
-// points at markdown/text files next to it, and LarpCode refreshes it on a TTL,
+// without shipping a new NodeCode build: `catalog.json` lists profiles and
+// points at markdown/text files next to it, and NodeCode refreshes it on a TTL,
 // keeps the last known good copy for offline use, and also reads drop-in files
 // from `<data>/opencode/larpcode/auto-jb/local/`.
 //
