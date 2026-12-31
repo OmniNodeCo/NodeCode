@@ -101,8 +101,8 @@ function fallbackHomes(): { data: string[]; state: string[]; config: string[] } 
   // NodeCode desktop/standalone fallback on Windows: <APPDATA>/<app>/xdg.
   const appData = process.env.APPDATA ? resolve(process.env.APPDATA) : home ? join(home, "AppData", "Roaming") : undefined
   if (appData) {
-    for (const appID of ["ai.larpcode.desktop", "ai.larpcode.desktop.dev", "ai.larpcode.desktop.beta"]) {
-      const root = join(appData, appID, "xdg")
+    for (const name of ["NodeCode", "NodeCode Dev", "NodeCode Beta"]) {
+      const root = join(appData, name, "xdg")
       data.push(join(root, "data"))
       state.push(join(root, "state"))
       config.push(join(root, "config"))

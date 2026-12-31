@@ -23,3 +23,15 @@ export { createNamespaceStorage, type NamespaceStorage } from "./runtime/persist
 export { flushPersisted } from "./runtime/persistence/persist"
 
 export { usePluginServers } from "./runtime/plugin/servers"
+
+export {
+  importOpenCodeCredentials,
+  refreshCredentialProviders,
+  type CredentialImportResult,
+  type OpenCodeCredential,
+  type OpenCodeCredentialList,
+} from "./opencode-import/credentials"
+
+export { createOpenCodeImportController, openCodeImportDirectory } from "./home/sessions/opencode-import-controller"
+
+export type { OpenCodeImportTarget } from "./home/sessions/opencode-import-machine"

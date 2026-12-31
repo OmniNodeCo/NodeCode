@@ -247,7 +247,7 @@ describe("egress diagnostics", () => {
 
   test.skipIf(process.platform !== "win32")("standalone Windows CLI uses the desktop data root", () => {
     const appData = path.join(os.tmpdir(), "larpcode-egress-standalone-appdata")
-    const root = path.join(appData, "ai.larpcode.desktop", "xdg")
+    const root = path.join(appData, "NodeCode", "xdg")
     const module = pathToFileURL(path.join(import.meta.dir, "../src/larpcode-egress-state.ts")).href
     const result = Bun.spawnSync({
       cmd: [

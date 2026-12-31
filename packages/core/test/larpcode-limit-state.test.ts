@@ -13,6 +13,7 @@ const envKeys = [
   "OPENCODE_DESKTOP_TEST_ROOT",
   "LARPCODE_OPENCODE_DB",
   "OPENCODE_DB",
+  "APPDATA",
 ] as const
 const saved = Object.fromEntries(envKeys.map((key) => [key, process.env[key]])) as Record<
   (typeof envKeys)[number],
@@ -181,6 +182,25 @@ describe("clearLocalLimitState", () => {
     const summary = await clearLocalLimitState()
     expect(summary.kv_keys).toBe(1)
     expect(readRows(explicit, "SELECT key FROM kv")).toEqual([])
+  })
+
+  test.skipIf(process.platform !== "win32")("Windows fallback roots use NodeCode app-data folders", () => {
+    const appData = path.join(root, "appdata")
+    process.env.APPDATA = appData
+    delete process.env.XDG_DATA_HOME
+    delete process.env.XDG_STATE_HOME
+    delete process.env.XDG_CONFIG_HOME
+    delete process.env.LARPCODE_DESKTOP_XDG_ROOT
+    delete process.env.OPENCODE_DESKTOP_TEST_ROOT
+
+    const databases = resolveLimitStatePaths().databases
+
+    for (const name of ["NodeCode", "NodeCode Dev", "NodeCode Beta"]) {
+      expect(databases).toContain(path.join(appData, name, "xdg", "data", "opencode", "opencode.db"))
+    }
+    for (const legacy of ["ai.larpcode.desktop", "ai.larpcode.desktop.dev", "ai.larpcode.desktop.beta"]) {
+      expect(databases).not.toContain(path.join(appData, legacy, "xdg", "data", "opencode", "opencode.db"))
+    }
   })
 
   test("cleans exact desktop draft limit keys and preserves unrelated drafts", async () => {

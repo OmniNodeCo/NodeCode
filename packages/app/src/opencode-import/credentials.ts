@@ -1,9 +1,32 @@
 import { isConflictError, type CredentialCreateInput } from "@opencode/client"
-import type { OpenCodeCredential } from "../shared/ipc-rpc/credentials"
-import type { CredentialImportResult } from "./credential-import-machine"
+import type { Credential } from "@opencode/schema/credential"
+import type { ServerCtx } from "@/runtime/server/runtime"
 
 /** A credential value as the create endpoint accepts it; used to compare saved values. */
 type CredentialValue = CredentialCreateInput["value"]
+
+/** One credential saved by an installed OpenCode profile. */
+export type OpenCodeCredential = {
+  readonly database: string
+  readonly id: string
+  readonly integrationID: string
+  readonly label: string
+  readonly active: boolean
+  readonly value: Credential.Value
+}
+
+export type OpenCodeCredentialList = {
+  readonly databases: readonly string[]
+  readonly credentials: readonly OpenCodeCredential[]
+  readonly errors: readonly string[]
+}
+
+export type CredentialImportResult = {
+  readonly imported: number
+  readonly skipped: number
+  readonly errors: readonly string[]
+  readonly integrations: readonly string[]
+}
 
 /**
  * Copies discovered OpenCode credentials through the server API. Destination
@@ -74,6 +97,19 @@ export async function importOpenCodeCredentials(input: {
   }
 
   return { imported, skipped, errors, integrations: [...importedIntegrations] }
+}
+
+/** Reloads integrations, providers, and models after credentials arrive, so sign-in options refresh immediately. */
+export async function refreshCredentialProviders(ctx: ServerCtx) {
+  const location = ctx.data.location.default()
+  ctx.data.location.integration.invalidate(location)
+  ctx.data.location.provider.invalidate(location)
+  ctx.data.location.model.invalidate(location)
+  await Promise.all([
+    ctx.data.location.integration.sync(location),
+    ctx.data.location.provider.sync(location),
+    ctx.data.location.model.sync(location),
+  ]).catch((error) => console.error("[credential-import] failed to refresh providers", error))
 }
 
 function credentialValueKey(integrationID: string, value: CredentialValue) {

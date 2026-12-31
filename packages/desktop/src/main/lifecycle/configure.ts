@@ -5,7 +5,7 @@ import { homedir, tmpdir } from "node:os"
 import path from "node:path"
 import { app, BrowserWindow } from "electron"
 import { debugBuild, memoryLogInterval } from "@opencode/gui-plugins/debug/options"
-import { APP_ID, APP_NAME, CHANNEL } from "../constants"
+import { APP_DATA_NAME, APP_ID, APP_NAME, CHANNEL } from "../constants"
 import { remoteDebuggingPort } from "../diagnostics/options"
 
 const testOnboarding = process.env.OPENCODE_TEST_ONBOARDING === "1"
@@ -89,7 +89,7 @@ export function configureApplication() {
     app.setPath("userData", data)
     applyXdgRoots(path.join(data, "xdg"))
   } else {
-    app.setPath("userData", path.join(app.getPath("appData"), APP_ID))
+    app.setPath("userData", path.join(app.getPath("appData"), APP_DATA_NAME))
     // Keep the CLI sidecar's config, data, cache and service registration under
     // NodeCode's userData. Without this an installed OpenCode shares
     // ~/.local/share/opencode, ~/.config/opencode and the service registration

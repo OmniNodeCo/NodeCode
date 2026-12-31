@@ -1,10 +1,19 @@
-import { DialogConnectProvider, ServerConnection, useGlobal, useLanguage, type Platform } from "@opencode/app/desktop"
+import {
+  createOpenCodeImportController,
+  DialogConnectProvider,
+  importOpenCodeCredentials,
+  openCodeImportDirectory,
+  refreshCredentialProviders,
+  ServerConnection,
+  useGlobal,
+  useLanguage,
+  useServers,
+  type Platform,
+} from "@opencode/app/desktop"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { showToast } from "@opencode/ui/toast"
 import { createEffect, createSignal, onCleanup, onMount, untrack } from "solid-js"
 import type { ElectronAPI } from "./api-types"
-import type { OpenCodeCredential } from "../shared/ipc-rpc/credentials"
-import { importOpenCodeCredentials } from "./credential-import"
 import { CredentialImportDialog } from "./credential-import-dialog"
 import {
   transitionCredentialImport,
@@ -19,9 +28,10 @@ const DECISION_KEY = "opencode-credential-import"
 const DECISION_STORAGE = "larpcode.dat"
 
 /**
- * Offers to copy the sign-ins an installed OpenCode already saved, once per
- * install. The source databases are read-only and the answer is recorded in the
- * same SQLite-backed store as the rest of the desktop's window state.
+ * Offers to copy the sign-ins and sessions an installed OpenCode already saved,
+ * once per install. The source databases are read-only and the answer is
+ * recorded in the same SQLite-backed store as the rest of the desktop's window
+ * state.
  */
 export function DesktopCredentialImport(props: {
   readonly api: ElectronAPI
@@ -32,8 +42,10 @@ export function DesktopCredentialImport(props: {
   const global = useGlobal()
   const language = useLanguage()
   const dialog = useDialog()
+  const servers = useServers()
   const sidecar = ServerConnection.Key.make("sidecar")
   const offerID = "larpcode-credential-import"
+  const openCodeImport = createOpenCodeImportController({ dialogId: "startup-opencode-import" })
 
   const [state, setState] = createSignal<CredentialImportState>({ status: "waiting" })
   const [decided, setDecided] = createSignal<boolean>()
@@ -75,14 +87,14 @@ export function DesktopCredentialImport(props: {
         return void check()
 
       case "open-offer":
-        // A dialog that opened while the credentials were read keeps priority. Leave no decision recorded so the
-        // offer returns on the next start instead of replacing what the user is already doing.
+        // A dialog that opened while the data was read keeps priority. Leave no decision recorded so the offer
+        // returns on the next start instead of replacing what the user is already doing.
         if (dialog.active) return dispatch({ type: "postponed" })
 
         return void dialog.show(
           () => (
             <CredentialImportDialog
-              list={effect.list}
+              offer={effect.offer}
               busy={state().status === "importing"}
               onImport={() => dispatch({ type: "accepted" })}
               onManual={() => dispatch({ type: "declined" })}
@@ -93,13 +105,16 @@ export function DesktopCredentialImport(props: {
         )
 
       case "import":
-        return void runImport(effect.list.credentials)
+        return void runImport(effect.offer.credentials.credentials)
 
       case "close-offer":
         return dialog.close(offerID)
 
       case "open-manual":
         return void dialog.show(() => <DialogConnectProvider defaultLocation />)
+
+      case "open-sessions":
+        return void openSessions()
 
       case "record":
         return record(effect.decision)
@@ -130,21 +145,24 @@ export function DesktopCredentialImport(props: {
 
   const server = () => global.serverCtx(sidecar)
 
-  /** Reads both sides before offering: an existing NodeCode sign-in wins over the prompt. */
+  /** Reads NodeCode and OpenCode before offering: existing NodeCode sign-ins suppress only the credential part. */
   const check = async () => {
     try {
       const ctx = server()
 
       if (!ctx) throw new Error(language.t("larpcode.credentialImport.serverUnavailable"))
-      const existing = await ctx.sdk.api.credential.list()
-      const list = await props.api.listOpenCodeCredentials()
-      dispatch({ type: "checked", existing: existing.length, list })
+      const [existing, credentials, sessions] = await Promise.all([
+        ctx.sdk.api.credential.list(),
+        props.api.listOpenCodeCredentials(),
+        props.api.listOpenCodeSessions(),
+      ])
+      dispatch({ type: "checked", existing: existing.length, credentials, sessions })
     } catch (error) {
       dispatch({ type: "check.failed", error })
     }
   }
 
-  const runImport = async (list: readonly OpenCodeCredential[]) => {
+  const runImport = async (credentials: Awaited<ReturnType<typeof props.api.listOpenCodeCredentials>>["credentials"]) => {
     try {
       const ctx = server()
 
@@ -152,7 +170,7 @@ export function DesktopCredentialImport(props: {
       const existing = await ctx.sdk.api.credential.list()
 
       const result = await importOpenCodeCredentials({
-        credentials: list,
+        credentials,
         existing,
         create: (credential) => ctx.sdk.api.credential.create(credential),
       })
@@ -161,6 +179,25 @@ export function DesktopCredentialImport(props: {
     } catch (error) {
       dispatch({ type: "import.failed", error })
     }
+  }
+
+  const openSessions = () => {
+    const ctx = server()
+    const conn = servers.list.find(ServerConnection.builtin)
+    const directory = openCodeImportDirectory(ctx)
+
+    if (!ctx || !conn || !directory) {
+      showToast({
+        variant: "error",
+        title: language.t("home.sessions.import.failedTitle"),
+        description: language.t("larpcode.opencodeImport.noTarget"),
+        duration: 8_000,
+      })
+
+      return
+    }
+
+    openCodeImport.start({ conn, directory })
   }
 
   const report = (result: Awaited<ReturnType<typeof importOpenCodeCredentials>>) => {
@@ -207,15 +244,7 @@ export function DesktopCredentialImport(props: {
     const ctx = server()
 
     if (!ctx) return
-    const location = ctx.data.location.default()
-    ctx.data.location.integration.invalidate(location)
-    ctx.data.location.provider.invalidate(location)
-    ctx.data.location.model.invalidate(location)
-    await Promise.all([
-      ctx.data.location.integration.sync(location),
-      ctx.data.location.provider.sync(location),
-      ctx.data.location.model.sync(location),
-    ]).catch((error) => console.error("[credential-import] failed to refresh providers", error))
+    await refreshCredentialProviders(ctx)
   }
 
   const record = (decision: CredentialDecision) => {

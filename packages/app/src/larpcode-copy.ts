@@ -198,6 +198,23 @@ export const LARPCODE_COPY = {
   "settings.backup.error.malformed": "The server returned an invalid backup.",
   "settings.backup.noServer": "Connect to a NodeCode server to back up or restore settings.",
 
+  "settings.opencodeImport.title": "Import from OpenCode",
+  "settings.opencodeImport.description":
+    "Copy saved sign-ins and sessions from an installed OpenCode profile. OpenCode's own data is never changed.",
+  "settings.opencodeImport.loading": "Reading OpenCode data...",
+  "settings.opencodeImport.credentials.title": "Credentials",
+  "settings.opencodeImport.credentials.found.one": "{{count}} saved credential found in OpenCode",
+  "settings.opencodeImport.credentials.found.other": "{{count}} saved credentials found in OpenCode",
+  "settings.opencodeImport.credentials.none": "No saved OpenCode credentials were found.",
+  "settings.opencodeImport.credentials.import": "Import credentials",
+  "settings.opencodeImport.credentials.importing": "Importing...",
+  "settings.opencodeImport.sessions.title": "Sessions",
+  "settings.opencodeImport.sessions.description":
+    "Choose OpenCode sessions to copy into this NodeCode server. Imported sessions open in Home.",
+  "settings.opencodeImport.sessions.noTarget":
+    "Open a project or directory on this server before importing sessions.",
+  "settings.opencodeImport.sessions.import": "Import sessions",
+
   "settings.network.title": "Network",
   "settings.network.description": "Choose how NodeCode reaches the internet.",
   "settings.network.mode.title": "Connection",
@@ -522,4 +539,14 @@ export const LARPCODE_COPY = {
   "home.sessions.import.success.other": "Imported \"{{title}}\" with {{count}} messages",
   "home.sessions.import.failedTitle": "Import failed",
   "home.sessions.import.serverUnavailable": "The local server is not connected.",
+  "larpcode.opencodeImport.title": "Import from OpenCode?",
+  "larpcode.opencodeImport.description":
+    "NodeCode found saved sign-ins and sessions from OpenCode on this computer. Importing copies them here; OpenCode's own data is never changed.",
+  "larpcode.opencodeImport.sessionsDescription":
+    "NodeCode found saved sessions from OpenCode on this computer. Importing copies them here; OpenCode's own data is never changed.",
+  "larpcode.opencodeImport.sessions.one": "{{count}} saved session",
+  "larpcode.opencodeImport.sessions.other": "{{count}} saved sessions",
+  "larpcode.opencodeImport.notNow": "Not now",
+  "larpcode.opencodeImport.noTarget":
+    "Open a project or directory on this server before importing sessions.",
 } as const

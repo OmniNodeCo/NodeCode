@@ -3,53 +3,81 @@ import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from
 import { Loader } from "@opencode/ui/loader"
 import { createMemo, For, Show } from "solid-js"
 import { useLanguage } from "@opencode/app/desktop"
-import type { OpenCodeCredentialList } from "../shared/ipc-rpc/credentials"
+import type { CredentialImportOffer } from "./credential-import-machine"
 
 /**
- * First-run offer to copy the sign-ins an installed OpenCode already saved.
- * The source databases stay read-only; importing copies credentials into
- * NodeCode and leaves any account NodeCode already selected in place.
+ * First-run offer to copy the sign-ins and sessions an installed OpenCode
+ * already saved. The source databases stay read-only; importing copies data
+ * into NodeCode and leaves any account NodeCode already selected in place.
  */
 export function CredentialImportDialog(props: {
-  readonly list: OpenCodeCredentialList
+  readonly offer: CredentialImportOffer
   readonly busy: boolean
   readonly onImport: () => void
   readonly onManual: () => void
 }) {
   const language = useLanguage()
-  const credentials = createMemo(() => props.list.credentials)
-  const integrations = createMemo(() => [...new Set(credentials().map((credential) => credential.integrationID))])
+  const credentials = createMemo(() => props.offer.credentials)
+  const sessions = createMemo(() => props.offer.sessions)
+  const integrations = createMemo(() => [...new Set(credentials().credentials.map((credential) => credential.integrationID))])
+
+  const errors = createMemo(() => [
+    ...(props.offer.credentialsAvailable ? credentials().errors : []),
+    ...(props.offer.sessionsAvailable ? sessions().errors : []),
+  ])
 
   return (
     <Dialog preventBackdropDismiss={props.busy} fit>
       <DialogHeader hideClose={props.busy}>
         <DialogTitleGroup
-          title={language.t("larpcode.credentialImport.title")}
-          description={language.t("larpcode.credentialImport.description")}
+          title={language.t(
+            props.offer.sessionsAvailable ? "larpcode.opencodeImport.title" : "larpcode.credentialImport.title",
+          )}
+          description={language.t(
+            props.offer.sessionsAvailable
+              ? props.offer.credentialsAvailable
+                ? "larpcode.opencodeImport.description"
+                : "larpcode.opencodeImport.sessionsDescription"
+              : "larpcode.credentialImport.description",
+          )}
         />
       </DialogHeader>
       <DialogBody class="gap-3 px-4 pb-1">
-        <div class="flex flex-col gap-1">
-          <span class="text-[13px] leading-5 font-[530] text-v2-text-text-base">
-            {language.plural("larpcode.credentialImport.summary", credentials().length)}
-          </span>
-          <span class="text-[13px] leading-5 text-v2-text-text-muted">
-            {language.plural("larpcode.credentialImport.profiles", props.list.databases.length)}
-          </span>
-        </div>
-        <div class="flex flex-wrap gap-1.5">
-          <For each={integrations()}>
-            {(integration) => (
-              <span class="rounded-md border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-2 py-0.5 text-[11px] leading-4 text-v2-text-text-muted">
-                {integration}
+        <Show when={props.offer.credentialsAvailable}>
+          <div class="flex flex-col gap-1">
+            <span class="text-[13px] leading-5 font-[530] text-v2-text-text-base">
+              {language.plural("larpcode.credentialImport.summary", credentials().credentials.length)}
+            </span>
+            <span class="text-[13px] leading-5 text-v2-text-text-muted">
+              {language.plural("larpcode.credentialImport.profiles", credentials().databases.length)}
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <For each={integrations()}>
+              {(integration) => (
+                <span class="rounded-md border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-2 py-0.5 text-[11px] leading-4 text-v2-text-text-muted">
+                  {integration}
+                </span>
+              )}
+            </For>
+          </div>
+        </Show>
+        <Show when={props.offer.sessionsAvailable}>
+          <div class="flex flex-col gap-1">
+            <span class="text-[13px] leading-5 font-[530] text-v2-text-text-base">
+              {language.plural("larpcode.opencodeImport.sessions", sessions().sessions.length)}
+            </span>
+            <Show when={sessions().legacySessions > 0}>
+              <span class="text-[13px] leading-5 text-v2-text-text-muted">
+                {language.plural("home.sessions.import.legacyNotice", sessions().legacySessions)}
               </span>
-            )}
-          </For>
-        </div>
-        <Show when={props.list.errors.length > 0}>
+            </Show>
+          </div>
+        </Show>
+        <Show when={errors().length > 0}>
           <div class="rounded-md border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 py-2 text-[12px] leading-4 text-v2-text-text-muted">
-            {language.plural("larpcode.credentialImport.skippedSources", props.list.errors.length, {
-              error: props.list.errors[0] ?? "",
+            {language.plural("larpcode.credentialImport.skippedSources", errors().length, {
+              error: errors()[0] ?? "",
             })}
           </div>
         </Show>
@@ -65,16 +93,28 @@ export function CredentialImportDialog(props: {
           <Button
             variant="neutral"
             disabled={props.busy}
-            title={language.t("larpcode.credentialImport.manualDescription")}
+            title={
+              props.offer.credentialsAvailable
+                ? language.t("larpcode.credentialImport.manualDescription")
+                : undefined
+            }
             onClick={props.onManual}
           >
-            {language.t("larpcode.credentialImport.manual")}
+            {language.t(
+              props.offer.credentialsAvailable ? "larpcode.credentialImport.manual" : "larpcode.opencodeImport.notNow",
+            )}
           </Button>
           <div class="flex flex-col items-center gap-1">
-            <span class="text-[11px] leading-4 font-[530] text-v2-state-fg-success">
-              {language.t("larpcode.credentialImport.recommended")}
-            </span>
-            <Button variant="contrast" disabled={props.busy || credentials().length === 0} onClick={props.onImport}>
+            <Show when={props.offer.credentialsAvailable}>
+              <span class="text-[11px] leading-4 font-[530] text-v2-state-fg-success">
+                {language.t("larpcode.credentialImport.recommended")}
+              </span>
+            </Show>
+            <Button
+              variant="contrast"
+              disabled={props.busy || (!props.offer.credentialsAvailable && !props.offer.sessionsAvailable)}
+              onClick={props.onImport}
+            >
               {language.t("larpcode.credentialImport.import")}
             </Button>
           </div>

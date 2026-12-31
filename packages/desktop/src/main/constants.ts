@@ -10,15 +10,26 @@ export const CHANNEL: Channel = raw === "local" || raw === "dev" || raw === "bet
 
 export const VERSION = app.isPackaged ? app.getVersion() : (process.env.OPENCODE_VERSION ?? app.getVersion())
 
-// Drives app.setName(), which feeds the Windows taskbar/Alt-Tab tooltip,
-// the macOS Dock/menu bar label, and the userData folder name. Must match
-// electron-builder productName so an upgraded install finds its own state.
+// Drives app.setName(), which feeds the Windows taskbar/Alt-Tab tooltip and
+// the macOS Dock/menu bar label. Must match electron-builder productName.
 const appNames: Record<string, string> = {
   local: "NodeCode",
   dev: "NodeCode Dev",
   beta: "NodeCode Beta",
   prod: "NodeCode",
 }
+
+// NodeCode's own app-data folder, separate from OpenCode and the older
+// ai.larpcode.desktop profiles. configureApplication places non-portable
+// userData (and its sidecar XDG roots) here.
+const appDataNames: Record<string, string> = {
+  local: "NodeCode Dev",
+  dev: "NodeCode Dev",
+  beta: "NodeCode Beta",
+  prod: "NodeCode",
+}
+
+export const APP_DATA_NAME = appDataNames[CHANNEL] ?? "NodeCode"
 
 const appIDs: Record<string, string> = {
   local: "ai.larpcode.desktop.dev",

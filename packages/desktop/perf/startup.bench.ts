@@ -150,21 +150,17 @@ export default bench({
 
 let devHome: string | undefined
 
-// The channel's app id, used for both the Electron userData folder and the
-// private XDG roots beneath it.
-function appId(ctx: LaunchContext<unknown>) {
+// The channel's app-data folder, used for both the Electron userData folder and
+// the private XDG roots beneath it.
+function appDataName(ctx: LaunchContext<unknown>) {
   const name = basename(ctx.exe!, ".exe")
 
-  return /beta/i.test(name)
-    ? "ai.larpcode.desktop.beta"
-    : /dev/i.test(name)
-      ? "ai.larpcode.desktop.dev"
-      : "ai.larpcode.desktop"
+  return /beta/i.test(name) ? "NodeCode Beta" : /dev/i.test(name) ? "NodeCode Dev" : "NodeCode"
 }
 
 // The app's settings file, under its channel's data folder in the launch's home.
 function skipOnboarding(ctx: LaunchContext<unknown>) {
-  const file = join(ctx.home!, "AppData", "Roaming", appId(ctx), "opencode.settings")
+  const file = join(ctx.home!, "AppData", "Roaming", appDataName(ctx), "opencode.settings")
   const settings = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
 
   if (settings.firstLaunchOnboardingComplete) return
@@ -178,7 +174,7 @@ function skipOnboarding(ctx: LaunchContext<unknown>) {
 const services = new Map<string, number>()
 
 async function warmService(ctx: LaunchContext<unknown>) {
-  const xdg = join(ctx.home!, "AppData", "Roaming", appId(ctx), "xdg")
+  const xdg = join(ctx.home!, "AppData", "Roaming", appDataName(ctx), "xdg")
   const registration = join(xdg, "state", "opencode", "service.json")
 
   if (await answers(registration)) return

@@ -13,7 +13,7 @@ export function roots(app: string) {
   const appData = process.env.APPDATA || (home ? path.join(home, "AppData", "Roaming") : undefined)
   const standaloneRoot =
     standalone && process.platform === "win32" && appData
-      ? path.join(appData, "ai.larpcode.desktop", "xdg")
+      ? path.join(appData, "NodeCode", "xdg")
       : undefined
   const fallback = (name: "data" | "cache" | "config" | "state", directory: string | undefined) =>
     standaloneRoot ? path.join(standaloneRoot, name) : directory

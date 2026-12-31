@@ -4,6 +4,7 @@ import type { Accessor } from "solid-js"
 import type { DesktopMenuAction, DesktopZoomLevel } from "@/shell/commands/desktop-menu"
 import type { DraftStore } from "@/runtime/persistence/drafts"
 import type { Bridge } from "@opencode/plugin/gui/host"
+import type { OpenCodeCredentialList } from "@/opencode-import/credentials"
 
 type PickerPaths = string | string[] | null
 
@@ -206,8 +207,9 @@ type PlatformBase = {
   /** Force focus styles on interactive elements through desktop devtools (desktop only) */
   setForceFocus?(enabled: boolean): Promise<void>
 
-  /** Read sessions saved by an installed OpenCode through the desktop main process (desktop only). */
+  /** Read sessions and sign-ins saved by an installed OpenCode through the desktop main process (desktop only). */
   opencodeImport?: {
+    listCredentials(): Promise<OpenCodeCredentialList>
     list(): Promise<OpenCodeImportList>
     prepare(input: OpenCodeImportPrepareInput): Promise<OpenCodeImportPrepared>
     page(input: OpenCodeImportPageInput): Promise<OpenCodeImportPage>

@@ -21,6 +21,7 @@ import { createOptimisticSetting, type ShellSettingsController } from "./control
 import { InterfaceModeSetting } from "./interface-mode"
 import { SettingsAutoJb } from "./larpcode-auto-jb"
 import { SettingsBackup } from "./larpcode-backup"
+import { SettingsOpenCodeImport } from "./larpcode-opencode-import"
 import "@/settings/settings.css"
 
 const AutoApprovePermissionsSetting: Component = () => {
@@ -336,6 +337,14 @@ export const SettingsGeneral: Component = () => {
           <p class="network-note mb-3">{language.t("settings.backup.description")}</p>
           <SettingsBackup />
         </section>
+
+        <Show when={desktop() && platform.opencodeImport}>
+          <section class="settings-section" aria-label={language.t("settings.opencodeImport.title")}>
+            <h3 class="settings-section-title">{language.t("settings.opencodeImport.title")}</h3>
+            <p class="network-note mb-3">{language.t("settings.opencodeImport.description")}</p>
+            <SettingsOpenCodeImport />
+          </section>
+        </Show>
 
         <section class="settings-section" aria-label={language.t("settings.timeline.title")}>
           <h3 class="settings-section-title">{language.t("settings.timeline.title")}</h3>

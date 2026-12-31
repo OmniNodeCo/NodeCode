@@ -28,6 +28,7 @@ export function createDesktopPlatform(api: ElectronAPI, windowState: DesktopWind
     setForceFocus: (enabled) => api.setForceFocus(enabled),
     recordFatalRendererError: (error) => api.recordFatalRendererError(error),
     opencodeImport: {
+      listCredentials: () => api.listOpenCodeCredentials(),
       list: () => api.listOpenCodeSessions(),
       prepare: (input) => api.prepareOpenCodeSession(input),
       page: (input) => api.readOpenCodeSessionPage(input),
