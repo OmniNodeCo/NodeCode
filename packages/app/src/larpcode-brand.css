@@ -10,7 +10,7 @@
   :root {
     color-scheme: dark;
     --kit-bg-base: oklch(0.18 0.005 260);
-    --kit-accent: oklch(0.78 0.03 250);
+    --kit-accent: oklch(0.84 0.12 175);
     --kit-toward: oklch(0.98 0.005 260);
     --kit-text: oklch(0.95 0.005 260);
     --kit-text-mix: 36%;
