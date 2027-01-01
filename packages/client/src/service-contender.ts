@@ -35,7 +35,14 @@ export function spawnServiceContender(
   child.stderr?.on("data", onStderr)
   if (child.stderr !== null && "unref" in child.stderr && typeof child.stderr.unref === "function") child.stderr.unref()
   child.once("error", (cause) => {
-    error = new Error("Failed to start server", { cause })
+    const detail = cause instanceof Error ? cause.message : String(cause)
+    const blocked = /application control|windows defender|denied|access is denied|blocked/i.test(detail)
+    error = new Error(
+      blocked
+        ? "Failed to start server. Windows Defender or an application-control policy may be blocking opencode-cli.exe."
+        : "Failed to start server",
+      { cause },
+    )
   })
   child.once("close", () => {
     closed = true
