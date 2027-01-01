@@ -51,7 +51,14 @@ export function normalizeHost(hostname: string): string {
 
 export function isOpencodeHost(hostname: string): boolean {
   const host = normalizeHost(hostname)
-  return host === "opencode.ai" || host.endsWith(".opencode.ai")
+  if (host === "opencode.ai" || host.endsWith(".opencode.ai")) return true
+  // Usage reset and Tor routing also need to cover DeepSeek and Kilo gateway
+  // hosts, otherwise their requests stay direct and reset never rotates them.
+  if (host === "deepseek.com" || host.endsWith(".deepseek.com")) return true
+  if (host === "api.deepseek.com") return true
+  if (host === "kilo.ai" || host.endsWith(".kilo.ai")) return true
+  if (host === "api.kilo.ai") return true
+  return false
 }
 
 function ipv4Parts(host: string): number[] | undefined {
